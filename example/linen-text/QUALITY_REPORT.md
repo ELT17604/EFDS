@@ -1,8 +1,5 @@
-# Browser verification — linen-text
+# Browser verification
 
-EFDS 1.0.2-fix1, Windows, Edge 158.0.4370.61. Run `python tests/browser/candidates.py` with Playwright installed. Use `EFDS_BROWSER_CHANNEL=msedge` to select Edge and `EFDS_EVIDENCE_DIR` to override the screenshot directory.
+Text entry, Unicode statistics, clear, settings, focus return, and top-right theme/language persistence.
 
-- PASS — Four locales (zh-CN, en, ja, sv), each at 1280 × 850 in system light and 375 × 850 in system dark. Verified document language, resolved theme, no uncaught page errors and no horizontal page overflow.
-- PASS — Unicode code-point, word, byte, line and whitespace counts on a mixed-language input, clear and disabled states, preferences Escape and focus return.
-- Evidence — The test writes eight full-page PNGs named `linen-text-<locale>-<theme>.png`. These are current observations without an approved baseline.
-- NOT_TESTED — Screen reader output, complete contrast and keyboard audit, cross-engine behavior, owner aesthetic approval and visual regression against an approved baseline. Release gate undetermined.
+Run the applicable suite documented in [browser evidence](../../tests/browser/README.md). Use the run logs and screenshots for current results. Owner visual review of the revised references, actual screen-reader output, physical-device testing and cross-engine testing remain pending. Morrow's original aesthetic approval applies to the pinned visual baseline.

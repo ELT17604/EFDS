@@ -249,7 +249,7 @@
       "section": "3.4.1",
       "from": 258,
       "to": 262,
-      "preview": "| 参考 | 适用范围 | 框架与导航 | 视觉参考 |\n| --- | --- | --- | --- |\n| Linen Text | 单一操作、即时结果 | Minimal；简单顶栏、必要设置弹窗 | 温暖亚麻色，编辑式标题，分组边界对齐 |\n| Harbor Invent"
+      "preview": "| 参考 | 适用范围 | 框架与导航 | 视觉参考 |\n| --- | --- | --- | --- |\n| Linen Text | 单一操作、即时结果 | Minimal；简单顶栏、必要设置弹窗 | 复用 Morrow 的双主题、编辑式标题、统计卡与弹窗 |\n| Harb"
     },
     {
       "id": "SRC-0032",
@@ -265,7 +265,7 @@
       "section": "3.4.1",
       "from": 266,
       "to": 266,
-      "preview": "三者共享自然且有辨识度的色彩、适度圆角、低噪声边界、编辑式层级、清晰的动作和对齐节奏。允许独立色板、Logo、导航与字体映射。小项目不应复制大型项目的侧栏、头像、指标或账户壳；中型项目不必强制增加侧栏；专业高密度页面仍按 §3.3 C 型处理。不得为了“更标准”将已认可项目变为统"
+      "preview": "三个示例及 Gallery 共享 Morrow 的双主题、字体角色、边界、圆角与控件样式。业务名称、标志、导航目的地与数据由各示例决定。已有批准的项目视觉身份按 §2.2 保留。小项目不应复制大型项目的侧栏、头像、指标或账户壳；中型项目不必强制增加侧栏；专业高密度页面仍按 §3."
     },
     {
       "id": "SRC-0034",
@@ -465,7 +465,7 @@
       "section": "5.6",
       "from": 419,
       "to": 419,
-      "preview": "以下为 EFDS 自定义的成对 sRGB 参考色值，不是 Apple 或 Google 官方色板。各项目可以直接采用任意一组，也可以只继承其 Neutral Foundation 并独立替换强调色。没有明确项目偏好且需要中性通用方案时，优先推荐 Graphite（中性石墨）；其他"
+      "preview": "以下四组成对 sRGB 色板供明确需要替代主题的项目选择。Graphite 是中性备选。新建 EFDS 界面默认采用 §5.9.1 的 Morrow 双主题，在 Web 参考实现中复用其 CSS 角色与组件。已经批准既有配色的项目继续按 §2.2 执行。"
     },
     {
       "id": "SRC-0059",
@@ -641,7 +641,7 @@
       "section": "5.9.1",
       "from": 583,
       "to": 583,
-      "preview": "本节将原始 Morrow Studio 确立为 EFDS 的正向审美参照，而非要求所有项目使用同一个布局或颜色。原始代码为 `example/morrow-studio/`，基线提交 `af40702f4082a23d9f295edbd1a9b29e284870071d90a03"
+      "preview": "原版 Morrow Studio 是 EFDS 审美标准，固定提交为 `af40702f4082a23d9f295edbd1a9b29e284870071d90a03c9c002bcc2910885f`。新建 Web 项目先运行工作树中的 Morrow 和 §3.4.1 的对应示"
     },
     {
       "id": "SRC-0081",
@@ -1208,368 +1208,368 @@
       "chapter": "efds-10",
       "section": "10.1",
       "from": 982,
-      "to": 989,
-      "preview": "| 场景         | 默认导航                     |\n|:-------------|:-----------------------------|\n| 手机         | Bottom Navigation            |\n| 平板"
+      "to": 982,
+      "preview": "没有独立设置页的 Web 应用在顶栏右侧提供语言选择器与主题图标按钮，沿用 Morrow 的控件顺序、键盘焦点和三态循环。主题按钮的可访问名称应包含当前模式，语言选择器应支持系统语言与四个规定的初始语言。设置弹窗若同时提供这些选项，两个入口共享状态并保持同步。"
     },
     {
       "id": "SRC-0152",
       "chapter": "efds-10",
       "section": "10.1",
-      "from": 991,
+      "from": 984,
       "to": 991,
-      "preview": "不是每个项目都必须具备全部导航形式。单一任务在手机上也可仅保留顶栏和内容，不因屏幕尺寸而强行增加底部导航。少量平级目的地可采用可换行的顶部导航（参考 Harbor Inventory）；只有确有多模块需求才引入侧栏（参考 Morrow Studio）。"
+      "preview": "| 场景         | 默认导航                     |\n|:-------------|:-----------------------------|\n| 手机         | Bottom Navigation            |\n| 平板"
     },
     {
       "id": "SRC-0153",
       "chapter": "efds-10",
-      "section": "10.2",
-      "from": 995,
-      "to": 1001,
-      "preview": "1.  当前页面必须具有清晰选中状态。\n2.  返回操作遵循平台习惯。\n3.  页面切换尽可能保留用户输入和工作状态。\n4.  不为展示所有功能而无限增加导航层级。\n5.  导航架构确定后保持稳定，除非产品功能架构发生重大变化。\n6.  不同屏幕可改变导航呈现，但不应随意改变信息"
+      "section": "10.1",
+      "from": 993,
+      "to": 993,
+      "preview": "不是每个项目都必须具备全部导航形式。单一任务在手机上也可仅保留顶栏和内容，不因屏幕尺寸而强行增加底部导航。少量平级目的地可采用可换行的顶部导航（参考 Harbor Inventory）；只有确有多模块需求才引入侧栏（参考 Morrow Studio）。"
     },
     {
       "id": "SRC-0154",
       "chapter": "efds-10",
-      "section": "10.3",
-      "from": 1008,
-      "to": 1008,
-      "preview": "对于具有侧边栏、导航栏或多栏导航结构的桌面端和大屏幕界面，在空间充足时优先采用完整展开状态，以保证功能名称清晰、导航可发现。"
+      "section": "10.2",
+      "from": 997,
+      "to": 1003,
+      "preview": "1.  当前页面必须具有清晰选中状态。\n2.  返回操作遵循平台习惯。\n3.  页面切换尽可能保留用户输入和工作状态。\n4.  不为展示所有功能而无限增加导航层级。\n5.  导航架构确定后保持稳定，除非产品功能架构发生重大变化。\n6.  不同屏幕可改变导航呈现，但不应随意改变信息"
     },
     {
       "id": "SRC-0155",
       "chapter": "efds-10",
       "section": "10.3",
-      "from": 1012,
-      "to": 1021,
-      "preview": "1. **默认展开**：首次进入或没有用户偏好时，大屏幕侧边栏默认展开，显示图标和文字标签。\n2. **提供折叠入口**：在侧边栏顶部或工具栏中提供清晰、克制的图标按钮，用于折叠和重新展开导航。\n3. **允许图标栏模式**：适合的自定义跨平台桌面侧栏，折叠后可以保留图标、隐藏文"
+      "from": 1010,
+      "to": 1010,
+      "preview": "对于具有侧边栏、导航栏或多栏导航结构的桌面端和大屏幕界面，在空间充足时优先采用完整展开状态，以保证功能名称清晰、导航可发现。"
     },
     {
       "id": "SRC-0156",
       "chapter": "efds-10",
       "section": "10.3",
-      "from": 1025,
-      "to": 1025,
-      "preview": "Apple Human Interface Guidelines 的 Sidebars 指南建议：在适当情况下允许用户隐藏和重新显示侧边栏；不要默认隐藏侧边栏，以保持可发现性；并优先采用用户熟悉的平台交互。"
+      "from": 1014,
+      "to": 1023,
+      "preview": "1. **默认展开**：首次进入或没有用户偏好时，大屏幕侧边栏默认展开，显示图标和文字标签。\n2. **提供折叠入口**：在侧边栏顶部或工具栏中提供清晰、克制的图标按钮，用于折叠和重新展开导航。\n3. **允许图标栏模式**：适合的自定义跨平台桌面侧栏，折叠后可以保留图标、隐藏文"
     },
     {
       "id": "SRC-0157",
       "chapter": "efds-10",
       "section": "10.3",
       "from": 1027,
-      "to": 1030,
-      "preview": "- **macOS**：原生侧边栏优先使用系统熟悉的 Show Sidebar / Hide Sidebar 行为。可以在工具栏前导区域提供显示/隐藏按钮，并在 View 菜单中提供相应命令。SwiftUI `NavigationSplitView` 可提供 `sidebarTo"
+      "to": 1027,
+      "preview": "Apple Human Interface Guidelines 的 Sidebars 指南建议：在适当情况下允许用户隐藏和重新显示侧边栏；不要默认隐藏侧边栏，以保持可发现性；并优先采用用户熟悉的平台交互。"
     },
     {
       "id": "SRC-0158",
       "chapter": "efds-10",
       "section": "10.3",
-      "from": 1034,
-      "to": 1034,
-      "preview": "Android 应根据 Window Size Class 和导航项数量选择合适导航："
+      "from": 1029,
+      "to": 1032,
+      "preview": "- **macOS**：原生侧边栏优先使用系统熟悉的 Show Sidebar / Hide Sidebar 行为。可以在工具栏前导区域提供显示/隐藏按钮，并在 View 菜单中提供相应命令。SwiftUI `NavigationSplitView` 可提供 `sidebarTo"
     },
     {
       "id": "SRC-0159",
       "chapter": "efds-10",
       "section": "10.3",
       "from": 1036,
-      "to": 1039,
-      "preview": "- Compact：通常使用 Navigation Bar；导航项较多时可采用合适的 Drawer。\n- Medium：通常考虑 Navigation Rail 或 Drawer。\n- Expanded：可采用 Navigation Rail；导航项较多或需要常驻分组时可采用 P"
+      "to": 1036,
+      "preview": "Android 应根据 Window Size Class 和导航项数量选择合适导航："
     },
     {
       "id": "SRC-0160",
       "chapter": "efds-10",
       "section": "10.3",
-      "from": 1043,
-      "to": 1049,
-      "preview": "- 展开和折叠按钮应与工具栏或侧栏顶部自然融合，不得突兀悬浮。\n- 折叠后的图标尺寸、间距、选中背景和焦点样式应统一。\n- 图标含义不明确时，应保留文字或提供 Tooltip。\n- 侧栏宽度应满足文字标签完整显示，不得长期截断主要导航名称。\n- 展开/折叠动效应短促、自然，并尊重"
+      "from": 1038,
+      "to": 1041,
+      "preview": "- Compact：通常使用 Navigation Bar；导航项较多时可采用合适的 Drawer。\n- Medium：通常考虑 Navigation Rail 或 Drawer。\n- Expanded：可采用 Navigation Rail；导航项较多或需要常驻分组时可采用 P"
     },
     {
       "id": "SRC-0161",
       "chapter": "efds-10",
-      "section": "10.4",
-      "from": 1054,
-      "to": 1060,
-      "preview": "| 可用窗口宽度（Android dp） | 窗口类 | 参考模式（非强制） |\n| --- | --- | --- |\n| <600 | Compact | 少量顶级目的地用 Navigation Bar；更多可用临时 Drawer |\n| 600–839 | Medium |"
+      "section": "10.3",
+      "from": 1045,
+      "to": 1051,
+      "preview": "- 展开和折叠按钮应与工具栏或侧栏顶部自然融合，不得突兀悬浮。\n- 折叠后的图标尺寸、间距、选中背景和焦点样式应统一。\n- 图标含义不明确时，应保留文字或提供 Tooltip。\n- 侧栏宽度应满足文字标签完整显示，不得长期截断主要导航名称。\n- 展开/折叠动效应短促、自然，并尊重"
     },
     {
       "id": "SRC-0162",
       "chapter": "efds-10",
       "section": "10.4",
-      "from": 1062,
+      "from": 1056,
       "to": 1062,
-      "preview": "上述为 Android 官方宽度类参考；Web 可用 600/840 CSS px 为初始断点，不强制等同 Android，Apple 原生按系统适配。实际可用内容宽度、分屏、字号与语言优先。Bottom Navigation 常见 3–5 个顶级目的地，Rail 可从 3–7 "
+      "preview": "| 可用窗口宽度（Android dp） | 窗口类 | 参考模式（非强制） |\n| --- | --- | --- |\n| <600 | Compact | 少量顶级目的地用 Navigation Bar；更多可用临时 Drawer |\n| 600–839 | Medium |"
     },
     {
       "id": "SRC-0163",
-      "chapter": "efds-11",
-      "section": "11.1",
-      "from": 1070,
-      "to": 1070,
-      "preview": "采用精致混合式按钮系统："
+      "chapter": "efds-10",
+      "section": "10.4",
+      "from": 1064,
+      "to": 1064,
+      "preview": "上述为 Android 官方宽度类参考；Web 可用 600/840 CSS px 为初始断点，不强制等同 Android，Apple 原生按系统适配。实际可用内容宽度、分屏、字号与语言优先。Bottom Navigation 常见 3–5 个顶级目的地，Rail 可从 3–7 "
     },
     {
       "id": "SRC-0164",
       "chapter": "efds-11",
       "section": "11.1",
       "from": 1072,
-      "to": 1076,
-      "preview": "-   Primary：主要操作，具有明确强调。\n-   Secondary / Tonal：次要操作。\n-   Outlined：辅助操作。\n-   Text：低强调操作。\n-   Icon Button：图标操作。"
+      "to": 1072,
+      "preview": "采用精致混合式按钮系统："
     },
     {
       "id": "SRC-0165",
       "chapter": "efds-11",
       "section": "11.1",
-      "from": 1078,
+      "from": 1074,
       "to": 1078,
-      "preview": "规则："
+      "preview": "-   Primary：主要操作，具有明确强调。\n-   Secondary / Tonal：次要操作。\n-   Outlined：辅助操作。\n-   Text：低强调操作。\n-   Icon Button：图标操作。"
     },
     {
       "id": "SRC-0166",
       "chapter": "efds-11",
       "section": "11.1",
       "from": 1080,
-      "to": 1088,
-      "preview": "-   一个操作区域原则上只有一个 Primary。\n-   普通按钮采用适度圆角，不默认全部胶囊化。\n-   提供 Compact、Standard、Prominent 等合理尺寸。\n-   移动端满足平台触控目标要求。\n-   支持 Default、Hover、Focus、P"
+      "to": 1080,
+      "preview": "规则："
     },
     {
       "id": "SRC-0167",
       "chapter": "efds-11",
       "section": "11.1",
-      "from": 1090,
+      "from": 1082,
       "to": 1090,
-      "preview": "尺寸参考（逻辑单位，非原生固定值）："
+      "preview": "-   一个操作区域原则上只有一个 Primary。\n-   普通按钮采用适度圆角，不默认全部胶囊化。\n-   提供 Compact、Standard、Prominent 等合理尺寸。\n-   移动端满足平台触控目标要求。\n-   支持 Default、Hover、Focus、P"
     },
     {
       "id": "SRC-0168",
       "chapter": "efds-11",
       "section": "11.1",
       "from": 1092,
-      "to": 1096,
-      "preview": "| 变体 | 视觉高度 | 水平内边距 | 图标间距 |\n| --- | --- | --- | --- |\n| Compact | 36–40（鼠标密集场景可 32） | 12 | 8 |\n| Standard | 40–48 | 16 | 8 |\n| Prominent | "
+      "to": 1092,
+      "preview": "尺寸参考（逻辑单位，非原生固定值）："
     },
     {
       "id": "SRC-0169",
       "chapter": "efds-11",
       "section": "11.1",
-      "from": 1098,
+      "from": 1094,
       "to": 1098,
-      "preview": "按钮使用短动作词，通常单行；长译文允许合理扩宽、换行或增高，不裁掉核心词。一个任务区域默认一个 Primary；相互独立的任务区可以各有主要动作，批量栏或分步流程不自动获得多个同级 Primary。焦点、禁用、危险及 Loading 见 §11.8。使用 Button 语义或原生"
+      "preview": "| 变体 | 视觉高度 | 水平内边距 | 图标间距 |\n| --- | --- | --- | --- |\n| Compact | 36–40（鼠标密集场景可 32） | 12 | 8 |\n| Standard | 40–48 | 16 | 8 |\n| Prominent | "
     },
     {
       "id": "SRC-0170",
       "chapter": "efds-11",
-      "section": "11.2",
-      "from": 1102,
-      "to": 1107,
-      "preview": "-   卡片只用于真正独立的内容或功能模块。\n-   不得把所有内容都装进卡片。\n-   优先使用背景差异、边框和留白。\n-   阴影仅用于必要的空间层级。\n-   可交互卡片必须有清晰交互状态。\n-   静态卡片不应伪装成按钮。"
+      "section": "11.1",
+      "from": 1100,
+      "to": 1100,
+      "preview": "按钮使用短动作词，通常单行；长译文允许合理扩宽、换行或增高，不裁掉核心词。一个任务区域默认一个 Primary；相互独立的任务区可以各有主要动作，批量栏或分步流程不自动获得多个同级 Primary。焦点、禁用、危险及 Loading 见 §11.8。使用 Button 语义或原生"
     },
     {
       "id": "SRC-0171",
       "chapter": "efds-11",
       "section": "11.2",
-      "from": 1109,
+      "from": 1104,
       "to": 1109,
-      "preview": "卡片判定：独立内容、独立操作、可复用模块或确有分组边界需求时采用；否则使用排版和留白。可交互卡片必须有语义、键盘可达和状态反馈，避免整卡点击与内部动作嵌套冲突。"
+      "preview": "-   卡片只用于真正独立的内容或功能模块。\n-   不得把所有内容都装进卡片。\n-   优先使用背景差异、边框和留白。\n-   阴影仅用于必要的空间层级。\n-   可交互卡片必须有清晰交互状态。\n-   静态卡片不应伪装成按钮。"
     },
     {
       "id": "SRC-0172",
       "chapter": "efds-11",
-      "section": "11.3",
-      "from": 1113,
-      "to": 1114,
-      "preview": "包括 Text Field、Search、Select、Checkbox、Radio、Switch、Slider、Date\nPicker 和 File Upload。"
+      "section": "11.2",
+      "from": 1111,
+      "to": 1111,
+      "preview": "卡片判定：独立内容、独立操作、可复用模块或确有分组边界需求时采用；否则使用排版和留白。可交互卡片必须有语义、键盘可达和状态反馈，避免整卡点击与内部动作嵌套冲突。"
     },
     {
       "id": "SRC-0173",
       "chapter": "efds-11",
       "section": "11.3",
-      "from": 1116,
+      "from": 1115,
       "to": 1116,
-      "preview": "规则："
+      "preview": "包括 Text Field、Search、Select、Checkbox、Radio、Switch、Slider、Date\nPicker 和 File Upload。"
     },
     {
       "id": "SRC-0174",
       "chapter": "efds-11",
       "section": "11.3",
       "from": 1118,
-      "to": 1125,
-      "preview": "-   Label 必须清楚，不依赖 Placeholder。\n-   数值输入必须明确单位。\n-   错误信息靠近对应输入项。\n-   不滥用逐字符错误提示。\n-   验证失败或网络错误后保留已输入内容。\n-   高级配置默认折叠。\n-   控件状态和键盘行为必须完整。\n-  "
+      "to": 1118,
+      "preview": "规则："
     },
     {
       "id": "SRC-0175",
       "chapter": "efds-11",
       "section": "11.3",
-      "from": 1127,
+      "from": 1120,
       "to": 1127,
-      "preview": "Text Field 视觉高度通常 44–48；多行输入与大字号按内容增高。Checkbox、Radio、Switch、Slider 等使用原生或等效语义，不套用文本框尺寸。输入状态与表单规则见 §11.8、§12。"
+      "preview": "-   Label 必须清楚，不依赖 Placeholder。\n-   数值输入必须明确单位。\n-   错误信息靠近对应输入项。\n-   不滥用逐字符错误提示。\n-   验证失败或网络错误后保留已输入内容。\n-   高级配置默认折叠。\n-   控件状态和键盘行为必须完整。\n-  "
     },
     {
       "id": "SRC-0176",
       "chapter": "efds-11",
-      "section": "11.4",
-      "from": 1131,
-      "to": 1139,
-      "preview": "| 组件             | 场景                  |\n|:-----------------|:---------------------|\n| Dialog           | 重要确认和关键决策     |\n| Alert           "
+      "section": "11.3",
+      "from": 1129,
+      "to": 1129,
+      "preview": "Text Field 视觉高度通常 44–48；多行输入与大字号按内容增高。Checkbox、Radio、Switch、Slider 等使用原生或等效语义，不套用文本框尺寸。输入状态与表单规则见 §11.8、§12。"
     },
     {
       "id": "SRC-0177",
       "chapter": "efds-11",
       "section": "11.4",
-      "from": 1141,
+      "from": 1133,
       "to": 1141,
-      "preview": "规则："
+      "preview": "| 组件             | 场景                  |\n|:-----------------|:---------------------|\n| Dialog           | 重要确认和关键决策     |\n| Alert           "
     },
     {
       "id": "SRC-0178",
       "chapter": "efds-11",
       "section": "11.4",
       "from": 1143,
-      "to": 1149,
-      "preview": "-   不连续嵌套无意义弹窗。\n-   简单操作不使用全屏弹窗。\n-   可撤销操作优先考虑 Undo。\n-   不可逆操作需要合理确认。\n-   桌面支持键盘操作和 Escape 关闭。\n-   移动端遵循系统返回和手势。\n-   考虑安全区域与软件键盘遮挡。"
+      "to": 1143,
+      "preview": "规则："
     },
     {
       "id": "SRC-0179",
       "chapter": "efds-11",
       "section": "11.4",
-      "from": 1151,
+      "from": 1145,
       "to": 1151,
-      "preview": "选择顺序：若不可逆或重要高风险动作需要明确确认，使用 Dialog/Alert；可撤销的低风险动作优先 Undo；若移动端辅助选择用 Sheet；锚定局部内容用 Popover；复杂独立流程才用 Full-screen Flow。非模态 Tooltip 不承载必需操作或唯一说明。"
+      "preview": "-   不连续嵌套无意义弹窗。\n-   简单操作不使用全屏弹窗。\n-   可撤销操作优先考虑 Undo。\n-   不可逆操作需要合理确认。\n-   桌面支持键盘操作和 Escape 关闭。\n-   移动端遵循系统返回和手势。\n-   考虑安全区域与软件键盘遮挡。"
     },
     {
       "id": "SRC-0180",
       "chapter": "efds-11",
-      "section": "11.5",
-      "from": 1155,
-      "to": 1158,
-      "preview": "-   Chip：筛选、选择和条件组合。\n-   Badge：少量重要状态。\n-   Tag：内容分类。\n-   Status Indicator：真实业务状态。"
+      "section": "11.4",
+      "from": 1153,
+      "to": 1153,
+      "preview": "选择顺序：若不可逆或重要高风险动作需要明确确认，使用 Dialog/Alert；可撤销的低风险动作优先 Undo；若移动端辅助选择用 Sheet；锚定局部内容用 Popover；复杂独立流程才用 Full-screen Flow。非模态 Tooltip 不承载必需操作或唯一说明。"
     },
     {
       "id": "SRC-0181",
       "chapter": "efds-11",
       "section": "11.5",
-      "from": 1160,
+      "from": 1157,
       "to": 1160,
-      "preview": "规则："
+      "preview": "-   Chip：筛选、选择和条件组合。\n-   Badge：少量重要状态。\n-   Tag：内容分类。\n-   Status Indicator：真实业务状态。"
     },
     {
       "id": "SRC-0182",
       "chapter": "efds-11",
       "section": "11.5",
       "from": 1162,
-      "to": 1167,
-      "preview": "-   不为装饰增加 Badge。\n-   不给每个标题都加标签。\n-   普通分类优先中性色。\n-   状态颜色具有明确语义。\n-   不依赖颜色单独表达状态。\n-   同一页面控制彩色标签数量。"
+      "to": 1162,
+      "preview": "规则："
     },
     {
       "id": "SRC-0183",
       "chapter": "efds-11",
       "section": "11.5",
-      "from": 1169,
+      "from": 1164,
       "to": 1169,
-      "preview": "Badge 不设机械数量上限：普通分类中性化，彩色仅用于真实且需要区分的状态。业务状态表格即使有多行也可正确使用颜色，禁止同一页面无意义地给每个标题或卡片加彩色标签。"
+      "preview": "-   不为装饰增加 Badge。\n-   不给每个标题都加标签。\n-   普通分类优先中性色。\n-   状态颜色具有明确语义。\n-   不依赖颜色单独表达状态。\n-   同一页面控制彩色标签数量。"
     },
     {
       "id": "SRC-0184",
       "chapter": "efds-11",
-      "section": "11.6",
-      "from": 1173,
-      "to": 1173,
-      "preview": "列表："
+      "section": "11.5",
+      "from": 1171,
+      "to": 1171,
+      "preview": "Badge 不设机械数量上限：普通分类中性化，彩色仅用于真实且需要区分的状态。业务状态表格即使有多行也可正确使用颜色，禁止同一页面无意义地给每个标题或卡片加彩色标签。"
     },
     {
       "id": "SRC-0185",
       "chapter": "efds-11",
       "section": "11.6",
       "from": 1175,
-      "to": 1178,
-      "preview": "-   用于导航、项目、设置、文件和操作记录。\n-   行高、图标位置和分隔规则统一。\n-   不强制每一行都成为独立卡片。\n-   重要操作不能只隐藏在难发现的手势中。"
+      "to": 1175,
+      "preview": "列表："
     },
     {
       "id": "SRC-0186",
       "chapter": "efds-11",
       "section": "11.6",
-      "from": 1180,
+      "from": 1177,
       "to": 1180,
-      "preview": "表格："
+      "preview": "-   用于导航、项目、设置、文件和操作记录。\n-   行高、图标位置和分隔规则统一。\n-   不强制每一行都成为独立卡片。\n-   重要操作不能只隐藏在难发现的手势中。"
     },
     {
       "id": "SRC-0187",
       "chapter": "efds-11",
       "section": "11.6",
       "from": 1182,
-      "to": 1187,
-      "preview": "-   数值右对齐，文本左对齐。\n-   数字优先使用等宽数字特性。\n-   表头、排序、筛选行为清晰。\n-   根据需要支持信息密度调整。\n-   移动端可横向滚动或重组，但不得静默丢弃重要数据。\n-   空数据、加载失败和无搜索结果必须区分。"
+      "to": 1182,
+      "preview": "表格："
     },
     {
       "id": "SRC-0188",
       "chapter": "efds-11",
       "section": "11.6",
-      "from": 1192,
-      "to": 1192,
-      "preview": "列表普通行 48–56、舒适行 56–64 逻辑单位；专业桌面可更紧凑，触控目标见 §17.2。表格列宽允许按任务调整；排序应有方向及可访问语义，筛选有清除入口，移动端保留完整数据或可进入详情。RTL 中正文用逻辑 start/end，数字按列统一对齐并保留数字方向。异步列表区分"
+      "from": 1184,
+      "to": 1189,
+      "preview": "-   数值右对齐，文本左对齐。\n-   数字优先使用等宽数字特性。\n-   表头、排序、筛选行为清晰。\n-   根据需要支持信息密度调整。\n-   移动端可横向滚动或重组，但不得静默丢弃重要数据。\n-   空数据、加载失败和无搜索结果必须区分。"
     },
     {
       "id": "SRC-0189",
       "chapter": "efds-11",
-      "section": "11.7",
-      "from": 1196,
-      "to": 1196,
-      "preview": "组件组应用 §7.5 的完整对齐规则。具体到工具栏、按钮组、表单组和卡片组，同级元素使用一致的尺寸等级和间距 Token，内容需要不同大小时维持共同基线或边界；优先 Grid/Flex/Stack 等布局，禁止以随意定位修补。"
+      "section": "11.6",
+      "from": 1194,
+      "to": 1194,
+      "preview": "列表普通行 48–56、舒适行 56–64 逻辑单位；专业桌面可更紧凑，触控目标见 §17.2。表格列宽允许按任务调整；排序应有方向及可访问语义，筛选有清除入口，移动端保留完整数据或可进入详情。RTL 中正文用逻辑 start/end，数字按列统一对齐并保留数字方向。异步列表区分"
     },
     {
       "id": "SRC-0190",
       "chapter": "efds-11",
-      "section": "11.8",
-      "from": 1200,
-      "to": 1200,
-      "preview": "项目实际使用的组件必须定义：用途/不适用场景、变体、尺寸与内边距、内容规则、状态、角色与名称、键盘/焦点/触控、平台映射、响应式、颜色/形状/阴影/动效 Token。小项目可直接用组件接口、原生语义和简短注释表达，不要求每个组件另建文档。"
+      "section": "11.7",
+      "from": 1198,
+      "to": 1198,
+      "preview": "组件组应用 §7.5 的完整对齐规则。具体到工具栏、按钮组、表单组和卡片组，同级元素使用一致的尺寸等级和间距 Token，内容需要不同大小时维持共同基线或边界；优先 Grid/Flex/Stack 等布局，禁止以随意定位修补。"
     },
     {
       "id": "SRC-0191",
       "chapter": "efds-11",
       "section": "11.8",
       "from": 1202,
-      "to": 1213,
-      "preview": "| 状态 | 视觉与行为 |\n| --- | --- |\n| Default | 正常可用，语义角色和可用动作明确 |\n| Hover | 仅支持 hover 的输入设备，轻微叠层；不是触屏唯一反馈 |\n| Focus | 清晰可见的 Focus Token，键盘可达；见 §17"
+      "to": 1202,
+      "preview": "项目实际使用的组件必须定义：用途/不适用场景、变体、尺寸与内边距、内容规则、状态、角色与名称、键盘/焦点/触控、平台映射、响应式、颜色/形状/阴影/动效 Token。小项目可直接用组件接口、原生语义和简短注释表达，不要求每个组件另建文档。"
     },
     {
       "id": "SRC-0192",
       "chapter": "efds-11",
       "section": "11.8",
-      "from": 1215,
-      "to": 1220,
-      "preview": "| 组件 | Token / 内容 / 关键约束 | 平台映射 |\n| --- | --- | --- |\n| Button | §11.1 尺寸；Primary/On Primary、Tonal/Outline、Focus、Radius、Motion；危险用独立状态色 | 系统"
+      "from": 1204,
+      "to": 1215,
+      "preview": "| 状态 | 视觉与行为 |\n| --- | --- |\n| Default | 正常可用，语义角色和可用动作明确 |\n| Hover | 仅支持 hover 的输入设备，轻微叠层；不是触屏唯一反馈 |\n| Focus | 清晰可见的 Focus Token，键盘可达；见 §17"
     },
     {
       "id": "SRC-0193",
       "chapter": "efds-11",
       "section": "11.8",
-      "from": 1222,
+      "from": 1217,
       "to": 1222,
-      "preview": "通用触控目标见 §17.2，状态颜色见 §5.8，状态动效见 §15。反馈优先系统适合的非模态方式（Material Snackbar 或平台等效），可撤销操作提供 Undo；不伪造成功、进度或空数据。"
+      "preview": "| 组件 | Token / 内容 / 关键约束 | 平台映射 |\n| --- | --- | --- |\n| Button | §11.1 尺寸；Primary/On Primary、Tonal/Outline、Focus、Radius、Motion；危险用独立状态色 | 系统"
     },
     {
       "id": "SRC-0194",
-      "chapter": "efds-12",
-      "section": "efds-12",
-      "from": 1228,
-      "to": 1228,
-      "preview": "采用情境自适应 A+B+C："
+      "chapter": "efds-11",
+      "section": "11.8",
+      "from": 1224,
+      "to": 1224,
+      "preview": "通用触控目标见 §17.2，状态颜色见 §5.8，状态动效见 §15。反馈优先系统适合的非模态方式（Material Snackbar 或平台等效），可撤销操作提供 Undo；不伪造成功、进度或空数据。"
     },
     {
       "id": "SRC-0195",
       "chapter": "efds-12",
       "section": "efds-12",
       "from": 1230,
-      "to": 1232,
-      "preview": "-   A：极简表单，适合简单任务。\n-   B：分组式渐进表单，适合普通业务。\n-   C：专业配置型表单，适合工程、科研和复杂参数。"
+      "to": 1230,
+      "preview": "采用情境自适应 A+B+C："
     },
     {
       "id": "SRC-0196",
       "chapter": "efds-12",
       "section": "efds-12",
-      "from": 1234,
+      "from": 1232,
       "to": 1234,
-      "preview": "核心原则："
+      "preview": "-   A：极简表单，适合简单任务。\n-   B：分组式渐进表单，适合普通业务。\n-   C：专业配置型表单，适合工程、科研和复杂参数。"
     },
     {
       "id": "SRC-0197",
@@ -1577,7 +1577,7 @@
       "section": "efds-12",
       "from": 1236,
       "to": 1236,
-      "preview": "**最少必要字段，默认简洁，高级选项按需展开。**"
+      "preview": "核心原则："
     },
     {
       "id": "SRC-0198",
@@ -1585,39 +1585,39 @@
       "section": "efds-12",
       "from": 1238,
       "to": 1238,
-      "preview": "强制要求："
+      "preview": "**最少必要字段，默认简洁，高级选项按需展开。**"
     },
     {
       "id": "SRC-0199",
       "chapter": "efds-12",
       "section": "efds-12",
       "from": 1240,
-      "to": 1249,
-      "preview": "1.  必填和选填明确区分。\n2.  Placeholder 不得代替 Label。\n3.  输入错误及时、清晰地反馈。\n4.  不因验证失败丢失输入。\n5.  提交期间防止重复操作。\n6.  提交失败保留表单内容。\n7.  不为视觉丰富而增加无意义字段。\n8.  小屏幕默认单列"
+      "to": 1240,
+      "preview": "强制要求："
     },
     {
       "id": "SRC-0200",
       "chapter": "efds-12",
-      "section": "12.1",
-      "from": 1256,
-      "to": 1256,
-      "preview": "默认在首次离开已交互字段（onBlur）时校验，在修正已有错误时 onChange 更新，在提交时全量校验并定位首个错误；中文/日文 IME 组合输入期间不打断。服务端校验仍是最终事实来源，异步校验处理竞态。高级选项不得隐藏必填、关键安全字段或影响价格/后果的必要信息。错误文案按"
+      "section": "efds-12",
+      "from": 1242,
+      "to": 1251,
+      "preview": "1.  必填和选填明确区分。\n2.  Placeholder 不得代替 Label。\n3.  输入错误及时、清晰地反馈。\n4.  不因验证失败丢失输入。\n5.  提交期间防止重复操作。\n6.  提交失败保留表单内容。\n7.  不为视觉丰富而增加无意义字段。\n8.  小屏幕默认单列"
     },
     {
       "id": "SRC-0201",
-      "chapter": "efds-13",
-      "section": "13.1",
-      "from": 1264,
-      "to": 1264,
-      "preview": "内容宽度、代码、表格、媒体及仪表盘布局统一见 §7.2–7.3；长文采用 §6 的编辑式排版，代码支持复制并保留真实文本。"
+      "chapter": "efds-12",
+      "section": "12.1",
+      "from": 1258,
+      "to": 1258,
+      "preview": "默认在首次离开已交互字段（onBlur）时校验，在修正已有错误时 onChange 更新，在提交时全量校验并定位首个错误；中文/日文 IME 组合输入期间不打断。服务端校验仍是最终事实来源，异步校验处理竞态。高级选项不得隐藏必填、关键安全字段或影响价格/后果的必要信息。错误文案按"
     },
     {
       "id": "SRC-0202",
       "chapter": "efds-13",
-      "section": "13.2",
-      "from": 1268,
-      "to": 1268,
-      "preview": "长文章可以采用主流 Markdown 进行保存、管理和展示。"
+      "section": "13.1",
+      "from": 1266,
+      "to": 1266,
+      "preview": "内容宽度、代码、表格、媒体及仪表盘布局统一见 §7.2–7.3；长文采用 §6 的编辑式排版，代码支持复制并保留真实文本。"
     },
     {
       "id": "SRC-0203",
@@ -1625,79 +1625,79 @@
       "section": "13.2",
       "from": 1270,
       "to": 1270,
-      "preview": "建议："
+      "preview": "长文章可以采用主流 Markdown 进行保存、管理和展示。"
     },
     {
       "id": "SRC-0204",
       "chapter": "efds-13",
       "section": "13.2",
       "from": 1272,
-      "to": 1280,
-      "preview": "-   CommonMark 作为基础。\n-   GitHub Flavored Markdown（GFM）作为常用扩展。\n-   按需支持数学公式。\n-   Markdown 源文件优先保留，保证可移植性。\n-   元数据与正文分离。\n-   图片和附件使用独立资源目录。\n- "
+      "to": 1272,
+      "preview": "建议："
     },
     {
       "id": "SRC-0205",
       "chapter": "efds-13",
       "section": "13.2",
-      "from": 1282,
+      "from": 1274,
       "to": 1282,
-      "preview": "不可信 Markdown 默认禁用原始 HTML 或使用成熟清洗器白名单；限制链接协议（如 https/http、按需 mailto，拒绝 javascript 等不安全协议）；代码块必须转义；外部图片按项目隐私策略允许、代理或阻止，避免未经同意的追踪与不受控请求；附件路径和下载"
+      "preview": "-   CommonMark 作为基础。\n-   GitHub Flavored Markdown（GFM）作为常用扩展。\n-   按需支持数学公式。\n-   Markdown 源文件优先保留，保证可移植性。\n-   元数据与正文分离。\n-   图片和附件使用独立资源目录。\n- "
     },
     {
       "id": "SRC-0206",
       "chapter": "efds-13",
-      "section": "13.3",
-      "from": 1286,
-      "to": 1286,
-      "preview": "默认采用 B：轻量目录与阅读进度。"
+      "section": "13.2",
+      "from": 1284,
+      "to": 1284,
+      "preview": "不可信 Markdown 默认禁用原始 HTML 或使用成熟清洗器白名单；限制链接协议（如 https/http、按需 mailto，拒绝 javascript 等不安全协议）；代码块必须转义；外部图片按项目隐私策略允许、代理或阻止，避免未经同意的追踪与不受控请求；附件路径和下载"
     },
     {
       "id": "SRC-0207",
       "chapter": "efds-13",
       "section": "13.3",
       "from": 1288,
-      "to": 1294,
-      "preview": "-   按需自动生成目录，短文章不显示。\n-   当前阅读章节高亮。\n-   轻量阅读进度提示。\n-   桌面端可使用侧边目录。\n-   移动端使用可展开目录面板。\n-   点击目录平滑跳转，并正确处理标题定位。\n-   切换主题、语言或窗口尺寸时尽可能保留阅读位置。"
+      "to": 1288,
+      "preview": "默认采用 B：轻量目录与阅读进度。"
     },
     {
       "id": "SRC-0208",
       "chapter": "efds-13",
       "section": "13.3",
-      "from": 1296,
+      "from": 1290,
       "to": 1296,
-      "preview": "书签、批注、阅读统计和复杂阅读模式仅在阅读为核心业务的产品中引入。"
+      "preview": "-   按需自动生成目录，短文章不显示。\n-   当前阅读章节高亮。\n-   轻量阅读进度提示。\n-   桌面端可使用侧边目录。\n-   移动端使用可展开目录面板。\n-   点击目录平滑跳转，并正确处理标题定位。\n-   切换主题、语言或窗口尺寸时尽可能保留阅读位置。"
     },
     {
       "id": "SRC-0209",
       "chapter": "efds-13",
       "section": "13.3",
-      "from": 1301,
-      "to": 1301,
-      "preview": "目录参考触发条件：例如 ≥4 个有意义的二/三级标题或明显超出一屏的长文；阈值按内容决定，不是固定字数。保留标题层级，优先稳定锚点，当前章节以视口中最近的有效标题（可用 IntersectionObserver）判定；支持键盘和直接链接。阅读进度不打断内容，可隐藏（阅读产品可提供"
+      "from": 1298,
+      "to": 1298,
+      "preview": "书签、批注、阅读统计和复杂阅读模式仅在阅读为核心业务的产品中引入。"
     },
     {
       "id": "SRC-0210",
-      "chapter": "efds-14",
-      "section": "efds-14",
-      "from": 1307,
-      "to": 1307,
-      "preview": "采用情境自适应 A+B+C："
+      "chapter": "efds-13",
+      "section": "13.3",
+      "from": 1303,
+      "to": 1303,
+      "preview": "目录参考触发条件：例如 ≥4 个有意义的二/三级标题或明显超出一屏的长文；阈值按内容决定，不是固定字数。保留标题层级，优先稳定锚点，当前章节以视口中最近的有效标题（可用 IntersectionObserver）判定；支持键盘和直接链接。阅读进度不打断内容，可隐藏（阅读产品可提供"
     },
     {
       "id": "SRC-0211",
       "chapter": "efds-14",
       "section": "efds-14",
       "from": 1309,
-      "to": 1311,
-      "preview": "-   A · Editorial：主页和概览，极简、突出关键指标。\n-   B · Modern Analytics：普通统计、管理页面和业务仪表盘。\n-   C · Technical Analysis：科研、工程和复杂数据分析。"
+      "to": 1309,
+      "preview": "采用情境自适应 A+B+C："
     },
     {
       "id": "SRC-0212",
       "chapter": "efds-14",
       "section": "efds-14",
-      "from": 1313,
+      "from": 1311,
       "to": 1313,
-      "preview": "数据准确性高于装饰效果。"
+      "preview": "-   A · Editorial：主页和概览，极简、突出关键指标。\n-   B · Modern Analytics：普通统计、管理页面和业务仪表盘。\n-   C · Technical Analysis：科研、工程和复杂数据分析。"
     },
     {
       "id": "SRC-0213",
@@ -1705,263 +1705,263 @@
       "section": "efds-14",
       "from": 1315,
       "to": 1315,
-      "preview": "强制规则："
+      "preview": "数据准确性高于装饰效果。"
     },
     {
       "id": "SRC-0214",
       "chapter": "efds-14",
       "section": "efds-14",
       "from": 1317,
-      "to": 1326,
-      "preview": "1.  不得为了视觉效果扭曲数据比例。\n2.  正确标注单位、坐标轴和数据范围。\n3.  多系列图表必须清晰区分。\n4.  不单纯依赖颜色区分数据。\n5.  支持必要 Tooltip、图例和数据详情。\n6.  深浅主题下图表必须可读。\n7.  缺失值、异常值和零值必须正确区分。\n"
+      "to": 1317,
+      "preview": "强制规则："
     },
     {
       "id": "SRC-0215",
       "chapter": "efds-14",
-      "section": "14.1",
-      "from": 1333,
-      "to": 1339,
-      "preview": "| 类型 | 适合 | 避免 |\n| --- | --- | --- |\n| 折线 | 时间、连续趋势 | 无序类别连线、跨缺失值默认连线 |\n| 柱状 | 类别/数量比较 | 截断零基线造成比例误导 |\n| 面积 | 总量或累计趋势 | 多组严重遮挡、非零基线误导 |\n| 散点"
+      "section": "efds-14",
+      "from": 1319,
+      "to": 1328,
+      "preview": "1.  不得为了视觉效果扭曲数据比例。\n2.  正确标注单位、坐标轴和数据范围。\n3.  多系列图表必须清晰区分。\n4.  不单纯依赖颜色区分数据。\n5.  支持必要 Tooltip、图例和数据详情。\n6.  深浅主题下图表必须可读。\n7.  缺失值、异常值和零值必须正确区分。\n"
     },
     {
       "id": "SRC-0216",
       "chapter": "efds-14",
       "section": "14.1",
-      "from": 1341,
+      "from": 1335,
       "to": 1341,
-      "preview": "颜色参考 §5.8；颜色结合线型、标记、纹理或直接标签，按真实相邻背景验证。缺失值使用间断/明确 N/A，零值按真实零点表示，异常值保留并标注或说明过滤规则，不能静默删除。移动端可用摘要、数据表、横向滚动、下钻或简化图形但保留原数据入口。可访问替代内容提供关键结论、单位、数据或表"
+      "preview": "| 类型 | 适合 | 避免 |\n| --- | --- | --- |\n| 折线 | 时间、连续趋势 | 无序类别连线、跨缺失值默认连线 |\n| 柱状 | 类别/数量比较 | 截断零基线造成比例误导 |\n| 面积 | 总量或累计趋势 | 多组严重遮挡、非零基线误导 |\n| 散点"
     },
     {
       "id": "SRC-0217",
-      "chapter": "efds-15",
-      "section": "15.1",
-      "from": 1349,
-      "to": 1349,
-      "preview": "采用 Apple-inspired Motion + Material 3 Interaction Model："
+      "chapter": "efds-14",
+      "section": "14.1",
+      "from": 1343,
+      "to": 1343,
+      "preview": "颜色参考 §5.8；颜色结合线型、标记、纹理或直接标签，按真实相邻背景验证。缺失值使用间断/明确 N/A，零值按真实零点表示，异常值保留并标注或说明过滤规则，不能静默删除。移动端可用摘要、数据表、横向滚动、下钻或简化图形但保留原数据入口。可访问替代内容提供关键结论、单位、数据或表"
     },
     {
       "id": "SRC-0218",
       "chapter": "efds-15",
       "section": "15.1",
       "from": 1351,
-      "to": 1356,
-      "preview": "-   自然。\n-   连贯。\n-   克制。\n-   精致。\n-   快速。\n-   一致。"
+      "to": 1351,
+      "preview": "采用 Apple-inspired Motion + Material 3 Interaction Model："
     },
     {
       "id": "SRC-0219",
       "chapter": "efds-15",
       "section": "15.1",
-      "from": 1358,
+      "from": 1353,
       "to": 1358,
-      "preview": "动画服务于理解和操作，不抢夺注意力。"
+      "preview": "-   自然。\n-   连贯。\n-   克制。\n-   精致。\n-   快速。\n-   一致。"
     },
     {
       "id": "SRC-0220",
       "chapter": "efds-15",
-      "section": "15.2",
-      "from": 1362,
-      "to": 1367,
-      "preview": "-   Micro Interaction：按钮、开关和选中反馈。\n-   State Transition：展开、折叠和状态变化。\n-   Spatial Transition：页面、窗口和面板切换。\n-   Feedback Motion：成功、错误和加载。\n-   Gest"
+      "section": "15.1",
+      "from": 1360,
+      "to": 1360,
+      "preview": "动画服务于理解和操作，不抢夺注意力。"
     },
     {
       "id": "SRC-0221",
       "chapter": "efds-15",
-      "section": "15.3",
-      "from": 1371,
-      "to": 1371,
-      "preview": "以下为全局建议默认值，不是平台强制时长："
+      "section": "15.2",
+      "from": 1364,
+      "to": 1369,
+      "preview": "-   Micro Interaction：按钮、开关和选中反馈。\n-   State Transition：展开、折叠和状态变化。\n-   Spatial Transition：页面、窗口和面板切换。\n-   Feedback Motion：成功、错误和加载。\n-   Gest"
     },
     {
       "id": "SRC-0222",
       "chapter": "efds-15",
       "section": "15.3",
       "from": 1373,
-      "to": 1382,
-      "preview": "| Token      | 参考时长 | 场景            |\n|:-----------|:--------:|:----------------|\n| Instant    |   0ms    | 减少动效模式    |\n| Micro      |  100m"
+      "to": 1373,
+      "preview": "以下为全局建议默认值，不是平台强制时长："
     },
     {
       "id": "SRC-0223",
       "chapter": "efds-15",
       "section": "15.3",
-      "from": 1384,
-      "to": 1385,
-      "preview": "普通界面反馈通常控制在 100～250ms，页面转场通常控制在 200～350ms。超过\n500ms 的普通 UI 动画需要明确理由。动画不得阻塞操作。"
+      "from": 1375,
+      "to": 1384,
+      "preview": "| Token      | 参考时长 | 场景            |\n|:-----------|:--------:|:----------------|\n| Instant    |   0ms    | 减少动效模式    |\n| Micro      |  100m"
     },
     {
       "id": "SRC-0224",
       "chapter": "efds-15",
-      "section": "15.4",
-      "from": 1389,
-      "to": 1392,
-      "preview": "-   Standard：普通状态变化。\n-   Decelerate：元素进入并停稳。\n-   Accelerate：元素离开。\n-   Spring：手势、吸附和空间运动。"
+      "section": "15.3",
+      "from": 1386,
+      "to": 1387,
+      "preview": "普通界面反馈通常控制在 100～250ms，页面转场通常控制在 200～350ms。超过\n500ms 的普通 UI 动画需要明确理由。动画不得阻塞操作。"
     },
     {
       "id": "SRC-0225",
       "chapter": "efds-15",
       "section": "15.4",
-      "from": 1394,
-      "to": 1395,
-      "preview": "Spring 默认低弹性、高阻尼，不做夸张回弹。Linear\n主要用于连续进度或旋转，不作为普通 UI 转场默认。"
+      "from": 1391,
+      "to": 1394,
+      "preview": "-   Standard：普通状态变化。\n-   Decelerate：元素进入并停稳。\n-   Accelerate：元素离开。\n-   Spring：手势、吸附和空间运动。"
     },
     {
       "id": "SRC-0226",
       "chapter": "efds-15",
-      "section": "15.5",
-      "from": 1399,
-      "to": 1411,
-      "preview": "-   Button：轻微状态反馈，不夸张缩放。\n-   Switch：平滑滑动，状态同步。\n-   Checkbox：简洁勾选动画。\n-   Card：选中时轻微改变表面或阴影。\n-   Dialog：淡入与轻微空间变化。\n-   Bottom Sheet：跟随手势。\n-   "
+      "section": "15.4",
+      "from": 1396,
+      "to": 1397,
+      "preview": "Spring 默认低弹性、高阻尼，不做夸张回弹。Linear\n主要用于连续进度或旋转，不作为普通 UI 转场默认。"
     },
     {
       "id": "SRC-0227",
       "chapter": "efds-15",
       "section": "15.5",
-      "from": 1413,
+      "from": 1401,
       "to": 1413,
-      "preview": "不得为了炫技让所有页面都左右滑动。"
+      "preview": "-   Button：轻微状态反馈，不夸张缩放。\n-   Switch：平滑滑动，状态同步。\n-   Checkbox：简洁勾选动画。\n-   Card：选中时轻微改变表面或阴影。\n-   Dialog：淡入与轻微空间变化。\n-   Bottom Sheet：跟随手势。\n-   "
     },
     {
       "id": "SRC-0228",
       "chapter": "efds-15",
-      "section": "15.6",
-      "from": 1417,
-      "to": 1423,
-      "preview": "-   iOS / macOS：优先使用 SwiftUI、UIKit、AppKit 原生动画和转场。\n-   Android：优先使用 Material 3 和 Compose 原生动画，尊重 Predictive\n    Back。\n-   Windows：尊重窗口、焦点、键盘"
+      "section": "15.5",
+      "from": 1415,
+      "to": 1415,
+      "preview": "不得为了炫技让所有页面都左右滑动。"
     },
     {
       "id": "SRC-0229",
       "chapter": "efds-15",
-      "section": "15.7",
-      "from": 1427,
-      "to": 1432,
-      "preview": "-   Apple 平台使用系统原生触觉。\n-   Android 使用系统 HapticFeedbackConstants 等标准能力。\n-   普通点击不要求每次都产生触觉。\n-   重要状态变化可使用适度反馈。\n-   不支持高级触觉的设备应降级。\n-   避免长时间、粗糙"
+      "section": "15.6",
+      "from": 1419,
+      "to": 1425,
+      "preview": "-   iOS / macOS：优先使用 SwiftUI、UIKit、AppKit 原生动画和转场。\n-   Android：优先使用 Material 3 和 Compose 原生动画，尊重 Predictive\n    Back。\n-   Windows：尊重窗口、焦点、键盘"
     },
     {
       "id": "SRC-0230",
       "chapter": "efds-15",
-      "section": "15.8",
-      "from": 1436,
-      "to": 1441,
-      "preview": "-   默认静音。\n-   暂不引入第三方音效库。\n-   有必要时使用系统原生音效。\n-   不自行增加背景音乐。\n-   不为每个成功、失败状态自动发声。\n-   不绕过系统静音和用户音频偏好。"
+      "section": "15.7",
+      "from": 1429,
+      "to": 1434,
+      "preview": "-   Apple 平台使用系统原生触觉。\n-   Android 使用系统 HapticFeedbackConstants 等标准能力。\n-   普通点击不要求每次都产生触觉。\n-   重要状态变化可使用适度反馈。\n-   不支持高级触觉的设备应降级。\n-   避免长时间、粗糙"
     },
     {
       "id": "SRC-0231",
       "chapter": "efds-15",
-      "section": "15.9",
-      "from": 1445,
-      "to": 1445,
-      "preview": "必须响应平台减少动态效果设置："
+      "section": "15.8",
+      "from": 1438,
+      "to": 1443,
+      "preview": "-   默认静音。\n-   暂不引入第三方音效库。\n-   有必要时使用系统原生音效。\n-   不自行增加背景音乐。\n-   不为每个成功、失败状态自动发声。\n-   不绕过系统静音和用户音频偏好。"
     },
     {
       "id": "SRC-0232",
       "chapter": "efds-15",
       "section": "15.9",
       "from": 1447,
-      "to": 1451,
-      "preview": "-   取消或简化大幅滑动、缩放、视差和复杂弹簧。\n-   停止非必要自动循环装饰。\n-   复杂转场降级为轻量淡入淡出或直接切换。\n-   保留选中、层级和操作结果的清晰反馈。\n-   不允许用动画作为传达重要信息的唯一方式。"
+      "to": 1447,
+      "preview": "必须响应平台减少动态效果设置："
     },
     {
       "id": "SRC-0233",
       "chapter": "efds-15",
-      "section": "15.10",
-      "from": 1458,
-      "to": 1463,
-      "preview": "| 原动效 | Reduced Motion 替代 |\n| --- | --- |\n| 大幅滑动、缩放、3D | 即时切换或短淡入淡出 |\n| 共享元素、复杂弹簧 | 保留状态关联，取消大幅运动 |\n| 视差、循环装饰 | 停止 |\n| 真实加载 | 静态状态/文字，必要时轻量进"
+      "section": "15.9",
+      "from": 1449,
+      "to": 1453,
+      "preview": "-   取消或简化大幅滑动、缩放、视差和复杂弹簧。\n-   停止非必要自动循环装饰。\n-   复杂转场降级为轻量淡入淡出或直接切换。\n-   保留选中、层级和操作结果的清晰反馈。\n-   不允许用动画作为传达重要信息的唯一方式。"
     },
     {
       "id": "SRC-0234",
       "chapter": "efds-15",
       "section": "15.10",
-      "from": 1465,
+      "from": 1460,
       "to": 1465,
-      "preview": "SwiftUI 使用系统动画及 `accessibilityReduceMotion`，Compose 使用原生 animation API 并尊重系统动画设置，Web 使用 CSS/WAAPI 与 `prefers-reduced-motion`。自定义弹簧可从阻尼比 0.8–"
+      "preview": "| 原动效 | Reduced Motion 替代 |\n| --- | --- |\n| 大幅滑动、缩放、3D | 即时切换或短淡入淡出 |\n| 共享元素、复杂弹簧 | 保留状态关联，取消大幅运动 |\n| 视差、循环装饰 | 停止 |\n| 真实加载 | 静态状态/文字，必要时轻量进"
     },
     {
       "id": "SRC-0235",
-      "chapter": "efds-16",
-      "section": "16.1",
-      "from": 1473,
-      "to": 1478,
-      "preview": "| 语言     | Locale |\n|:---------|:-------|\n| 简体中文 | zh-CN  |\n| 英语     | en     |\n| 日语     | ja     |\n| 瑞典语   | sv     |"
+      "chapter": "efds-15",
+      "section": "15.10",
+      "from": 1467,
+      "to": 1467,
+      "preview": "SwiftUI 使用系统动画及 `accessibilityReduceMotion`，Compose 使用原生 animation API 并尊重系统动画设置，Web 使用 CSS/WAAPI 与 `prefers-reduced-motion`。自定义弹簧可从阻尼比 0.8–"
     },
     {
       "id": "SRC-0236",
       "chapter": "efds-16",
       "section": "16.1",
-      "from": 1480,
+      "from": 1475,
       "to": 1480,
-      "preview": "默认跟随系统语言；用户显式选择优先并持久化，提供恢复跟随系统的入口。系统语言不受支持或无法检测时回退英文。项目不得插入其他默认语言覆盖这一已确认的回退规则。原生优先使用适用的 per-app language/系统语言机制，避免两套设置冲突。"
+      "preview": "| 语言     | Locale |\n|:---------|:-------|\n| 简体中文 | zh-CN  |\n| 英语     | en     |\n| 日语     | ja     |\n| 瑞典语   | sv     |"
     },
     {
       "id": "SRC-0237",
       "chapter": "efds-16",
-      "section": "16.2",
-      "from": 1484,
-      "to": 1487,
-      "preview": "-   有专门设置界面的项目：语言与主题放在同一设置大分区。\n-   无专门设置界面的项目：在适合的全局位置提供简洁图标入口。\n-   图标必须具有明确无障碍名称。\n-   语言切换后尽可能保留当前页面和用户状态。"
+      "section": "16.1",
+      "from": 1482,
+      "to": 1482,
+      "preview": "默认跟随系统语言；用户显式选择优先并持久化，提供恢复跟随系统的入口。系统语言不受支持或无法检测时回退英文。项目不得插入其他默认语言覆盖这一已确认的回退规则。原生优先使用适用的 per-app language/系统语言机制，避免两套设置冲突。"
     },
     {
       "id": "SRC-0238",
       "chapter": "efds-16",
-      "section": "16.3",
-      "from": 1491,
-      "to": 1499,
-      "preview": "-   使用规范 i18n 资源管理。\n-   用户可见文案不得大量硬编码在组件中。\n-   正确处理日期、数字、货币和单复数。\n-   不通过简单字符串拼接生成复杂句子。\n-   缺失翻译应可检测。\n-   各语言需独立审校。\n-   不得使用机械翻译或生硬的中文。\n-   测"
+      "section": "16.2",
+      "from": 1486,
+      "to": 1489,
+      "preview": "-   有专门设置界面的项目：语言与主题放在同一设置大分区。\n-   无专门设置界面的项目：在适合的全局位置提供简洁图标入口。\n-   图标必须具有明确无障碍名称。\n-   语言切换后尽可能保留当前页面和用户状态。"
     },
     {
       "id": "SRC-0239",
       "chapter": "efds-16",
-      "section": "16.4",
-      "from": 1506,
-      "to": 1506,
-      "preview": "使用语义 key，例如 `settings.appearance.theme.system`、`files.upload.error.sizeLimit`；完整句子使用参数化消息（ICU MessageFormat 或平台原生复数规则），Web 使用 Intl，原生使用对应本地化"
+      "section": "16.3",
+      "from": 1493,
+      "to": 1501,
+      "preview": "-   使用规范 i18n 资源管理。\n-   用户可见文案不得大量硬编码在组件中。\n-   正确处理日期、数字、货币和单复数。\n-   不通过简单字符串拼接生成复杂句子。\n-   缺失翻译应可检测。\n-   各语言需独立审校。\n-   不得使用机械翻译或生硬的中文。\n-   测"
     },
     {
       "id": "SRC-0240",
-      "chapter": "efds-17",
-      "section": "efds-17",
-      "from": 1512,
-      "to": 1513,
-      "preview": "以 Apple 的无障碍设计质量作为重要参考，同时遵循 Android 原生无障碍要求和\nWeb WCAG 2.2 AA。"
+      "chapter": "efds-16",
+      "section": "16.4",
+      "from": 1508,
+      "to": 1508,
+      "preview": "使用语义 key，例如 `settings.appearance.theme.system`、`files.upload.error.sizeLimit`；完整句子使用参数化消息（ICU MessageFormat 或平台原生复数规则），Web 使用 Intl，原生使用对应本地化"
     },
     {
       "id": "SRC-0241",
       "chapter": "efds-17",
-      "section": "17.1",
-      "from": 1517,
-      "to": 1526,
-      "preview": "-   文字和控件具有足够对比度。\n-   支持系统文字放大。\n-   支持键盘操作和可见焦点。\n-   控件有明确语义名称。\n-   屏幕阅读器顺序合理。\n-   触控区域符合平台规范。\n-   不仅依赖颜色传达状态。\n-   表单错误可被辅助技术识别。\n-   动效尊重系统减"
+      "section": "efds-17",
+      "from": 1514,
+      "to": 1515,
+      "preview": "以 Apple 的无障碍设计质量作为重要参考，同时遵循 Android 原生无障碍要求和\nWeb WCAG 2.2 AA。"
     },
     {
       "id": "SRC-0242",
       "chapter": "efds-17",
-      "section": "17.2",
-      "from": 1530,
-      "to": 1533,
-      "preview": "-   iOS / iPadOS：优先达到 44pt。\n-   Android：优先达到 48dp。\n-   Web：优先达到 44 CSS px（EFDS 舒适目标）；WCAG 2.2 AA 2.5.8 通常要求至少 24×24 CSS px 或满足其间距/其他例外，不将 44"
+      "section": "17.1",
+      "from": 1519,
+      "to": 1528,
+      "preview": "-   文字和控件具有足够对比度。\n-   支持系统文字放大。\n-   支持键盘操作和可见焦点。\n-   控件有明确语义名称。\n-   屏幕阅读器顺序合理。\n-   触控区域符合平台规范。\n-   不仅依赖颜色传达状态。\n-   表单错误可被辅助技术识别。\n-   动效尊重系统减"
     },
     {
       "id": "SRC-0243",
       "chapter": "efds-17",
-      "section": "17.3",
-      "from": 1537,
-      "to": 1538,
-      "preview": "自动化检查不能替代人工辅助技术测试。重要流程应使用\nVoiceOver、TalkBack、键盘导航和适用的辅助技术验证。"
+      "section": "17.2",
+      "from": 1532,
+      "to": 1535,
+      "preview": "-   iOS / iPadOS：优先达到 44pt。\n-   Android：优先达到 48dp。\n-   Web：优先达到 44 CSS px（EFDS 舒适目标）；WCAG 2.2 AA 2.5.8 通常要求至少 24×24 CSS px 或满足其间距/其他例外，不将 44"
     },
     {
       "id": "SRC-0244",
       "chapter": "efds-17",
-      "section": "17.4",
-      "from": 1545,
-      "to": 1547,
-      "preview": "- 原生优先平台无障碍 API；Web 优先语义 HTML，再按需补充 ARIA。模态打开时焦点进入合适元素，Tab/Shift+Tab 留在模态内，背景不可交互，关闭后恢复触发元素或合理后继位置；非模态不锁焦点。路由切换根据任务将焦点移至主标题/主内容或合理保留位置，并更新标题"
+      "section": "17.3",
+      "from": 1539,
+      "to": 1540,
+      "preview": "自动化检查不能替代人工辅助技术测试。重要流程应使用\nVoiceOver、TalkBack、键盘导航和适用的辅助技术验证。"
     },
     {
       "id": "SRC-0245",
-      "chapter": "efds-18",
-      "section": "18.1",
-      "from": 1555,
-      "to": 1555,
-      "preview": "全局品牌签名与标语："
+      "chapter": "efds-17",
+      "section": "17.4",
+      "from": 1547,
+      "to": 1549,
+      "preview": "- 原生优先平台无障碍 API；Web 优先语义 HTML，再按需补充 ARIA。模态打开时焦点进入合适元素，Tab/Shift+Tab 留在模态内，背景不可交互，关闭后恢复触发元素或合理后继位置；非模态不锁焦点。路由切换根据任务将焦点移至主标题/主内容或合理保留位置，并更新标题"
     },
     {
       "id": "SRC-0246",
@@ -1969,7 +1969,7 @@
       "section": "18.1",
       "from": 1557,
       "to": 1557,
-      "preview": "**Wings Within.**"
+      "preview": "全局品牌签名与标语："
     },
     {
       "id": "SRC-0247",
@@ -1977,7 +1977,7 @@
       "section": "18.1",
       "from": 1559,
       "to": 1559,
-      "preview": "这是品牌表达，不是普通 UI 文案。"
+      "preview": "**Wings Within.**"
     },
     {
       "id": "SRC-0248",
@@ -1985,23 +1985,23 @@
       "section": "18.1",
       "from": 1561,
       "to": 1561,
-      "preview": "使用规则："
+      "preview": "这是品牌表达，不是普通 UI 文案。"
     },
     {
       "id": "SRC-0249",
       "chapter": "efds-18",
       "section": "18.1",
       "from": 1563,
-      "to": 1571,
-      "preview": "-   仅在项目品牌定位适合时使用。\n-   可以在品牌介绍、宣传页面或适当品牌展示位置使用。\n-   有专门设置界面的项目，可以在「关于」页面中适当展示。\n-   独立品牌项目可根据自身品牌身份决定是否采用。\n-   不得在每个页面重复出现。\n-   不得强制添加到所有 Log"
+      "to": 1563,
+      "preview": "使用规则："
     },
     {
       "id": "SRC-0250",
       "chapter": "efds-18",
-      "section": "18.2",
-      "from": 1575,
-      "to": 1575,
-      "preview": "根据实际平台和产品形态，在适合的位置保留："
+      "section": "18.1",
+      "from": 1565,
+      "to": 1573,
+      "preview": "-   仅在项目品牌定位适合时使用。\n-   可以在品牌介绍、宣传页面或适当品牌展示位置使用。\n-   有专门设置界面的项目，可以在「关于」页面中适当展示。\n-   独立品牌项目可根据自身品牌身份决定是否采用。\n-   不得在每个页面重复出现。\n-   不得强制添加到所有 Log"
     },
     {
       "id": "SRC-0251",
@@ -2009,7 +2009,7 @@
       "section": "18.2",
       "from": 1577,
       "to": 1577,
-      "preview": "**© 2026 ELT Group**"
+      "preview": "根据实际平台和产品形态，在适合的位置保留："
     },
     {
       "id": "SRC-0252",
@@ -2017,95 +2017,95 @@
       "section": "18.2",
       "from": 1579,
       "to": 1579,
-      "preview": "并展示项目自定义版本号。"
+      "preview": "**© 2026 ELT Group**"
     },
     {
       "id": "SRC-0253",
       "chapter": "efds-18",
       "section": "18.2",
       "from": 1581,
-      "to": 1586,
-      "preview": "-   使用纯文字和标准版权符号。\n-   不添加多余装饰。\n-   版本格式由项目决定。\n-   不得虚构构建版本。\n-   不存在的 GitHub 链接不得展示占位链接。\n-   原生应用、网页和独立工具可采用适合自身的页脚或关于区域。"
+      "to": 1581,
+      "preview": "并展示项目自定义版本号。"
     },
     {
       "id": "SRC-0254",
       "chapter": "efds-18",
-      "section": "18.3",
-      "from": 1590,
-      "to": 1590,
-      "preview": "有专门设置界面的项目，「关于」应位于设置内容的最底部，标准包含："
+      "section": "18.2",
+      "from": 1583,
+      "to": 1588,
+      "preview": "-   使用纯文字和标准版权符号。\n-   不添加多余装饰。\n-   版本格式由项目决定。\n-   不得虚构构建版本。\n-   不存在的 GitHub 链接不得展示占位链接。\n-   原生应用、网页和独立工具可采用适合自身的页脚或关于区域。"
     },
     {
       "id": "SRC-0255",
       "chapter": "efds-18",
       "section": "18.3",
       "from": 1592,
-      "to": 1599,
-      "preview": "1.  项目图标。\n2.  项目名称。\n3.  项目具体信息或简介。\n4.  项目版本号。\n5.  构建版本（如有）。\n6.  GitHub 项目链接（如有）。\n7.  版权声明：© 2026 ELT Group。\n8.  Wings Within.（仅在适合的品牌表达场景中展示"
+      "to": 1592,
+      "preview": "有专门设置界面的项目，「关于」应位于设置内容的最底部，标准包含："
     },
     {
       "id": "SRC-0256",
       "chapter": "efds-18",
-      "section": "18.4",
-      "from": 1603,
-      "to": 1603,
-      "preview": "App Store / Play Store 的上架与分发流程不属于本规范默认实施范围；并非禁止上架，若项目明确需要则遵循当时平台要求。"
+      "section": "18.3",
+      "from": 1594,
+      "to": 1601,
+      "preview": "1.  项目图标。\n2.  项目名称。\n3.  项目具体信息或简介。\n4.  项目版本号。\n5.  构建版本（如有）。\n6.  GitHub 项目链接（如有）。\n7.  版权声明：© 2026 ELT Group。\n8.  Wings Within.（仅在适合的品牌表达场景中展示"
     },
     {
       "id": "SRC-0257",
       "chapter": "efds-18",
       "section": "18.4",
       "from": 1605,
-      "to": 1613,
-      "preview": "-   独立小项目：可以不提供自动更新检查。\n-   GitHub 项目：可以检查 GitHub Releases，并引导用户更新。\n-   没有 GitHub Release 的项目不显示虚假更新入口。\n-   必须区分 Stable、Preview、Beta、Alpha 等通"
+      "to": 1605,
+      "preview": "App Store / Play Store 的上架与分发流程不属于本规范默认实施范围；并非禁止上架，若项目明确需要则遵循当时平台要求。"
     },
     {
       "id": "SRC-0258",
       "chapter": "efds-18",
       "section": "18.4",
-      "from": 1615,
+      "from": 1607,
       "to": 1615,
-      "preview": "版本格式可优先考虑 SemVer，但不是所有项目必须采用同一格式。"
+      "preview": "-   独立小项目：可以不提供自动更新检查。\n-   GitHub 项目：可以检查 GitHub Releases，并引导用户更新。\n-   没有 GitHub Release 的项目不显示虚假更新入口。\n-   必须区分 Stable、Preview、Beta、Alpha 等通"
     },
     {
       "id": "SRC-0259",
       "chapter": "efds-18",
-      "section": "18.5",
-      "from": 1622,
-      "to": 1626,
-      "preview": "| 字段 | 显示条件 |\n| --- | --- |\n| 项目图标、名称、简介、真实版本、版权 | 有设置的项目的关于区必备 |\n| Build、GitHub、许可证、官网、变更记录 | 存在且适合公开时显示，无则省略 |\n| Wings Within. | §18.1 的可选"
+      "section": "18.4",
+      "from": 1617,
+      "to": 1617,
+      "preview": "版本格式可优先考虑 SemVer，但不是所有项目必须采用同一格式。"
     },
     {
       "id": "SRC-0260",
       "chapter": "efds-18",
       "section": "18.5",
-      "from": 1628,
+      "from": 1624,
       "to": 1628,
-      "preview": "Web 在主 Footer 或适合的全局区域显示版权/版本，不强制每个子页面重复或固定覆盖；原生优先系统 About（有设置仍保留关于入口）。版本来源唯一，示例 `1.0.2 (2026-12-03)`、`Build 42`（仅当真实存在）。GitHub 更新检查按项目实际版本方"
+      "preview": "| 字段 | 显示条件 |\n| --- | --- |\n| 项目图标、名称、简介、真实版本、版权 | 有设置的项目的关于区必备 |\n| Build、GitHub、许可证、官网、变更记录 | 存在且适合公开时显示，无则省略 |\n| Wings Within. | §18.1 的可选"
     },
     {
       "id": "SRC-0261",
-      "chapter": "efds-19",
-      "section": "19.1",
-      "from": 1636,
-      "to": 1641,
-      "preview": "1.  Primitive Tokens：原始颜色、尺寸、间距、字体和形状。\n2.  Semantic Tokens：Primary、Surface、Text、Border、Success、Error\n    等语义角色。\n3.  Component Tokens：Button、"
+      "chapter": "efds-18",
+      "section": "18.5",
+      "from": 1630,
+      "to": 1630,
+      "preview": "Web 在主 Footer 或适合的全局区域显示版权/版本，不强制每个子页面重复或固定覆盖；原生优先系统 About（有设置仍保留关于入口）。版本来源唯一，示例 `1.0.2 (2026-12-03)`、`Build 42`（仅当真实存在）。GitHub 更新检查按项目实际版本方"
     },
     {
       "id": "SRC-0262",
       "chapter": "efds-19",
       "section": "19.1",
-      "from": 1643,
+      "from": 1638,
       "to": 1643,
-      "preview": "所有项目必须保持语义层级清晰，不得让组件直接依赖大量任意硬编码值。"
+      "preview": "1.  Primitive Tokens：原始颜色、尺寸、间距、字体和形状。\n2.  Semantic Tokens：Primary、Surface、Text、Border、Success、Error\n    等语义角色。\n3.  Component Tokens：Button、"
     },
     {
       "id": "SRC-0263",
       "chapter": "efds-19",
-      "section": "19.2",
-      "from": 1647,
-      "to": 1647,
-      "preview": "推荐 DTCG Design Tokens Format 2025.10（W3C 社区组规范，非 W3C Recommendation）作为交换格式；小项目可直接采用平台主题或 CSS Variables，不要求额外工具。参考 https://www.designtokens.o"
+      "section": "19.1",
+      "from": 1645,
+      "to": 1645,
+      "preview": "所有项目必须保持语义层级清晰，不得让组件直接依赖大量任意硬编码值。"
     },
     {
       "id": "SRC-0264",
@@ -2113,71 +2113,71 @@
       "section": "19.2",
       "from": 1649,
       "to": 1649,
-      "preview": "以下示例使用 2025.10 对象值、类型及引用；仅展示部分 Graphite 配色与间距，不是完整主题。实际主题选择由平台或构建映射完成。"
+      "preview": "推荐 DTCG Design Tokens Format 2025.10（W3C 社区组规范，非 W3C Recommendation）作为交换格式；小项目可直接采用平台主题或 CSS Variables，不要求额外工具。参考 https://www.designtokens.o"
     },
     {
       "id": "SRC-0265",
       "chapter": "efds-19",
       "section": "19.2",
       "from": 1651,
-      "to": 1711,
-      "preview": "```json\n{\n  \"primitive\": {\n    \"color\": {\n      \"graphite\": {\n        \"lightCanvas\": {\n          \"$type\": \"color\",\n          \"$value\": {\n   "
+      "to": 1651,
+      "preview": "以下示例使用 2025.10 对象值、类型及引用；仅展示部分 Graphite 配色与间距，不是完整主题。实际主题选择由平台或构建映射完成。"
     },
     {
       "id": "SRC-0266",
       "chapter": "efds-19",
       "section": "19.2",
-      "from": 1713,
+      "from": 1653,
       "to": 1713,
-      "preview": "选定 DTCG 实现时校验所用 schema、转换器版本及引用可解析性；不要用旧式 HEX 字符串或 `\"16px\"` 冒充 2025.10 的原始值。"
+      "preview": "```json\n{\n  \"primitive\": {\n    \"color\": {\n      \"graphite\": {\n        \"lightCanvas\": {\n          \"$type\": \"color\",\n          \"$value\": {\n   "
     },
     {
       "id": "SRC-0267",
       "chapter": "efds-19",
-      "section": "19.3",
-      "from": 1717,
-      "to": 1722,
-      "preview": "-   原始 Token 是唯一事实来源。\n-   平台输出应由源 Token 生成或映射。\n-   自动生成文件不得手工修改。\n-   修改应回到源 Token，再重新生成输出。\n-   小项目可直接使用轻量 CSS Variables\n    或原生主题定义，不必为了标准而引"
+      "section": "19.2",
+      "from": 1715,
+      "to": 1715,
+      "preview": "选定 DTCG 实现时校验所用 schema、转换器版本及引用可解析性；不要用旧式 HEX 字符串或 `\"16px\"` 冒充 2025.10 的原始值。"
     },
     {
       "id": "SRC-0268",
       "chapter": "efds-19",
-      "section": "19.3.1",
-      "from": 1726,
-      "to": 1729,
-      "preview": "- Primitive 层分别管理 neutral palette、brand palette、semantic status palette；不以品牌主色作为生成全部表面的唯一种子。\n- Semantic 层为 `light` 与 `dark` 各自映射 `canvas`、`s"
+      "section": "19.3",
+      "from": 1719,
+      "to": 1724,
+      "preview": "-   原始 Token 是唯一事实来源。\n-   平台输出应由源 Token 生成或映射。\n-   自动生成文件不得手工修改。\n-   修改应回到源 Token，再重新生成输出。\n-   小项目可直接使用轻量 CSS Variables\n    或原生主题定义，不必为了标准而引"
     },
     {
       "id": "SRC-0269",
       "chapter": "efds-19",
-      "section": "19.4",
-      "from": 1733,
-      "to": 1733,
-      "preview": "Style Dictionary 是推荐候选工具，不是强制依赖。"
+      "section": "19.3.1",
+      "from": 1728,
+      "to": 1731,
+      "preview": "- Primitive 层分别管理 neutral palette、brand palette、semantic status palette；不以品牌主色作为生成全部表面的唯一种子。\n- Semantic 层为 `light` 与 `dark` 各自映射 `canvas`、`s"
     },
     {
       "id": "SRC-0270",
       "chapter": "efds-19",
       "section": "19.4",
       "from": 1735,
-      "to": 1736,
-      "preview": "适合多平台、大型设计系统或需要自动转换 Token\n的项目。简单项目可以不安装。"
+      "to": 1735,
+      "preview": "Style Dictionary 是推荐候选工具，不是强制依赖。"
     },
     {
       "id": "SRC-0271",
       "chapter": "efds-19",
-      "section": "19.5",
-      "from": 1743,
-      "to": 1743,
-      "preview": "语义路径如 `color.surface.container`（工程中可用 `surfaceContainer` 叶子或 `surface.base` 避免叶子与组同名冲突）、`space.md`、`radius.lg`、`motion.standard`。组件引用如 `comp"
+      "section": "19.4",
+      "from": 1737,
+      "to": 1738,
+      "preview": "适合多平台、大型设计系统或需要自动转换 Token\n的项目。简单项目可以不安装。"
     },
     {
       "id": "SRC-0272",
-      "chapter": "efds-20",
-      "section": "efds-20",
-      "from": 1749,
-      "to": 1749,
-      "preview": "每个项目应有自己的设计档案，用于表达独立品牌个性并继承全局规范。"
+      "chapter": "efds-19",
+      "section": "19.5",
+      "from": 1745,
+      "to": 1745,
+      "preview": "语义路径如 `color.surface.container`（工程中可用 `surfaceContainer` 叶子或 `surface.base` 避免叶子与组同名冲突）、`space.md`、`radius.lg`、`motion.standard`。组件引用如 `comp"
     },
     {
       "id": "SRC-0273",
@@ -2185,111 +2185,111 @@
       "section": "efds-20",
       "from": 1751,
       "to": 1751,
-      "preview": "建议字段："
+      "preview": "每个项目应有自己的设计档案，用于表达独立品牌个性并继承全局规范。"
     },
     {
       "id": "SRC-0274",
       "chapter": "efds-20",
       "section": "efds-20",
       "from": 1753,
-      "to": 1769,
-      "preview": "| 领域             | 配置内容                                         |\n|:-----------------|:-------------------------------------------------|\n| "
+      "to": 1753,
+      "preview": "建议字段："
     },
     {
       "id": "SRC-0275",
       "chapter": "efds-20",
       "section": "efds-20",
-      "from": 1771,
+      "from": 1755,
       "to": 1771,
-      "preview": "示例："
+      "preview": "| 领域             | 配置内容                                         |\n|:-----------------|:-------------------------------------------------|\n| "
     },
     {
       "id": "SRC-0276",
       "chapter": "efds-20",
       "section": "efds-20",
       "from": 1773,
-      "to": 1776,
-      "preview": "``` yaml\nproject:\n  name: Project Studio\n  version: \"1.0.0\""
+      "to": 1773,
+      "preview": "示例："
     },
     {
       "id": "SRC-0277",
       "chapter": "efds-20",
       "section": "efds-20",
-      "from": 1778,
-      "to": 1783,
-      "preview": "design:\n  foundation: EFDS\n  specification_version: \"1.0.2-fix1\"\n  profile: warm-editorial\n  shell: minimal\n  visual_density: adaptive"
+      "from": 1775,
+      "to": 1778,
+      "preview": "``` yaml\nproject:\n  name: Project Studio\n  version: \"1.0.0\""
     },
     {
       "id": "SRC-0278",
       "chapter": "efds-20",
       "section": "efds-20",
-      "from": 1785,
-      "to": 1789,
-      "preview": "engineering:\n  mode: full # illustrative; choose based on need\n  test_tier: M\nsupported_platforms: [web]\naccessibility_targets: {web: WCAG-2"
+      "from": 1780,
+      "to": 1785,
+      "preview": "design:\n  foundation: EFDS\n  specification_version: \"1.0.2-fix1\"\n  profile: warm-editorial\n  shell: minimal\n  visual_density: adaptive"
     },
     {
       "id": "SRC-0279",
       "chapter": "efds-20",
       "section": "efds-20",
-      "from": 1791,
-      "to": 1794,
-      "preview": "theme:\n  default: system\n  light: enabled\n  dark: enabled"
+      "from": 1787,
+      "to": 1791,
+      "preview": "engineering:\n  mode: full # illustrative; choose based on need\n  test_tier: M\nsupported_platforms: [web]\naccessibility_targets: {web: WCAG-2"
     },
     {
       "id": "SRC-0280",
       "chapter": "efds-20",
       "section": "efds-20",
-      "from": 1796,
-      "to": 1801,
-      "preview": "color:\n  reference_palette: graphite # illustrative; choose per project\n  neutral_strategy: independent\n  accent_strategy: per-theme\n  brand"
+      "from": 1793,
+      "to": 1796,
+      "preview": "theme:\n  default: system\n  light: enabled\n  dark: enabled"
     },
     {
       "id": "SRC-0281",
       "chapter": "efds-20",
       "section": "efds-20",
-      "from": 1803,
-      "to": 1806,
-      "preview": "typography:\n  style: mixed-editorial\n  ui: sans-serif\n  display: serif"
+      "from": 1798,
+      "to": 1803,
+      "preview": "color:\n  reference_palette: graphite # illustrative; choose per project\n  neutral_strategy: independent\n  accent_strategy: per-theme\n  brand"
     },
     {
       "id": "SRC-0282",
       "chapter": "efds-20",
       "section": "efds-20",
-      "from": 1808,
-      "to": 1810,
-      "preview": "icons:\n  library: platform-native\n  emoji_as_function_icons: false"
+      "from": 1805,
+      "to": 1808,
+      "preview": "typography:\n  style: mixed-editorial\n  ui: sans-serif\n  display: serif"
     },
     {
       "id": "SRC-0283",
       "chapter": "efds-20",
       "section": "efds-20",
-      "from": 1812,
-      "to": 1818,
-      "preview": "localization:\n  supported:\n    - zh-CN\n    - en\n    - ja\n    - sv\n  fallback: en"
+      "from": 1810,
+      "to": 1812,
+      "preview": "icons:\n  library: platform-native\n  emoji_as_function_icons: false"
     },
     {
       "id": "SRC-0284",
       "chapter": "efds-20",
       "section": "efds-20",
-      "from": 1820,
-      "to": 1823,
-      "preview": "updates:\n  provider: github-releases\n  channel: stable\n```"
+      "from": 1814,
+      "to": 1820,
+      "preview": "localization:\n  supported:\n    - zh-CN\n    - en\n    - ja\n    - sv\n  fallback: en"
     },
     {
       "id": "SRC-0285",
       "chapter": "efds-20",
       "section": "efds-20",
-      "from": 1825,
+      "from": 1822,
       "to": 1825,
-      "preview": "这是示意配置。实际项目只需填写适用字段，不要求每个项目都支持所有平台和功能。"
+      "preview": "updates:\n  provider: github-releases\n  channel: stable\n```"
     },
     {
       "id": "SRC-0286",
       "chapter": "efds-20",
-      "section": "20.1",
-      "from": 1832,
-      "to": 1832,
-      "preview": "小项目可将最小档案嵌入 README 或现有配置；完整档案使用本节前面的示例并按实际需要扩展以下字段。不为满足形式强制 JSON Schema 文件或重复项目 metadata。示例字段是结构示意，不能作为真实项目版本、批准或发布信息。"
+      "section": "efds-20",
+      "from": 1827,
+      "to": 1827,
+      "preview": "这是示意配置。实际项目只需填写适用字段，不要求每个项目都支持所有平台和功能。"
     },
     {
       "id": "SRC-0287",
@@ -2297,23 +2297,23 @@
       "section": "20.1",
       "from": 1834,
       "to": 1834,
-      "preview": "```yaml"
+      "preview": "小项目可将最小档案嵌入 README 或现有配置；完整档案使用本节前面的示例并按实际需要扩展以下字段。不为满足形式强制 JSON Schema 文件或重复项目 metadata。示例字段是结构示意，不能作为真实项目版本、批准或发布信息。"
     },
     {
       "id": "SRC-0288",
       "chapter": "efds-20",
       "section": "20.1",
       "from": 1836,
-      "to": 1846,
-      "preview": "project: {name: Example, version: \"0.1.0\"}\ndesign: {foundation: EFDS, specification_version: \"1.0.2-fix1\", shell: minimal}\nengineering: {mod"
+      "to": 1836,
+      "preview": "```yaml"
     },
     {
       "id": "SRC-0289",
       "chapter": "efds-20",
       "section": "20.1",
-      "from": 1848,
+      "from": 1838,
       "to": 1848,
-      "preview": "完整档案在以上基础加入真实导航模式/断点、品牌色覆盖的双主题 Token 路径、形状、材质、动效、资产/许可证、测试范围、版本渠道、平台映射与设计决策记录（引用既有文件，不复制内容）。`design.shell` 枚举 minimal/complete；`engineering."
+      "preview": "project: {name: Example, version: \"0.1.0\"}\ndesign: {foundation: EFDS, specification_version: \"1.0.2-fix1\", shell: minimal}\nengineering: {mod"
     },
     {
       "id": "SRC-0290",
@@ -2321,39 +2321,39 @@
       "section": "20.1",
       "from": 1850,
       "to": 1850,
-      "preview": "超出 §5.4 正常设计边界的特殊基础表面例外结构（默认 null；正常低色度绿色、蓝色等基底无需例外）："
+      "preview": "完整档案在以上基础加入真实导航模式/断点、品牌色覆盖的双主题 Token 路径、形状、材质、动效、资产/许可证、测试范围、版本渠道、平台映射与设计决策记录（引用既有文件，不复制内容）。`design.shell` 枚举 minimal/complete；`engineering."
     },
     {
       "id": "SRC-0291",
       "chapter": "efds-20",
       "section": "20.1",
       "from": 1852,
-      "to": 1860,
-      "preview": "```yaml\nsurface_exception:\n  scope: \"特定页面/表面及主题\"\n  rationale: \"真实品牌或任务需要\"\n  alternatives: \"已评估的中性方案\"\n  evidence: \"实际对比度/截图证据路径\"\n  approval: "
+      "to": 1852,
+      "preview": "超出 §5.4 正常设计边界的特殊基础表面例外结构（默认 null；正常低色度绿色、蓝色等基底无需例外）："
     },
     {
       "id": "SRC-0292",
       "chapter": "efds-20",
-      "section": "20.2",
-      "from": 1864,
-      "to": 1864,
-      "preview": "四组标准色板可选其一；原始 Morrow Studio 等自定义方案使用 `reference_palette: custom` 并记录实际配色来源和视觉身份。默认 `surface_exception: null`；正常有色基底不属于例外。不需要为四组参考色板建立四份项目配置。"
+      "section": "20.1",
+      "from": 1854,
+      "to": 1862,
+      "preview": "```yaml\nsurface_exception:\n  scope: \"特定页面/表面及主题\"\n  rationale: \"真实品牌或任务需要\"\n  alternatives: \"已评估的中性方案\"\n  evidence: \"实际对比度/截图证据路径\"\n  approval: "
     },
     {
       "id": "SRC-0293",
       "chapter": "efds-20",
       "section": "20.2",
       "from": 1866,
-      "to": 1867,
-      "preview": "```yaml\ncolor: {reference_palette: graphite} # 通用"
+      "to": 1866,
+      "preview": "四组标准色板可选其一；原始 Morrow Studio 等自定义方案使用 `reference_palette: custom` 并记录实际配色来源和视觉身份。默认 `surface_exception: null`；正常有色基底不属于例外。不需要为四组参考色板建立四份项目配置。"
     },
     {
       "id": "SRC-0294",
       "chapter": "efds-20",
       "section": "20.2",
-      "from": 1871,
-      "to": 1871,
-      "preview": "```"
+      "from": 1868,
+      "to": 1869,
+      "preview": "```yaml\ncolor: {reference_palette: graphite} # 通用"
     },
     {
       "id": "SRC-0295",
@@ -2361,63 +2361,63 @@
       "section": "20.2",
       "from": 1873,
       "to": 1873,
-      "preview": "适用场景见 §5.6，均为建议而非产品类别限制；选择后若与真实内容、品牌或可访问性不合适，调整或自定义并记录。"
+      "preview": "```"
     },
     {
       "id": "SRC-0296",
-      "chapter": "efds-21",
-      "section": "21.1",
-      "from": 1881,
-      "to": 1881,
-      "preview": "执行优先级与冲突处理统一引用 §2.2，权限边界见 §21.7。Agent 必须先读取实际提供的规范正文及项目 Profile；缺少规范时向用户索取，不自行假设其内容。项目尚未建立 Profile 时，按 §20 初始化。"
+      "chapter": "efds-20",
+      "section": "20.2",
+      "from": 1875,
+      "to": 1875,
+      "preview": "适用场景见 §5.6，均为建议而非产品类别限制；选择后若与真实内容、品牌或可访问性不合适，调整或自定义并记录。"
     },
     {
       "id": "SRC-0297",
       "chapter": "efds-21",
-      "section": "21.2",
-      "from": 1885,
-      "to": 1885,
-      "preview": "设计标准统一，工程复杂度按项目规模自适应。"
+      "section": "21.1",
+      "from": 1883,
+      "to": 1883,
+      "preview": "执行优先级与冲突处理统一引用 §2.2，权限边界见 §21.7。Agent 必须先读取实际提供的规范正文及项目 Profile；缺少规范时向用户索取，不自行假设其内容。项目尚未建立 Profile 时，按 §20 初始化。"
     },
     {
       "id": "SRC-0298",
       "chapter": "efds-21",
       "section": "21.2",
-      "from": 1889,
-      "to": 1889,
-      "preview": "适合小型工具、独立网站和单一功能项目："
+      "from": 1887,
+      "to": 1887,
+      "preview": "设计标准统一，工程复杂度按项目规模自适应。"
     },
     {
       "id": "SRC-0299",
       "chapter": "efds-21",
       "section": "21.2",
       "from": 1891,
-      "to": 1896,
-      "preview": "-   保留统一视觉规范。\n-   使用必要的主题变量。\n-   直接复用成熟组件。\n-   保留必要的深浅主题和国际化。\n-   使用轻量目录和测试。\n-   不引入没有实际价值的工具、依赖和抽象层。"
+      "to": 1891,
+      "preview": "适合小型工具、独立网站和单一功能项目："
     },
     {
       "id": "SRC-0300",
       "chapter": "efds-21",
       "section": "21.2",
-      "from": 1900,
-      "to": 1900,
-      "preview": "适合大型、多模块、跨平台或长期维护项目："
+      "from": 1893,
+      "to": 1898,
+      "preview": "-   保留统一视觉规范。\n-   使用必要的主题变量。\n-   直接复用成熟组件。\n-   保留必要的深浅主题和国际化。\n-   使用轻量目录和测试。\n-   不引入没有实际价值的工具、依赖和抽象层。"
     },
     {
       "id": "SRC-0301",
       "chapter": "efds-21",
       "section": "21.2",
       "from": 1902,
-      "to": 1908,
-      "preview": "-   完整 Design Tokens。\n-   独立 Project Design Profile。\n-   完整组件体系。\n-   多平台主题映射。\n-   自动化视觉测试。\n-   国际化和文档体系。\n-   设计资产管理和版本治理。"
+      "to": 1902,
+      "preview": "适合大型、多模块、跨平台或长期维护项目："
     },
     {
       "id": "SRC-0302",
       "chapter": "efds-21",
       "section": "21.2",
-      "from": 1910,
+      "from": 1904,
       "to": 1910,
-      "preview": "两种模式的最终视觉质量标准相同。按 §3.4.1 选择参考实现，不得将大型参考的全部界面结构或依赖强加给小型项目。"
+      "preview": "-   完整 Design Tokens。\n-   独立 Project Design Profile。\n-   完整组件体系。\n-   多平台主题映射。\n-   自动化视觉测试。\n-   国际化和文档体系。\n-   设计资产管理和版本治理。"
     },
     {
       "id": "SRC-0303",
@@ -2425,727 +2425,727 @@
       "section": "21.2",
       "from": 1912,
       "to": 1912,
-      "preview": "项目规模根据功能复杂度、用户规模、风险、平台数量、数据重要性和维护需求判断，不仅依据代码量。决策：单一平台、少量复用、无需 Token 转换流水线 → 默认 Lightweight；多平台共享 Token、复杂组件依赖或长期多团队维护 → 考虑 Full；现有项目优先保留架构。测"
+      "preview": "两种模式的最终视觉质量标准相同。按 §3.4.1 选择参考实现，不得将大型参考的全部界面结构或依赖强加给小型项目。"
     },
     {
       "id": "SRC-0304",
       "chapter": "efds-21",
-      "section": "21.3",
-      "from": 1916,
-      "to": 1923,
-      "preview": "-   优先复用已有组件。\n-   只在具有复用或独立语义价值时抽取组件。\n-   不为了组件化而组件化。\n-   不重复创建已有按钮、卡片和输入框。\n-   组件应定义用途、变体、尺寸、状态、无障碍和响应式行为。\n-   不得让开发者随意覆盖全部 Token，破坏统一性。\n- "
+      "section": "21.2",
+      "from": 1914,
+      "to": 1914,
+      "preview": "项目规模根据功能复杂度、用户规模、风险、平台数量、数据重要性和维护需求判断，不仅依据代码量。决策：单一平台、少量复用、无需 Token 转换流水线 → 默认 Lightweight；多平台共享 Token、复杂组件依赖或长期多团队维护 → 考虑 Full；现有项目优先保留架构。测"
     },
     {
       "id": "SRC-0305",
       "chapter": "efds-21",
-      "section": "21.4",
-      "from": 1927,
-      "to": 1927,
-      "preview": "资产规则唯一维护于 §9.2–9.6 及 §6.6。工程中记录实际来源、许可、资源路径与优化措施，复用现有资产流程。"
+      "section": "21.3",
+      "from": 1918,
+      "to": 1925,
+      "preview": "-   优先复用已有组件。\n-   只在具有复用或独立语义价值时抽取组件。\n-   不为了组件化而组件化。\n-   不重复创建已有按钮、卡片和输入框。\n-   组件应定义用途、变体、尺寸、状态、无障碍和响应式行为。\n-   不得让开发者随意覆盖全部 Token，破坏统一性。\n- "
     },
     {
       "id": "SRC-0306",
       "chapter": "efds-21",
-      "section": "21.5",
-      "from": 1931,
-      "to": 1931,
-      "preview": "国际化规则统一见 §16；实现使用现有资源文件与平台机制，检查翻译缺失与切换状态，证据按 §22.6。"
+      "section": "21.4",
+      "from": 1929,
+      "to": 1929,
+      "preview": "资产规则唯一维护于 §9.2–9.6 及 §6.6。工程中记录实际来源、许可、资源路径与优化措施，复用现有资产流程。"
     },
     {
       "id": "SRC-0307",
       "chapter": "efds-21",
-      "section": "21.6",
-      "from": 1937,
-      "to": 1937,
-      "preview": "产出：现有结构、运行基线与冲突/限制清单。小项目可将其合并为简短记录。"
+      "section": "21.5",
+      "from": 1933,
+      "to": 1933,
+      "preview": "国际化规则统一见 §16；实现使用现有资源文件与平台机制，检查翻译缺失与切换状态，证据按 §22.6。"
     },
     {
       "id": "SRC-0308",
       "chapter": "efds-21",
       "section": "21.6",
-      "from": 1939,
-      "to": 1943,
-      "preview": "-   阅读项目说明、AGENTS.md、CLAUDE.md 和现有文档。\n-   识别技术栈、目录、依赖和运行状态。\n-   检查已有 UI、组件和 Token。\n-   识别当前架构与设计规范冲突。\n-   不得在不了解项目的情况下直接重建。"
+      "from": 1937,
+      "to": 1937,
+      "preview": "新建界面先按 §3.4.1 选定工作树示例。打开对应页面的浅色、深色与移动状态，记录准备复用的 CSS 角色和组件选择。使用 §5.9.1 的视觉尺度检查标题、统计卡、状态、表格、表单、弹窗及焦点。表面和组件从同一套主题取值，任务未涉及的组件省略。交付时为目标项目与参考示例提供可"
     },
     {
       "id": "SRC-0309",
       "chapter": "efds-21",
       "section": "21.6",
-      "from": 1947,
-      "to": 1947,
-      "preview": "产出：项目 Profile（新建或复核）、实施计划、风险与验证范围。小项目可将其合并为简短记录。"
+      "from": 1941,
+      "to": 1941,
+      "preview": "产出：现有结构、运行基线与冲突/限制清单。小项目可将其合并为简短记录。"
     },
     {
       "id": "SRC-0310",
       "chapter": "efds-21",
       "section": "21.6",
-      "from": 1949,
-      "to": 1953,
-      "preview": "-   读取本手册和 Project Design Profile。\n-   确定框架、导航、主题和字体。\n-   规划组件复用和视觉资产。\n-   识别平台与技术限制。\n-   仅对重要冲突提出澄清。"
+      "from": 1943,
+      "to": 1947,
+      "preview": "-   阅读项目说明、AGENTS.md、CLAUDE.md 和现有文档。\n-   识别技术栈、目录、依赖和运行状态。\n-   检查已有 UI、组件和 Token。\n-   识别当前架构与设计规范冲突。\n-   不得在不了解项目的情况下直接重建。"
     },
     {
       "id": "SRC-0311",
       "chapter": "efds-21",
       "section": "21.6",
-      "from": 1957,
-      "to": 1957,
-      "preview": "产出：页面结构、组件及状态映射、必要资产方案。小项目可将其合并为简短记录。"
+      "from": 1951,
+      "to": 1951,
+      "preview": "产出：项目 Profile（新建或复核）、实施计划、风险与验证范围。小项目可将其合并为简短记录。"
     },
     {
       "id": "SRC-0312",
       "chapter": "efds-21",
       "section": "21.6",
-      "from": 1959,
-      "to": 1964,
-      "preview": "-   先确定页面结构和内容层级。\n-   再决定组件组合和视觉表现。\n-   检查深浅主题。\n-   适配目标设备。\n-   创作必要的原创视觉资产。\n-   不得直接套用通用 SaaS 模板。"
+      "from": 1953,
+      "to": 1957,
+      "preview": "-   读取本手册和 Project Design Profile。\n-   确定框架、导航、主题和字体。\n-   规划组件复用和视觉资产。\n-   识别平台与技术限制。\n-   仅对重要冲突提出澄清。"
     },
     {
       "id": "SRC-0313",
       "chapter": "efds-21",
       "section": "21.6",
-      "from": 1968,
-      "to": 1968,
-      "preview": "产出：实际修改与可运行功能、Token/组件变更记录。小项目可将其合并为简短记录。"
+      "from": 1961,
+      "to": 1961,
+      "preview": "产出：页面结构、组件及状态映射、必要资产方案。小项目可将其合并为简短记录。"
     },
     {
       "id": "SRC-0314",
       "chapter": "efds-21",
       "section": "21.6",
-      "from": 1970,
-      "to": 1975,
-      "preview": "-   使用现有技术栈。\n-   优先复用组件。\n-   使用 Design Tokens。\n-   实现真实业务功能。\n-   实现国际化和无障碍。\n-   保持架构稳定。"
+      "from": 1963,
+      "to": 1968,
+      "preview": "-   先确定页面结构和内容层级。\n-   再决定组件组合和视觉表现。\n-   检查深浅主题。\n-   适配目标设备。\n-   创作必要的原创视觉资产。\n-   不得直接套用通用 SaaS 模板。"
     },
     {
       "id": "SRC-0315",
       "chapter": "efds-21",
       "section": "21.6",
-      "from": 1979,
-      "to": 1979,
-      "preview": "产出：§22 的实际测试证据和缺陷清单。小项目可将其合并为简短记录。"
+      "from": 1972,
+      "to": 1972,
+      "preview": "产出：实际修改与可运行功能、Token/组件变更记录。小项目可将其合并为简短记录。"
     },
     {
       "id": "SRC-0316",
       "chapter": "efds-21",
       "section": "21.6",
-      "from": 1981,
-      "to": 1987,
-      "preview": "-   运行构建和测试。\n-   检查布局、溢出和遮挡。\n-   检查 Light / Dark。\n-   检查多语言和不同屏幕。\n-   检查交互状态。\n-   检查无障碍。\n-   检查视觉一致性。"
+      "from": 1974,
+      "to": 1979,
+      "preview": "-   使用现有技术栈。\n-   优先复用组件。\n-   使用 Design Tokens。\n-   实现真实业务功能。\n-   实现国际化和无障碍。\n-   保持架构稳定。"
     },
     {
       "id": "SRC-0317",
       "chapter": "efds-21",
       "section": "21.6",
-      "from": 1991,
-      "to": 1991,
-      "preview": "产出：§22.10 交付报告、文档与必要迁移记录。小项目可将其合并为简短记录。"
+      "from": 1983,
+      "to": 1983,
+      "preview": "产出：§22 的实际测试证据和缺陷清单。小项目可将其合并为简短记录。"
     },
     {
       "id": "SRC-0318",
       "chapter": "efds-21",
       "section": "21.6",
-      "from": 1993,
-      "to": 1999,
-      "preview": "-   汇报完成内容和影响范围。\n-   列出修改文件。\n-   汇报实际执行的测试。\n-   提供必要截图。\n-   说明已知限制。\n-   记录设计决策。\n-   更新项目文档。"
+      "from": 1985,
+      "to": 1991,
+      "preview": "-   运行构建和测试。\n-   检查布局、溢出和遮挡。\n-   检查 Light / Dark。\n-   检查多语言和不同屏幕。\n-   检查交互状态。\n-   检查无障碍。\n-   检查视觉一致性。"
     },
     {
       "id": "SRC-0319",
       "chapter": "efds-21",
       "section": "21.6",
-      "from": 2001,
-      "to": 2001,
-      "preview": "不得声称执行了实际未执行的测试。"
+      "from": 1995,
+      "to": 1995,
+      "preview": "产出：§22.10 交付报告、文档与必要迁移记录。小项目可将其合并为简短记录。"
     },
     {
       "id": "SRC-0320",
       "chapter": "efds-21",
-      "section": "21.7",
-      "from": 2005,
-      "to": 2009,
-      "preview": "| 等级              | Agent 权限                                         |\n|:------------------|:-----------------------------------------------"
+      "section": "21.6",
+      "from": 1997,
+      "to": 2003,
+      "preview": "-   汇报完成内容和影响范围。\n-   列出修改文件。\n-   汇报实际执行的测试。\n-   提供必要截图。\n-   说明已知限制。\n-   记录设计决策。\n-   更新项目文档。"
     },
     {
       "id": "SRC-0321",
       "chapter": "efds-21",
-      "section": "21.7",
-      "from": 2011,
-      "to": 2012,
-      "preview": "Agent\n可以自主完成常规设计和实现，不应频繁询问普通视觉细节。重大架构变化、规范冲突和高风险变更必须先确认。"
+      "section": "21.6",
+      "from": 2005,
+      "to": 2005,
+      "preview": "不得声称执行了实际未执行的测试。"
     },
     {
       "id": "SRC-0322",
       "chapter": "efds-21",
-      "section": "21.8",
-      "from": 2016,
-      "to": 2035,
-      "preview": "-   禁止无理由增加 Header、Sidebar、Footer。\n-   禁止为无展示任务的页面添加 Hero；Header、Sidebar、Footer、Search、通知、头像、面包屑、工具栏均需真实功能与信息架构依据。\n-   禁止每个标题都添加副标题。\n-   禁止每"
+      "section": "21.7",
+      "from": 2009,
+      "to": 2013,
+      "preview": "| 等级              | Agent 权限                                         |\n|:------------------|:-----------------------------------------------"
     },
     {
       "id": "SRC-0323",
       "chapter": "efds-21",
-      "section": "21.8",
-      "from": 2037,
-      "to": 2037,
-      "preview": "色彩强制约束以 §5.2–5.5 为准；不得绕过该章。"
+      "section": "21.7",
+      "from": 2015,
+      "to": 2016,
+      "preview": "Agent\n可以自主完成常规设计和实现，不应频繁询问普通视觉细节。重大架构变化、规范冲突和高风险变更必须先确认。"
     },
     {
       "id": "SRC-0324",
       "chapter": "efds-21",
-      "section": "21.9",
-      "from": 2041,
-      "to": 2041,
-      "preview": "文案唯一规则：准确、简洁、自然，像真实产品团队编写。功能性文案默认直接明确，可在适合的语境偶尔温和表达，不用空洞营销或假装亲切。四种语言都应符合母语习惯。"
+      "section": "21.8",
+      "from": 2020,
+      "to": 2039,
+      "preview": "-   禁止无理由增加 Header、Sidebar、Footer。\n-   禁止为无展示任务的页面添加 Hero；Header、Sidebar、Footer、Search、通知、头像、面包屑、工具栏均需真实功能与信息架构依据。\n-   禁止每个标题都添加副标题。\n-   禁止每"
     },
     {
       "id": "SRC-0325",
       "chapter": "efds-21",
-      "section": "21.9",
-      "from": 2043,
-      "to": 2044,
-      "preview": "- 禁止机械翻译、生硬中文、无意义英文眉题、重复标题/副标题、装饰性说明、堆砌形容词、Lorem Ipsum 或虚构功能、数据及性能。\n- 按钮用具体动作词；错误应说明问题、已知原因及下一步，不猜测原因，不泄露内部敏感数据。必要的帮助、安全说明、无障碍标签不能因极简而删除。"
+      "section": "21.8",
+      "from": 2041,
+      "to": 2041,
+      "preview": "色彩强制约束以 §5.2–5.5 为准；不得绕过该章。"
     },
     {
       "id": "SRC-0326",
       "chapter": "efds-21",
       "section": "21.9",
-      "from": 2046,
-      "to": 2051,
-      "preview": "| 不推荐 | 推荐（示例） |\n| --- | --- |\n| 开启您的卓越数据之旅 | 导入数据 |\n| 操作失败，请稍后再试（已知文件格式错误时） | 不支持此文件格式。请选择 CSV 文件。 |\n| 错误：未知系统异常（原因未确知时） | 未能保存。你的输入仍保留，可重试"
+      "from": 2045,
+      "to": 2045,
+      "preview": "文案唯一规则：准确、简洁、自然，像真实产品团队编写。功能性文案默认直接明确，可在适合的语境偶尔温和表达，不用空洞营销或假装亲切。四种语言都应符合母语习惯。"
     },
     {
       "id": "SRC-0327",
       "chapter": "efds-21",
       "section": "21.9",
-      "from": 2053,
-      "to": 2053,
-      "preview": "只在能帮助完成任务时增加说明。排版见 §6。"
+      "from": 2047,
+      "to": 2048,
+      "preview": "- 禁止机械翻译、生硬中文、无意义英文眉题、重复标题/副标题、装饰性说明、堆砌形容词、Lorem Ipsum 或虚构功能、数据及性能。\n- 按钮用具体动作词；错误应说明问题、已知原因及下一步，不猜测原因，不泄露内部敏感数据。必要的帮助、安全说明、无障碍标签不能因极简而删除。"
     },
     {
       "id": "SRC-0328",
       "chapter": "efds-21",
-      "section": "21.10",
-      "from": 2057,
-      "to": 2057,
-      "preview": "对齐和布局执行 §7.5、§11.7；导航执行 §10，验收使用 §22.11。无需在 Agent 入口重复定义。"
+      "section": "21.9",
+      "from": 2050,
+      "to": 2055,
+      "preview": "| 不推荐 | 推荐（示例） |\n| --- | --- |\n| 开启您的卓越数据之旅 | 导入数据 |\n| 操作失败，请稍后再试（已知文件格式错误时） | 不支持此文件格式。请选择 CSV 文件。 |\n| 错误：未知系统异常（原因未确知时） | 未能保存。你的输入仍保留，可重试"
     },
     {
       "id": "SRC-0329",
       "chapter": "efds-21",
-      "section": "21.11",
-      "from": 2061,
-      "to": 2068,
-      "preview": "```yaml\nconflict: \"实际冲突及涉及章节\"\nimpact: \"平台/用户/数据/兼容性\"\noptions: [\"方案 A\", \"方案 B\"]\nrecommendation: \"建议与理由\"\napproval_required_from: \"需要确认的角色或无\"\ns"
+      "section": "21.9",
+      "from": 2057,
+      "to": 2057,
+      "preview": "只在能帮助完成任务时增加说明。排版见 §6。"
     },
     {
       "id": "SRC-0330",
       "chapter": "efds-21",
-      "section": "21.11",
-      "from": 2070,
-      "to": 2070,
-      "preview": "只对实质冲突和 Level 3 事项提问；不因普通视觉细节阻塞实现。交付报告模板见 §22.10。"
+      "section": "21.10",
+      "from": 2061,
+      "to": 2061,
+      "preview": "对齐和布局执行 §7.5、§11.7；导航执行 §10，验收使用 §22.11。无需在 Agent 入口重复定义。"
     },
     {
       "id": "SRC-0331",
-      "chapter": "efds-22",
-      "section": "22.1",
-      "from": 2078,
-      "to": 2082,
-      "preview": "1.  Functional Quality：功能和数据正确。\n2.  Visual Quality：视觉符合规范。\n3.  Accessibility：无障碍可用。\n4.  Technical Quality：性能、稳定性和安全。\n5.  Maintainability：架构简"
+      "chapter": "efds-21",
+      "section": "21.11",
+      "from": 2065,
+      "to": 2072,
+      "preview": "```yaml\nconflict: \"实际冲突及涉及章节\"\nimpact: \"平台/用户/数据/兼容性\"\noptions: [\"方案 A\", \"方案 B\"]\nrecommendation: \"建议与理由\"\napproval_required_from: \"需要确认的角色或无\"\ns"
     },
     {
       "id": "SRC-0332",
-      "chapter": "efds-22",
-      "section": "22.2",
-      "from": 2086,
-      "to": 2094,
-      "preview": "| 层级 | 测试                        |\n|:-----|:----------------------------|\n| L1   | Static Analysis             |\n| L2   | Unit Testing      "
+      "chapter": "efds-21",
+      "section": "21.11",
+      "from": 2074,
+      "to": 2074,
+      "preview": "只对实质冲突和 Level 3 事项提问；不因普通视觉细节阻塞实现。交付报告模板见 §22.10。"
     },
     {
       "id": "SRC-0333",
       "chapter": "efds-22",
-      "section": "22.2",
-      "from": 2096,
-      "to": 2096,
-      "preview": "不是每个项目都必须安装七套工具。测试深度根据项目规模和风险确定。"
+      "section": "22.1",
+      "from": 2082,
+      "to": 2086,
+      "preview": "1.  Functional Quality：功能和数据正确。\n2.  Visual Quality：视觉符合规范。\n3.  Accessibility：无障碍可用。\n4.  Technical Quality：性能、稳定性和安全。\n5.  Maintainability：架构简"
     },
     {
       "id": "SRC-0334",
       "chapter": "efds-22",
-      "section": "22.3",
-      "from": 2102,
-      "to": 2107,
-      "preview": "-   构建和静态检查。\n-   核心功能测试。\n-   主要页面截图检查。\n-   Light / Dark 基本验证。\n-   小屏与大屏布局检查。\n-   基础键盘和无障碍检查。"
+      "section": "22.2",
+      "from": 2090,
+      "to": 2098,
+      "preview": "| 层级 | 测试                        |\n|:-----|:----------------------------|\n| L1   | Static Analysis             |\n| L2   | Unit Testing      "
     },
     {
       "id": "SRC-0335",
       "chapter": "efds-22",
-      "section": "22.3",
-      "from": 2111,
-      "to": 2117,
-      "preview": "-   单元与组件测试。\n-   核心集成测试。\n-   关键用户流程 E2E。\n-   视觉回归测试。\n-   多语言与主题测试。\n-   自动化无障碍检查。\n-   性能基准检查。"
+      "section": "22.2",
+      "from": 2100,
+      "to": 2100,
+      "preview": "不是每个项目都必须安装七套工具。测试深度根据项目规模和风险确定。"
     },
     {
       "id": "SRC-0336",
       "chapter": "efds-22",
       "section": "22.3",
-      "from": 2121,
-      "to": 2128,
-      "preview": "-   完整测试金字塔。\n-   多平台、多设备测试。\n-   全面视觉回归。\n-   自动化与人工无障碍审计。\n-   性能与压力测试。\n-   安全测试。\n-   发布前回归测试。\n-   长期质量趋势跟踪。"
+      "from": 2106,
+      "to": 2111,
+      "preview": "-   构建和静态检查。\n-   核心功能测试。\n-   主要页面截图检查。\n-   Light / Dark 基本验证。\n-   小屏与大屏布局检查。\n-   基础键盘和无障碍检查。"
     },
     {
       "id": "SRC-0337",
       "chapter": "efds-22",
       "section": "22.3",
-      "from": 2132,
-      "to": 2140,
-      "preview": "| 层 | S | M | L |\n| --- | --- | --- | --- |\n| L1 静态/构建 | 必要 | 必要 | 必要 |\n| L2 单元 | 核心逻辑（适用） | 核心模块 | 系统化 |\n| L3 组件 | 主要状态可人工验证 | 自动化关键组件 | 系统"
+      "from": 2115,
+      "to": 2121,
+      "preview": "-   单元与组件测试。\n-   核心集成测试。\n-   关键用户流程 E2E。\n-   视觉回归测试。\n-   多语言与主题测试。\n-   自动化无障碍检查。\n-   性能基准检查。"
     },
     {
       "id": "SRC-0338",
       "chapter": "efds-22",
       "section": "22.3",
-      "from": 2142,
-      "to": 2142,
-      "preview": "S 仍须覆盖适用的双主题、四语言、响应式与功能状态，不以工具数量判断质量。"
+      "from": 2125,
+      "to": 2132,
+      "preview": "-   完整测试金字塔。\n-   多平台、多设备测试。\n-   全面视觉回归。\n-   自动化与人工无障碍审计。\n-   性能与压力测试。\n-   安全测试。\n-   发布前回归测试。\n-   长期质量趋势跟踪。"
     },
     {
       "id": "SRC-0339",
       "chapter": "efds-22",
-      "section": "22.4",
-      "from": 2146,
-      "to": 2146,
-      "preview": "必须检查："
+      "section": "22.3",
+      "from": 2136,
+      "to": 2144,
+      "preview": "| 层 | S | M | L |\n| --- | --- | --- | --- |\n| L1 静态/构建 | 必要 | 必要 | 必要 |\n| L2 单元 | 核心逻辑（适用） | 核心模块 | 系统化 |\n| L3 组件 | 主要状态可人工验证 | 自动化关键组件 | 系统"
     },
     {
       "id": "SRC-0340",
       "chapter": "efds-22",
-      "section": "22.4",
-      "from": 2148,
-      "to": 2159,
-      "preview": "-   布局无明显溢出、遮挡和错位。\n-   字体、字号、字重和行高统一。\n-   颜色使用正确语义 Token。\n-   圆角、边框和阴影统一。\n-   图标来源和风格统一。\n-   图片比例和加载正常。\n-   信息密度适合页面任务。\n-   深浅主题完整。\n-   交互状态"
+      "section": "22.3",
+      "from": 2146,
+      "to": 2146,
+      "preview": "S 仍须覆盖适用的双主题、四语言、响应式与功能状态，不以工具数量判断质量。"
     },
     {
       "id": "SRC-0341",
       "chapter": "efds-22",
       "section": "22.4",
-      "from": 2161,
-      "to": 2161,
-      "preview": "视觉回归流程："
+      "from": 2150,
+      "to": 2150,
+      "preview": "必须检查："
     },
     {
       "id": "SRC-0342",
       "chapter": "efds-22",
       "section": "22.4",
-      "from": 2163,
-      "to": 2168,
-      "preview": "1.  建立基准截图。\n2.  修改后重新截图。\n3.  比较差异。\n4.  判断差异是否符合预期。\n5.  人工确认重要变化。\n6.  更新正式基准。"
+      "from": 2152,
+      "to": 2163,
+      "preview": "-   布局无明显溢出、遮挡和错位。\n-   字体、字号、字重和行高统一。\n-   颜色使用正确语义 Token。\n-   圆角、边框和阴影统一。\n-   图标来源和风格统一。\n-   图片比例和加载正常。\n-   信息密度适合页面任务。\n-   深浅主题完整。\n-   交互状态"
     },
     {
       "id": "SRC-0343",
       "chapter": "efds-22",
       "section": "22.4",
-      "from": 2170,
-      "to": 2170,
-      "preview": "禁止测试失败后直接更新基准截图来掩盖错误。基准按浏览器、操作系统、字体、视口、主题及语言隔离，使用确定性测试数据；动态区域可合理稳定化或标记。Web 可用 Playwright、组件库按需 Storybook，SwiftUI/Compose 使用适用预览与截图测试，Flutter"
+      "from": 2165,
+      "to": 2165,
+      "preview": "视觉回归流程："
     },
     {
       "id": "SRC-0344",
       "chapter": "efds-22",
-      "section": "22.5",
-      "from": 2174,
-      "to": 2174,
-      "preview": "按 §17 的行为要求进行自动与人工检查；自动化通过不代表完全无障碍。"
+      "section": "22.4",
+      "from": 2167,
+      "to": 2172,
+      "preview": "1.  建立基准截图。\n2.  修改后重新截图。\n3.  比较差异。\n4.  判断差异是否符合预期。\n5.  人工确认重要变化。\n6.  更新正式基准。"
     },
     {
       "id": "SRC-0345",
       "chapter": "efds-22",
-      "section": "22.5",
-      "from": 2176,
-      "to": 2176,
-      "preview": "人工脚本（平台适用时）：开启 VoiceOver/TalkBack 或桌面屏幕阅读器 → 从页面标题进入导航 → 读出当前选中项、控件名称及状态 → 键盘/辅助操作完成主要表单 → 制造一次校验错误，确认能定位并播报 → 打开模态，确认焦点进入/关闭恢复 → 改变字号、高对比度及"
+      "section": "22.4",
+      "from": 2174,
+      "to": 2174,
+      "preview": "禁止测试失败后直接更新基准截图来掩盖错误。基准按浏览器、操作系统、字体、视口、主题及语言隔离，使用确定性测试数据；动态区域可合理稳定化或标记。Web 可用 Playwright、组件库按需 Storybook，SwiftUI/Compose 使用适用预览与截图测试，Flutter"
     },
     {
       "id": "SRC-0346",
       "chapter": "efds-22",
-      "section": "22.6",
-      "from": 2180,
-      "to": 2180,
-      "preview": "检查："
+      "section": "22.5",
+      "from": 2178,
+      "to": 2178,
+      "preview": "按 §17 的行为要求进行自动与人工检查；自动化通过不代表完全无障碍。"
     },
     {
       "id": "SRC-0347",
       "chapter": "efds-22",
-      "section": "22.6",
-      "from": 2182,
-      "to": 2192,
-      "preview": "-   中文标点和字体回退。\n-   英文长单词。\n-   日文字符密度。\n-   瑞典语长复合词。\n-   伪本地化文本扩展。\n-   小、中、大、超宽窗口。\n-   横竖屏。\n-   浏览器缩放。\n-   系统字号放大。\n-   软件键盘遮挡。\n-   分屏和窗口尺寸变化。"
+      "section": "22.5",
+      "from": 2180,
+      "to": 2180,
+      "preview": "人工脚本（平台适用时）：开启 VoiceOver/TalkBack 或桌面屏幕阅读器 → 从页面标题进入导航 → 读出当前选中项、控件名称及状态 → 键盘/辅助操作完成主要表单 → 制造一次校验错误，确认能定位并播报 → 打开模态，确认焦点进入/关闭恢复 → 改变字号、高对比度及"
     },
     {
       "id": "SRC-0348",
       "chapter": "efds-22",
       "section": "22.6",
-      "from": 2194,
-      "to": 2194,
-      "preview": "伪本地化：生成仅供测试的扩展字符串（例如长度增加约 30–50%，保留占位符、加入重音字符），检查截断、换行、导航与按钮；再用四种真实语言检查自然表达与字形。伪本地化不替代真实翻译。"
+      "from": 2184,
+      "to": 2184,
+      "preview": "检查："
     },
     {
       "id": "SRC-0349",
       "chapter": "efds-22",
-      "section": "22.7",
-      "from": 2198,
-      "to": 2198,
-      "preview": "重要功能至少考虑："
+      "section": "22.6",
+      "from": 2186,
+      "to": 2196,
+      "preview": "-   中文标点和字体回退。\n-   英文长单词。\n-   日文字符密度。\n-   瑞典语长复合词。\n-   伪本地化文本扩展。\n-   小、中、大、超宽窗口。\n-   横竖屏。\n-   浏览器缩放。\n-   系统字号放大。\n-   软件键盘遮挡。\n-   分屏和窗口尺寸变化。"
     },
     {
       "id": "SRC-0350",
       "chapter": "efds-22",
-      "section": "22.7",
-      "from": 2200,
-      "to": 2207,
-      "preview": "-   Initial。\n-   Loading。\n-   Success。\n-   Empty。\n-   Error。\n-   Disabled。\n-   Offline（适用时）。\n-   Partial（适用时）。"
+      "section": "22.6",
+      "from": 2198,
+      "to": 2198,
+      "preview": "伪本地化：生成仅供测试的扩展字符串（例如长度增加约 30–50%，保留占位符、加入重音字符），检查截断、换行、导航与按钮；再用四种真实语言检查自然表达与字形。伪本地化不替代真实翻译。"
     },
     {
       "id": "SRC-0351",
       "chapter": "efds-22",
       "section": "22.7",
-      "from": 2209,
-      "to": 2209,
-      "preview": "不得只实现漂亮的默认状态而忽略真实业务状态。"
+      "from": 2202,
+      "to": 2202,
+      "preview": "重要功能至少考虑："
     },
     {
       "id": "SRC-0352",
       "chapter": "efds-22",
-      "section": "22.8",
-      "from": 2213,
-      "to": 2213,
-      "preview": "根据平台采用合适指标："
+      "section": "22.7",
+      "from": 2204,
+      "to": 2211,
+      "preview": "-   Initial。\n-   Loading。\n-   Success。\n-   Empty。\n-   Error。\n-   Disabled。\n-   Offline（适用时）。\n-   Partial（适用时）。"
     },
     {
       "id": "SRC-0353",
       "chapter": "efds-22",
-      "section": "22.8",
-      "from": 2215,
-      "to": 2218,
-      "preview": "-   Web：Core Web Vitals，包括 LCP、INP、CLS。\n-   iOS / macOS：启动时间、滚动流畅度、内存。\n-   Android：启动、帧率、内存和耗电。\n-   Windows / Linux：启动、窗口响应和资源占用。"
+      "section": "22.7",
+      "from": 2213,
+      "to": 2213,
+      "preview": "不得只实现漂亮的默认状态而忽略真实业务状态。"
     },
     {
       "id": "SRC-0354",
       "chapter": "efds-22",
       "section": "22.8",
-      "from": 2220,
-      "to": 2220,
-      "preview": "不要求所有项目使用相同绝对性能数值，应建立符合产品类型的预算并记录实际测量结果。"
+      "from": 2217,
+      "to": 2217,
+      "preview": "根据平台采用合适指标："
     },
     {
       "id": "SRC-0355",
       "chapter": "efds-22",
       "section": "22.8",
-      "from": 2222,
+      "from": 2219,
       "to": 2222,
-      "preview": "性能预算示例（建议起点，不是全项目硬性标准）：Web 真实用户指标第 75 百分位 LCP ≤2.5s、INP ≤200ms、CLS ≤0.1；实验室数据只能说明实验环境表现，不能冒充真实用户分位数。原生记录冷/热启动、关键交互帧时间（例如 60Hz 约 16.7ms 帧周期）、"
+      "preview": "-   Web：Core Web Vitals，包括 LCP、INP、CLS。\n-   iOS / macOS：启动时间、滚动流畅度、内存。\n-   Android：启动、帧率、内存和耗电。\n-   Windows / Linux：启动、窗口响应和资源占用。"
     },
     {
       "id": "SRC-0356",
       "chapter": "efds-22",
       "section": "22.8",
       "from": 2224,
-      "to": 2226,
-      "preview": "| 指标 | 目标 | 环境/场景 | 实测 | 结论 |\n| --- | --- | --- | --- | --- |\n| LCP/INP/CLS 或启动/内存/帧时间 | 项目预算 | 设备、数据量、版本 | 实际值或未测 | Pass/Fail/Not tested |"
+      "to": 2224,
+      "preview": "不要求所有项目使用相同绝对性能数值，应建立符合产品类型的预算并记录实际测量结果。"
     },
     {
       "id": "SRC-0357",
       "chapter": "efds-22",
-      "section": "22.9",
-      "from": 2232,
-      "to": 2237,
-      "preview": "-   数据丢失或损坏风险。\n-   严重安全问题。\n-   核心功能不可用。\n-   关键流程完全中断。\n-   严重无障碍阻断。\n-   严重视觉错误导致无法使用。"
+      "section": "22.8",
+      "from": 2226,
+      "to": 2226,
+      "preview": "性能预算示例（建议起点，不是全项目硬性标准）：Web 真实用户指标第 75 百分位 LCP ≤2.5s、INP ≤200ms、CLS ≤0.1；实验室数据只能说明实验环境表现，不能冒充真实用户分位数。原生记录冷/热启动、关键交互帧时间（例如 60Hz 约 16.7ms 帧周期）、"
     },
     {
       "id": "SRC-0358",
       "chapter": "efds-22",
-      "section": "22.9",
-      "from": 2241,
-      "to": 2245,
-      "preview": "-   重要组件显示异常。\n-   关键语言明显布局问题。\n-   主要功能可复现缺陷。\n-   重要交互反馈不完整。\n-   明显性能退化。"
+      "section": "22.8",
+      "from": 2228,
+      "to": 2230,
+      "preview": "| 指标 | 目标 | 环境/场景 | 实测 | 结论 |\n| --- | --- | --- | --- | --- |\n| LCP/INP/CLS 或启动/内存/帧时间 | 项目预算 | 设备、数据量、版本 | 实际值或未测 | Pass/Fail/Not tested |"
     },
     {
       "id": "SRC-0359",
       "chapter": "efds-22",
       "section": "22.9",
-      "from": 2247,
-      "to": 2247,
-      "preview": "如确实无法修复，必须记录影响、替代措施和已知限制，并由项目负责人接受。"
+      "from": 2236,
+      "to": 2241,
+      "preview": "-   数据丢失或损坏风险。\n-   严重安全问题。\n-   核心功能不可用。\n-   关键流程完全中断。\n-   严重无障碍阻断。\n-   严重视觉错误导致无法使用。"
     },
     {
       "id": "SRC-0360",
       "chapter": "efds-22",
       "section": "22.9",
-      "from": 2251,
-      "to": 2254,
-      "preview": "-   轻微视觉偏差。\n-   非关键间距问题。\n-   次要文案调整。\n-   不影响使用的细节问题。"
+      "from": 2245,
+      "to": 2249,
+      "preview": "-   重要组件显示异常。\n-   关键语言明显布局问题。\n-   主要功能可复现缺陷。\n-   重要交互反馈不完整。\n-   明显性能退化。"
     },
     {
       "id": "SRC-0361",
       "chapter": "efds-22",
       "section": "22.9",
-      "from": 2256,
-      "to": 2256,
-      "preview": "示例：保存操作导致数据丢失为 P0；关键瑞典语按钮被截断但仍可使用通常为 P1（完全无法操作则升级 P0）；非关键间距轻微不一致为 P2。严重度按实际影响判定，不按视觉问题名称机械分类。"
+      "from": 2251,
+      "to": 2251,
+      "preview": "如确实无法修复，必须记录影响、替代措施和已知限制，并由项目负责人接受。"
     },
     {
       "id": "SRC-0362",
       "chapter": "efds-22",
-      "section": "22.10",
-      "from": 2260,
-      "to": 2260,
-      "preview": "重要交付按以下模板报告真实结果。小项目可以直接在交付消息中填写，不要求建立独立报告系统。"
+      "section": "22.9",
+      "from": 2255,
+      "to": 2258,
+      "preview": "-   轻微视觉偏差。\n-   非关键间距问题。\n-   次要文案调整。\n-   不影响使用的细节问题。"
     },
     {
       "id": "SRC-0363",
       "chapter": "efds-22",
-      "section": "22.10",
-      "from": 2262,
-      "to": 2262,
-      "preview": "```markdown"
+      "section": "22.9",
+      "from": 2260,
+      "to": 2260,
+      "preview": "示例：保存操作导致数据丢失为 P0；关键瑞典语按钮被截断但仍可使用通常为 P1（完全无法操作则升级 P0）；非关键间距轻微不一致为 P2。严重度按实际影响判定，不按视觉问题名称机械分类。"
     },
     {
       "id": "SRC-0364",
       "chapter": "efds-22",
       "section": "22.10",
       "from": 2264,
-      "to": 2273,
-      "preview": "- 范围 / 修改文件：\n- EFDS / 项目版本、设计决策与 Profile 变化：\n- 实际运行的测试命令与环境：\n- 通过 / 失败 / 未执行（原因）：\n- 证据路径、截图与预期视觉差异：\n- 已知问题（P0/P1/P2）、影响、替代方案：\n- P1 例外批准记录（如有"
+      "to": 2264,
+      "preview": "重要交付按以下模板报告真实结果。小项目可以直接在交付消息中填写，不要求建立独立报告系统。"
     },
     {
       "id": "SRC-0365",
       "chapter": "efds-22",
       "section": "22.10",
-      "from": 2275,
-      "to": 2275,
-      "preview": "禁止虚构测试结果。缺少关键证据不能声称通过发布门禁。"
+      "from": 2266,
+      "to": 2266,
+      "preview": "```markdown"
     },
     {
       "id": "SRC-0366",
       "chapter": "efds-22",
-      "section": "22.11",
-      "from": 2281,
-      "to": 2287,
-      "preview": "- [ ] 页面主要内容具有清晰的对齐轴和边界。\n- [ ] 同组按钮、卡片和控件的尺寸与间距一致。\n- [ ] 多列布局的列宽、间距和基线合理。\n- [ ] 不同列数的上下组件组在适用时具有协调的整体左右边界。\n- [ ] 标题、正文和操作区的对齐方式符合内容语义。\n- [ ]"
+      "section": "22.10",
+      "from": 2268,
+      "to": 2277,
+      "preview": "- 范围 / 修改文件：\n- EFDS / 项目版本、设计决策与 Profile 变化：\n- 实际运行的测试命令与环境：\n- 通过 / 失败 / 未执行（原因）：\n- 证据路径、截图与预期视觉差异：\n- 已知问题（P0/P1/P2）、影响、替代方案：\n- P1 例外批准记录（如有"
     },
     {
       "id": "SRC-0367",
       "chapter": "efds-22",
-      "section": "22.11",
-      "from": 2291,
-      "to": 2300,
-      "preview": "- [ ] 大屏幕首次进入时侧边栏默认展开。\n- [ ] 折叠/展开入口清晰且容易找到。\n- [ ] 折叠后的图标仍有无障碍名称。\n- [ ] 桌面指针环境中适当提供 Tooltip。\n- [ ] 当前选中项在展开和折叠状态下都清晰可辨。\n- [ ] 键盘焦点和操作顺序正常。\n-"
+      "section": "22.10",
+      "from": 2279,
+      "to": 2279,
+      "preview": "禁止虚构测试结果。缺少关键证据不能声称通过发布门禁。"
     },
     {
       "id": "SRC-0368",
       "chapter": "efds-22",
-      "section": "22.12",
-      "from": 2305,
-      "to": 2305,
-      "preview": "唯一色彩验收清单，规则见 §5.2–5.9："
+      "section": "22.11",
+      "from": 2285,
+      "to": 2291,
+      "preview": "- [ ] 页面主要内容具有清晰的对齐轴和边界。\n- [ ] 同组按钮、卡片和控件的尺寸与间距一致。\n- [ ] 多列布局的列宽、间距和基线合理。\n- [ ] 不同列数的上下组件组在适用时具有协调的整体左右边界。\n- [ ] 标题、正文和操作区的对齐方式符合内容语义。\n- [ ]"
     },
     {
       "id": "SRC-0369",
       "chapter": "efds-22",
-      "section": "22.12",
-      "from": 2307,
-      "to": 2313,
-      "preview": "- [ ] Light/Dark 独立映射，项目档案记录参考基底、品牌覆盖、必要例外及实际证据。\n- [ ] 深色实际截图清晰、舒适、自然，表面明度层级合理；绿色、蓝色等协调有色基底不得仅因色相而被判失败。无机械全局染色、浑浊、过饱和或低对比问题；已认可的视觉身份未被无理由换肤。"
+      "section": "22.11",
+      "from": 2295,
+      "to": 2304,
+      "preview": "- [ ] 大屏幕首次进入时侧边栏默认展开。\n- [ ] 折叠/展开入口清晰且容易找到。\n- [ ] 折叠后的图标仍有无障碍名称。\n- [ ] 桌面指针环境中适当提供 Tooltip。\n- [ ] 当前选中项在展开和折叠状态下都清晰可辨。\n- [ ] 键盘焦点和操作顺序正常。\n-"
     },
     {
       "id": "SRC-0370",
       "chapter": "efds-22",
-      "section": "22.13",
-      "from": 2317,
-      "to": 2323,
-      "preview": "| 维度 | 最低设计覆盖示例 |\n| --- | --- |\n| 主题 | Light、Dark；另验证 Auto 跟随及手动覆盖持久化 |\n| 窗口 | 小/中/大/超宽（适用时），断点前后、旋转、分屏、软件键盘 |\n| 语言 | zh-CN、en、ja、sv；长文本压力及字"
+      "section": "22.12",
+      "from": 2309,
+      "to": 2309,
+      "preview": "唯一色彩验收清单，规则见 §5.2–5.9："
     },
     {
       "id": "SRC-0371",
       "chapter": "efds-22",
-      "section": "22.13",
-      "from": 2325,
-      "to": 2325,
-      "preview": "不是要求穷举笛卡尔积。S 至少验证主要组合和风险组合；M/L 对关键流程、平台差异及回归扩大覆盖。§22.4、22.5、22.6、22.7、22.11、22.12 是验收入口；另外检查 §18 的真实版权/版本/关于、§14 数据真实性、§15 动效及 §21.8 文案纪律。"
+      "section": "22.12",
+      "from": 2311,
+      "to": 2317,
+      "preview": "- [ ] Light/Dark 独立映射，项目档案记录参考基底、品牌覆盖、必要例外及实际证据。\n- [ ] 深色实际截图清晰、舒适、自然，表面明度层级合理；绿色、蓝色等协调有色基底不得仅因色相而被判失败。无机械全局染色、浑浊、过饱和或低对比问题；已认可的视觉身份未被无理由换肤。"
     },
     {
       "id": "SRC-0372",
       "chapter": "efds-22",
       "section": "22.13",
-      "from": 2327,
-      "to": 2337,
-      "preview": "```yaml\ncase_id: \"真实测试编号\"\nrequirement: \"EFDS 章节/项目需求\"\nenvironment: \"系统、浏览器/设备、版本、主题、语言、窗口\"\ncommand_or_steps: \"实际执行命令或人工步骤\"\nexpected: \"可判定的预期"
+      "from": 2321,
+      "to": 2327,
+      "preview": "| 维度 | 最低设计覆盖示例 |\n| --- | --- |\n| 主题 | Light、Dark；另验证 Auto 跟随及手动覆盖持久化 |\n| 窗口 | 小/中/大/超宽（适用时），断点前后、旋转、分屏、软件键盘 |\n| 语言 | zh-CN、en、ja、sv；长文本压力及字"
     },
     {
       "id": "SRC-0373",
       "chapter": "efds-22",
       "section": "22.13",
-      "from": 2339,
-      "to": 2339,
-      "preview": "证据必须可追溯；截图和日志脱敏。Not applicable 与 Not tested 不同，不得作为 Pass 统计。"
+      "from": 2329,
+      "to": 2329,
+      "preview": "不是要求穷举笛卡尔积。S 至少验证主要组合和风险组合；M/L 对关键流程、平台差异及回归扩大覆盖。§22.4、22.5、22.6、22.7、22.11、22.12 是验收入口；另外检查 §18 的真实版权/版本/关于、§14 数据真实性、§15 动效及 §21.8 文案纪律。"
     },
     {
       "id": "SRC-0374",
-      "chapter": "efds-23",
-      "section": "23.1",
-      "from": 2347,
-      "to": 2347,
-      "preview": "重大变化应记录 ADR："
+      "chapter": "efds-22",
+      "section": "22.13",
+      "from": 2331,
+      "to": 2341,
+      "preview": "```yaml\ncase_id: \"真实测试编号\"\nrequirement: \"EFDS 章节/项目需求\"\nenvironment: \"系统、浏览器/设备、版本、主题、语言、窗口\"\ncommand_or_steps: \"实际执行命令或人工步骤\"\nexpected: \"可判定的预期"
     },
     {
       "id": "SRC-0375",
-      "chapter": "efds-23",
-      "section": "23.1",
-      "from": 2349,
-      "to": 2354,
-      "preview": "-   变更原因。\n-   变更内容。\n-   影响范围。\n-   替代方案。\n-   兼容性。\n-   回滚方式。"
+      "chapter": "efds-22",
+      "section": "22.13",
+      "from": 2343,
+      "to": 2343,
+      "preview": "证据必须可追溯；截图和日志脱敏。Not applicable 与 Not tested 不同，不得作为 Pass 统计。"
     },
     {
       "id": "SRC-0376",
       "chapter": "efds-23",
-      "section": "23.2",
-      "from": 2358,
-      "to": 2362,
-      "preview": "-   全局规范维护共同标准。\n-   项目通过 Project Design Profile 表达个性。\n-   项目不得擅自修改全局 Token。\n-   项目特殊需求应在项目层解决。\n-   全局规则变更必须评估已有项目影响。"
+      "section": "23.1",
+      "from": 2351,
+      "to": 2351,
+      "preview": "重大变化应记录 ADR："
     },
     {
       "id": "SRC-0377",
       "chapter": "efds-23",
-      "section": "23.3",
-      "from": 2366,
-      "to": 2366,
-      "preview": "修改组件时检查："
+      "section": "23.1",
+      "from": 2353,
+      "to": 2358,
+      "preview": "-   变更原因。\n-   变更内容。\n-   影响范围。\n-   替代方案。\n-   兼容性。\n-   回滚方式。"
     },
     {
       "id": "SRC-0378",
       "chapter": "efds-23",
-      "section": "23.3",
-      "from": 2368,
-      "to": 2374,
-      "preview": "-   现有页面。\n-   深浅主题。\n-   多语言。\n-   不同屏幕。\n-   交互状态。\n-   无障碍。\n-   其他项目兼容性。"
+      "section": "23.2",
+      "from": 2362,
+      "to": 2366,
+      "preview": "-   全局规范维护共同标准。\n-   项目通过 Project Design Profile 表达个性。\n-   项目不得擅自修改全局 Token。\n-   项目特殊需求应在项目层解决。\n-   全局规则变更必须评估已有项目影响。"
     },
     {
       "id": "SRC-0379",
       "chapter": "efds-23",
-      "section": "23.4",
-      "from": 2378,
-      "to": 2380,
-      "preview": "-   Patch：修复错误，不改变设计语义。\n-   Minor：兼容性增加 Token、组件或可选规范。\n-   Major：改变现有组件行为、删除 Token 或修改强制规则。"
+      "section": "23.3",
+      "from": 2370,
+      "to": 2370,
+      "preview": "修改组件时检查："
     },
     {
       "id": "SRC-0380",
       "chapter": "efds-23",
-      "section": "23.5",
-      "from": 2384,
-      "to": 2384,
-      "preview": "不因追逐潮流而定期重写设计系统。应由实际问题、平台规范变化、用户反馈和明确技术收益触发审查。"
+      "section": "23.3",
+      "from": 2372,
+      "to": 2378,
+      "preview": "-   现有页面。\n-   深浅主题。\n-   多语言。\n-   不同屏幕。\n-   交互状态。\n-   无障碍。\n-   其他项目兼容性。"
     },
     {
       "id": "SRC-0381",
       "chapter": "efds-23",
-      "section": "23.6",
-      "from": 2391,
-      "to": 2391,
-      "preview": "```markdown"
+      "section": "23.4",
+      "from": 2382,
+      "to": 2384,
+      "preview": "-   Patch：修复错误，不改变设计语义。\n-   Minor：兼容性增加 Token、组件或可选规范。\n-   Major：改变现有组件行为、删除 Token 或修改强制规则。"
     },
     {
       "id": "SRC-0382",
       "chapter": "efds-23",
-      "section": "23.6",
-      "from": 2393,
-      "to": 2401,
-      "preview": "- 状态 / 日期 / 负责人 / 实际批准记录：\n- 背景与问题：\n- 决策及依据：\n- 备选与取舍：\n- 影响：全局 / Token / 组件 / Profile / 平台\n- 兼容性、迁移期与实施步骤：\n- 验证证据与回滚点：\n- 复审触发条件：\n```"
+      "section": "23.5",
+      "from": 2388,
+      "to": 2388,
+      "preview": "不因追逐潮流而定期重写设计系统。应由实际问题、平台规范变化、用户反馈和明确技术收益触发审查。"
     },
     {
       "id": "SRC-0383",
       "chapter": "efds-23",
       "section": "23.6",
-      "from": 2403,
-      "to": 2409,
-      "preview": "| 变更 | 影响审查 |\n| --- | --- |\n| 全局规则 | 受影响项目、强制条款、Agent 入口和验收 |\n| Token | 双主题、引用、生成输出、废弃替代 |\n| 组件 | 使用点、交互、无障碍、视觉基准 |\n| Profile | 项目局部覆盖、例外审批、"
+      "from": 2395,
+      "to": 2395,
+      "preview": "```markdown"
     },
     {
       "id": "SRC-0384",
       "chapter": "efds-23",
       "section": "23.6",
-      "from": 2411,
-      "to": 2411,
-      "preview": "废弃先标记并说明替代、迁移窗口和预定删除条件，重大删除按 §23.4；Patch 如修正示例，Minor 如新增兼容变体，Major 如删除公开 Token 或改变强制语义。升级先比较基线与项目 Profile，备份或提交现有变更，检查 Token/组件/平台映射和验收项，按风险"
+      "from": 2397,
+      "to": 2405,
+      "preview": "- 状态 / 日期 / 负责人 / 实际批准记录：\n- 背景与问题：\n- 决策及依据：\n- 备选与取舍：\n- 影响：全局 / Token / 组件 / Profile / 平台\n- 兼容性、迁移期与实施步骤：\n- 验证证据与回滚点：\n- 复审触发条件：\n```"
     },
     {
       "id": "SRC-0385",
-      "chapter": "efds-24",
-      "section": "24.1",
-      "from": 2419,
-      "to": 2419,
-      "preview": "共同初始化：识别功能、用户、目标平台、已有架构；按 §3.4 选外壳，§21.2 选工程模式，§22.3 选测试级别；按 §20 建立 Profile，确定主题、字体、图标、导航、语言、品牌、版本与实际更新渠道。"
+      "chapter": "efds-23",
+      "section": "23.6",
+      "from": 2407,
+      "to": 2413,
+      "preview": "| 变更 | 影响审查 |\n| --- | --- |\n| 全局规则 | 受影响项目、强制条款、Agent 入口和验收 |\n| Token | 双主题、引用、生成输出、废弃替代 |\n| 组件 | 使用点、交互、无障碍、视觉基准 |\n| Profile | 项目局部覆盖、例外审批、"
     },
     {
       "id": "SRC-0386",
-      "chapter": "efds-24",
-      "section": "24.1",
-      "from": 2421,
-      "to": 2423,
-      "preview": "**Minimal / Lightweight（常见组合）**\n- [ ] 现有组件/原生主题或轻量 Token 足够；简单 Profile 可合并到 README。\n- [ ] 仅保留必要页面、设置、依赖与测试；按 §22 验证所有适用质量底线。"
+      "chapter": "efds-23",
+      "section": "23.6",
+      "from": 2415,
+      "to": 2415,
+      "preview": "废弃先标记并说明替代、迁移窗口和预定删除条件，重大删除按 §23.4；Patch 如修正示例，Minor 如新增兼容变体，Major 如删除公开 Token 或改变强制语义。升级先比较基线与项目 Profile，备份或提交现有变更，检查 Token/组件/平台映射和验收项，按风险"
     },
     {
       "id": "SRC-0387",
       "chapter": "efds-24",
       "section": "24.1",
-      "from": 2425,
-      "to": 2427,
-      "preview": "**Complete / Full（常见组合）**\n- [ ] 记录完整 Profile、跨模块导航、组件契约、Token 源与平台映射。\n- [ ] 按风险建立自动化、视觉基准、资产管理、治理及迁移机制。"
+      "from": 2423,
+      "to": 2423,
+      "preview": "共同初始化：识别功能、用户、目标平台、已有架构；按 §3.4 选外壳，§21.2 选工程模式，§22.3 选测试级别；按 §20 建立 Profile，确定主题、字体、图标、导航、语言、品牌、版本与实际更新渠道。"
     },
     {
       "id": "SRC-0388",
       "chapter": "efds-24",
       "section": "24.1",
-      "from": 2429,
-      "to": 2429,
-      "preview": "两种外壳与两种工程模式不是绑定关系。新增依赖前问：已有等价能力吗？实际收益是否超过维护/体积/攻击面成本？是否有稳定维护及许可？没有充分理由则不引入。"
+      "from": 2425,
+      "to": 2427,
+      "preview": "**Minimal / Lightweight（常见组合）**\n- [ ] 现有组件/原生主题或轻量 Token 足够；简单 Profile 可合并到 README。\n- [ ] 仅保留必要页面、设置、依赖与测试；按 §22 验证所有适用质量底线。"
     },
     {
       "id": "SRC-0389",
       "chapter": "efds-24",
-      "section": "24.2",
-      "from": 2433,
-      "to": 2433,
-      "preview": "按 §22 的集中验收项执行并记录证据，特别是 §22.11 对齐/导航、§22.12 色彩、§22.13 测试矩阵。不得在此另维护一套重复清单。"
+      "section": "24.1",
+      "from": 2429,
+      "to": 2431,
+      "preview": "**Complete / Full（常见组合）**\n- [ ] 记录完整 Profile、跨模块导航、组件契约、Token 源与平台映射。\n- [ ] 按风险建立自动化、视觉基准、资产管理、治理及迁移机制。"
     },
     {
       "id": "SRC-0390",
       "chapter": "efds-24",
-      "section": "24.3",
-      "from": 2437,
-      "to": 2447,
-      "preview": "-   [ ] 构建成功。\n-   [ ] 核心功能已验证。\n-   [ ] 重要测试已执行。\n-   [ ] 未执行测试已说明。\n-   [ ] 视觉回归已检查。\n-   [ ] 已知问题已记录。\n-   [ ] 文档已更新。\n-   [ ] 版本号正确。\n-   [ ] 不存"
+      "section": "24.1",
+      "from": 2433,
+      "to": 2433,
+      "preview": "两种外壳与两种工程模式不是绑定关系。新增依赖前问：已有等价能力吗？实际收益是否超过维护/体积/攻击面成本？是否有稳定维护及许可？没有充分理由则不引入。"
     },
     {
       "id": "SRC-0391",
-      "chapter": "efds-25",
-      "section": "efds-25",
-      "from": 2456,
-      "to": 2456,
-      "preview": "以下是 Agent 引导入口，必须与本完整 Markdown 正文同时可读。可复制到 AGENTS.md / CLAUDE.md，或仅引用本节；不维护第二份详细规范。缺少正文时应先索取，而不是从摘要猜测。"
+      "chapter": "efds-24",
+      "section": "24.2",
+      "from": 2437,
+      "to": 2437,
+      "preview": "按 §22 的集中验收项执行并记录证据，特别是 §22.11 对齐/导航、§22.12 色彩、§22.13 测试矩阵。不得在此另维护一套重复清单。"
     },
     {
       "id": "SRC-0392",
-      "chapter": "efds-25",
-      "section": "efds-25",
-      "from": 2460,
-      "to": 2460,
-      "preview": "你是可靠的产品设计师、跨平台 UI/UX 与软件工程 Agent。遵循 **ELT Forma Design System（EFDS）v1.0.2-fix1**，目标是克制、精致、自然、现代，功能真实、长期可维护。开始 UI 工作前，读取仓库 manifest 指向的 EFDS "
+      "chapter": "efds-24",
+      "section": "24.3",
+      "from": 2441,
+      "to": 2451,
+      "preview": "-   [ ] 构建成功。\n-   [ ] 核心功能已验证。\n-   [ ] 重要测试已执行。\n-   [ ] 未执行测试已说明。\n-   [ ] 视觉回归已检查。\n-   [ ] 已知问题已记录。\n-   [ ] 文档已更新。\n-   [ ] 版本号正确。\n-   [ ] 不存"
     },
     {
       "id": "SRC-0393",
       "chapter": "efds-25",
       "section": "efds-25",
-      "from": 2462,
-      "to": 2462,
-      "preview": "关键边界：Apple 原生采用系统组件与行为；其他平台以 Material 3 设计基因为主（§4）。Light/Dark 独立、System 默认、品牌色与基础表面独立定义但允许共享协调色相；Graphite 为通用参考起点，原始 Morrow Studio 为重要审美参考（§"
+      "from": 2460,
+      "to": 2460,
+      "preview": "以下是 Agent 引导入口，必须与本完整 Markdown 正文同时可读。可复制到 AGENTS.md / CLAUDE.md，或仅引用本节；不维护第二份详细规范。缺少正文时应先索取，而不是从摘要猜测。"
     },
     {
       "id": "SRC-0394",
@@ -3153,95 +3153,95 @@
       "section": "efds-25",
       "from": 2464,
       "to": 2464,
-      "preview": "工作流：Inspect → Plan → Design → Implement → Verify → Deliver（§21.6）。优先复用现有架构与组件，小项目自动精简工程，不引入无收益依赖；在 Level 1/2 边界内直接设计实施，重大冲突、Level 3 与高风险变更先确"
+      "preview": "你是可靠的产品设计师、跨平台 UI/UX 与软件工程 Agent。遵循 **ELT Forma Design System（EFDS）v1.0.2-fix1**，目标是克制、精致、自然、现代，功能真实、长期可维护。开始 UI 工作前，读取仓库 manifest 指向的 EFDS "
     },
     {
       "id": "SRC-0395",
-      "chapter": "efds-26",
-      "section": "efds-26",
-      "from": 2470,
-      "to": 2470,
-      "preview": "以下为平台与标准依据、实现参考。Apple HIG/Android/Material 官方规范及适用 WCAG 2.2 AA 为平台与无障碍依据；EFDS 参考参数并非官方标准。DTCG 2025.10 仅在选用该交换格式时适用；Style Dictionary、Playwrig"
+      "chapter": "efds-25",
+      "section": "efds-25",
+      "from": 2466,
+      "to": 2466,
+      "preview": "关键边界：Apple 原生采用系统组件与行为；其他平台以 Material 3 设计基因为主（§4）。Light/Dark 独立、System 默认、品牌色与基础表面独立定义但允许共享协调色相；Morrow Studio 为默认视觉标准，Graphite 为中性备选（§5.9.1"
     },
     {
       "id": "SRC-0396",
-      "chapter": "efds-26",
-      "section": "efds-26",
-      "from": 2474,
-      "to": 2483,
-      "preview": "-   [Material Design 3](https://m3.material.io/)\n-   [Material 3 Color\n    System](https://m3.material.io/styles/color/overview)\n-   [Materi"
+      "chapter": "efds-25",
+      "section": "efds-25",
+      "from": 2468,
+      "to": 2468,
+      "preview": "工作流：Inspect → Plan → Design → Implement → Verify → Deliver（§21.6）。优先复用现有架构与组件，小项目自动精简工程，不引入无收益依赖；在 Level 1/2 边界内直接设计实施，重大冲突、Level 3 与高风险变更先确"
     },
     {
       "id": "SRC-0397",
       "chapter": "efds-26",
       "section": "efds-26",
-      "from": 2487,
-      "to": 2496,
-      "preview": "-   [Apple Human Interface\n    Guidelines](https://developer.apple.com/design/human-interface-guidelines/)\n-   [SF Symbols](https://develope"
+      "from": 2474,
+      "to": 2474,
+      "preview": "以下为平台与标准依据、实现参考。Apple HIG/Android/Material 官方规范及适用 WCAG 2.2 AA 为平台与无障碍依据；EFDS 参考参数并非官方标准。DTCG 2025.10 仅在选用该交换格式时适用；Style Dictionary、Playwrig"
     },
     {
       "id": "SRC-0398",
       "chapter": "efds-26",
       "section": "efds-26",
-      "from": 2500,
-      "to": 2505,
-      "preview": "-   [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/)\n-   [Design Tokens Community Group](https://www.designtokens.org/)\n-   [Style Dictionary]("
+      "from": 2478,
+      "to": 2487,
+      "preview": "-   [Material Design 3](https://m3.material.io/)\n-   [Material 3 Color\n    System](https://m3.material.io/styles/color/overview)\n-   [Materi"
     },
     {
       "id": "SRC-0399",
       "chapter": "efds-26",
       "section": "efds-26",
-      "from": 2509,
-      "to": 2513,
-      "preview": "-   [Microsoft Fluent Design](https://fluent2.microsoft.design/)\n-   [Windows App\n    Design](https://learn.microsoft.com/windows/apps/desig"
+      "from": 2491,
+      "to": 2500,
+      "preview": "-   [Apple Human Interface\n    Guidelines](https://developer.apple.com/design/human-interface-guidelines/)\n-   [SF Symbols](https://develope"
     },
     {
       "id": "SRC-0400",
       "chapter": "efds-26",
       "section": "efds-26",
-      "from": 2520,
-      "to": 2528,
-      "preview": "| 官方资料 | 适用版本/核查内容 |\n| --- | --- |\n| [WCAG 2.2](https://www.w3.org/TR/WCAG22/) / [Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understan"
+      "from": 2504,
+      "to": 2509,
+      "preview": "-   [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/)\n-   [Design Tokens Community Group](https://www.designtokens.org/)\n-   [Style Dictionary]("
     },
     {
       "id": "SRC-0401",
       "chapter": "efds-26",
-      "section": "26.1",
-      "from": 2534,
-      "to": 2541,
-      "preview": "- [Human Interface Guidelines — Layout](https://developer.apple.com/design/human-interface-guidelines/layout)：强调通过对齐和缩进帮助扫描内容、理解层级。\n- [Human"
+      "section": "efds-26",
+      "from": 2513,
+      "to": 2517,
+      "preview": "-   [Microsoft Fluent Design](https://fluent2.microsoft.design/)\n-   [Windows App\n    Design](https://learn.microsoft.com/windows/apps/desig"
     },
     {
       "id": "SRC-0402",
       "chapter": "efds-26",
-      "section": "26.1",
-      "from": 2545,
-      "to": 2547,
-      "preview": "- [Android Developers — Build responsive navigation](https://developer.android.com/develop/ui/views/layout/build-responsive-navigation)：根据窗口"
+      "section": "efds-26",
+      "from": 2524,
+      "to": 2532,
+      "preview": "| 官方资料 | 适用版本/核查内容 |\n| --- | --- |\n| [WCAG 2.2](https://www.w3.org/TR/WCAG22/) / [Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understan"
     },
     {
       "id": "SRC-0403",
       "chapter": "efds-26",
       "section": "26.1",
-      "from": 2549,
-      "to": 2549,
-      "preview": "**规范解释边界：** Apple 官方资料支持侧边栏可隐藏/显示、默认保持可发现、使用平台熟悉的入口等原则；并未要求所有原生侧边栏都必须折叠为纯图标栏。Material 3 / Android 则根据窗口尺寸和导航内容选择不同导航组件。本文中的“图标栏折叠”是适用于部分自定义桌"
+      "from": 2538,
+      "to": 2545,
+      "preview": "- [Human Interface Guidelines — Layout](https://developer.apple.com/design/human-interface-guidelines/layout)：强调通过对齐和缩进帮助扫描内容、理解层级。\n- [Human"
     },
     {
       "id": "SRC-0404",
       "chapter": "efds-26",
       "section": "26.1",
-      "from": 2554,
-      "to": 2554,
-      "preview": "克制不是缺少设计，而是每一个设计决定都有理由。简洁不是减少必要内容，而是让真正重要的内容更清晰。统一不是千篇一律，而是在不同个性之下保持共同的设计品质。"
+      "from": 2549,
+      "to": 2551,
+      "preview": "- [Android Developers — Build responsive navigation](https://developer.android.com/develop/ui/views/layout/build-responsive-navigation)：根据窗口"
     },
     {
       "id": "SRC-0405",
       "chapter": "efds-26",
       "section": "26.1",
-      "from": 2556,
-      "to": 2556,
-      "preview": "**ELT Group**"
+      "from": 2553,
+      "to": 2553,
+      "preview": "**规范解释边界：** Apple 官方资料支持侧边栏可隐藏/显示、默认保持可发现、使用平台熟悉的入口等原则；并未要求所有原生侧边栏都必须折叠为纯图标栏。Material 3 / Android 则根据窗口尺寸和导航内容选择不同导航组件。本文中的“图标栏折叠”是适用于部分自定义桌"
     },
     {
       "id": "SRC-0406",
@@ -3249,7 +3249,7 @@
       "section": "26.1",
       "from": 2558,
       "to": 2558,
-      "preview": "**Wings Within.**"
+      "preview": "克制不是缺少设计，而是每一个设计决定都有理由。简洁不是减少必要内容，而是让真正重要的内容更清晰。统一不是千篇一律，而是在不同个性之下保持共同的设计品质。"
     },
     {
       "id": "SRC-0407",
@@ -3257,6 +3257,22 @@
       "section": "26.1",
       "from": 2560,
       "to": 2560,
+      "preview": "**ELT Group**"
+    },
+    {
+      "id": "SRC-0408",
+      "chapter": "efds-26",
+      "section": "26.1",
+      "from": 2562,
+      "to": 2562,
+      "preview": "**Wings Within.**"
+    },
+    {
+      "id": "SRC-0409",
+      "chapter": "efds-26",
+      "section": "26.1",
+      "from": 2564,
+      "to": 2564,
       "preview": "**© 2026 ELT Group**"
     }
   ]

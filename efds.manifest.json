@@ -11,7 +11,6 @@
     "platforms/README.md",
     "compliance/README.md"
   ],
-  "preferred_palette": "graphite",
   "reference_palettes": [
     "graphite",
     "warm-charcoal",
@@ -59,7 +58,7 @@
     "baseline_commit": "af40702f4082a23d9f295edbd1a9b29e284870071d90a03c9c002bcc2910885f",
     "status": "owner-approved aesthetic; engineering checks pending"
   },
-  "palette_policy": "Graphite is a generic starting point only; do not overwrite approved project identity. Tinted green/blue foundations allowed under 搂5.4.",
+  "palette_policy": "Use Morrow Studio's paired themes and component styles for new EFDS interfaces. Graphite is a neutral alternative. Preserve approved existing identities under §2.2.",
   "reference_projects": [
     {
       "path": "example/linen-text/",
@@ -76,5 +75,7 @@
       "scope": "large visual archetype",
       "status": "owner-approved aesthetic only"
     }
-  ]
+  ],
+  "default_visual_reference": "example/morrow-studio/",
+  "neutral_reference_palette": "graphite"
 }

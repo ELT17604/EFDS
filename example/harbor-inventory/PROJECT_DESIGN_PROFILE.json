@@ -9,7 +9,7 @@
     "specification_version": "1.0.2-fix1",
     "shell": "minimal",
     "density": "A/B",
-    "direction": "muted-navy-editorial"
+    "direction": "morrow-studio"
   },
   "engineering": {
     "mode": "lightweight",
@@ -21,7 +21,7 @@
   "color": {
     "reference_palette": "custom",
     "surface_exception": null,
-    "source": "styles.css"
+    "source": "../morrow-studio/styles.css"
   },
   "theme": {
     "default": "system",
@@ -51,5 +51,5 @@
   "navigation": {
     "pattern": "Three destinations; top navigation; local inventory"
   },
-  "visual_reference": "Original Morrow Studio, §5.9.1; candidate adaptation pending owner approval"
+  "visual_reference": "Morrow Studio, §5.9.1"
 }

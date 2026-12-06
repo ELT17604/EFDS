@@ -2,6 +2,7 @@
 
 const translations = {
   'zh-CN': {
+    personalWorkspace:'个人工作区', collapseNav:'收起导航', expandNav:'展开导航', source:'示例源码',
     skipToContent:'跳到主要内容', mainNavigation:'主导航', mobileNavigation:'移动端主导航', profileMenu:'个人菜单', close:'关闭', clientPlaceholder:'例如：Northline', workspace:'工作空间', overview:'概览', projects:'项目', activity:'动态', settings:'设置', smallNoteTitle:'留一点空间', smallNoteText:'好想法需要时间生长。', studioLead:'工作室负责人', language:'语言', searchPlaceholder:'搜索项目…',
     overviewTitle:'工作，正按节奏推进。', overviewIntro:'今天先从重要的事情开始。', today:'今天', newProject:'创建项目', newProjectEyebrow:'新建工作', createProject:'创建项目', cancel:'取消', projectName:'项目名称', projectNamePlaceholder:'例如：品牌视觉更新', client:'客户 / 团队', dueDate:'截止日期', status:'状态', inProgress:'进行中', inReview:'待确认', planned:'计划中',
     delivered:'本周交付', activeProjects:'进行中的项目', awaitingReview:'等待确认', thisWeek:'较上周', sampleData:'示例数据', sampleDataset:'以下图表使用虚构的演示数据', deliveryRhythm:'交付节奏', lastSevenDays:'最近 7 天', deliveryCount:'交付件数', activeWork:'正在推进', viewAll:'查看全部', due:'截止', recentActivity:'最近动态',
@@ -18,6 +19,7 @@ const translations = {
     searchProject:'搜索项目…', addProject:'新建项目', emptySearch:'没有匹配的项目。',
   },
   en: {
+    personalWorkspace:'Personal workspace', collapseNav:'Collapse navigation', expandNav:'Expand navigation', source:'Example source',
     skipToContent:'Skip to main content', mainNavigation:'Main navigation', mobileNavigation:'Mobile navigation', profileMenu:'Profile menu', close:'Close', clientPlaceholder:'e.g. Northline', workspace:'Workspace', overview:'Overview', projects:'Projects', activity:'Activity', settings:'Settings', smallNoteTitle:'Leave some room', smallNoteText:'Good ideas need time to grow.', studioLead:'Studio lead', language:'Language', searchPlaceholder:'Search projects…',
     overviewTitle:'Work is finding its rhythm.', overviewIntro:'Start with what matters today.', today:'Today', newProject:'New project', newProjectEyebrow:'Make room for what’s next', createProject:'Create project', cancel:'Cancel', projectName:'Project name', projectNamePlaceholder:'e.g. Brand identity refresh', client:'Client / team', dueDate:'Due date', status:'Status', inProgress:'In progress', inReview:'In review', planned:'Planned',
     delivered:'Delivered this week', activeProjects:'Active projects', awaitingReview:'Awaiting review', thisWeek:'vs. last week', sampleData:'Demo data', sampleDataset:'Illustrative data shown for this demo', deliveryRhythm:'Delivery rhythm', lastSevenDays:'Last 7 days', deliveryCount:'Deliverables', activeWork:'In motion', viewAll:'View all', due:'Due', recentActivity:'Recent activity',
@@ -34,6 +36,7 @@ const translations = {
     searchProject:'Search projects…', addProject:'New project', emptySearch:'No matching projects.',
   },
   ja: {
+    personalWorkspace:'個人用ワークスペース', collapseNav:'ナビゲーションを閉じる', expandNav:'ナビゲーションを開く', source:'サンプルのソース',
     skipToContent:'メインコンテンツへ移動', mainNavigation:'メインナビゲーション', mobileNavigation:'モバイルナビゲーション', profileMenu:'プロフィールメニュー', close:'閉じる', clientPlaceholder:'例：Northline', workspace:'ワークスペース', overview:'概要', projects:'プロジェクト', activity:'アクティビティ', settings:'設定', smallNoteTitle:'余白を大切に', smallNoteText:'良いアイデアには育つ時間が必要です。', studioLead:'スタジオ責任者', language:'言語', searchPlaceholder:'プロジェクトを検索…',
     overviewTitle:'仕事のリズムが整っています。', overviewIntro:'今日は大切なことから始めましょう。', today:'今日', newProject:'新規プロジェクト', newProjectEyebrow:'次の仕事をはじめる', createProject:'作成する', cancel:'キャンセル', projectName:'プロジェクト名', projectNamePlaceholder:'例：ブランドアイデンティティ刷新', client:'クライアント / チーム', dueDate:'期限', status:'ステータス', inProgress:'進行中', inReview:'確認待ち', planned:'予定',
     delivered:'今週の納品', activeProjects:'進行中のプロジェクト', awaitingReview:'確認待ち', thisWeek:'先週比', sampleData:'デモデータ', sampleDataset:'このデモ用のサンプルデータです', deliveryRhythm:'納品のリズム', lastSevenDays:'過去7日間', deliveryCount:'納品数', activeWork:'進行中', viewAll:'すべて見る', due:'期限', recentActivity:'最近のアクティビティ',
@@ -50,6 +53,7 @@ const translations = {
     searchProject:'プロジェクトを検索…', addProject:'新規プロジェクト', emptySearch:'一致するプロジェクトはありません。',
   },
   sv: {
+    personalWorkspace:'Personlig arbetsyta', collapseNav:'Fäll ihop navigeringen', expandNav:'Visa navigeringen', source:'Exemplets källkod',
     skipToContent:'Hoppa till huvudinnehållet', mainNavigation:'Huvudmeny', mobileNavigation:'Mobilmeny', profileMenu:'Profilmeny', close:'Stäng', clientPlaceholder:'t.ex. Northline', workspace:'Arbetsyta', overview:'Översikt', projects:'Projekt', activity:'Aktivitet', settings:'Inställningar', smallNoteTitle:'Lämna lite utrymme', smallNoteText:'Goda idéer behöver tid för att växa.', studioLead:'Studioansvarig', language:'Språk', searchPlaceholder:'Sök projekt…',
     overviewTitle:'Arbetet hittar sin rytm.', overviewIntro:'Börja med det som är viktigast idag.', today:'Idag', newProject:'Nytt projekt', newProjectEyebrow:'Gör plats för nästa steg', createProject:'Skapa projekt', cancel:'Avbryt', projectName:'Projektnamn', projectNamePlaceholder:'t.ex. Förnya varumärkesidentiteten', client:'Kund / team', dueDate:'Slutdatum', status:'Status', inProgress:'Pågår', inReview:'För granskning', planned:'Planerat',
     delivered:'Levererat denna vecka', activeProjects:'Aktiva projekt', awaitingReview:'Väntar på granskning', thisWeek:'jämfört med förra veckan', sampleData:'Demodata', sampleDataset:'Illustrativa data för den här demon', deliveryRhythm:'Leveransrytm', lastSevenDays:'Senaste 7 dagarna', deliveryCount:'Leveranser', activeWork:'Pågående', viewAll:'Visa alla', due:'Klart', recentActivity:'Senaste aktivitet',
@@ -68,12 +72,12 @@ const translations = {
 };
 
 const projectSeed = [
-  {id:1, nameKey:'p1', clientKey:'p1client', due:'2026-12-08', status:'progress', mark:'N', bg:'#e9eee5', fg:'#607b68'},
-  {id:2, nameKey:'p2', clientKey:'p2client', due:'2026-12-10', status:'review', mark:'A', bg:'#f3e8df', fg:'#a66f53'},
-  {id:3, nameKey:'p3', clientKey:'p3client', due:'2026-12-15', status:'progress', mark:'M', bg:'#e8e8f0', fg:'#77758d'},
-  {id:4, nameKey:'p4', clientKey:'p4client', due:'2026-12-18', status:'planned', mark:'C', bg:'#ece9df', fg:'#8c7957'},
-  {id:5, nameKey:'p5', clientKey:'p5client', due:'2026-12-20', status:'progress', mark:'F', bg:'#e1eceb', fg:'#5e8280'},
-  {id:6, nameKey:'p6', clientKey:'p6client', due:'2026-12-22', status:'review', mark:'N', bg:'#f0e8ed', fg:'#936f87'}
+  {id:1, nameKey:'p1', clientKey:'p1client', due:'2026-12-08', status:'progress', mark:'N', bg:'#e9eee5', fg:'#496452'},
+  {id:2, nameKey:'p2', clientKey:'p2client', due:'2026-12-10', status:'review', mark:'A', bg:'#f3e8df', fg:'#845537'},
+  {id:3, nameKey:'p3', clientKey:'p3client', due:'2026-12-15', status:'progress', mark:'M', bg:'#e8e8f0', fg:'#615e76'},
+  {id:4, nameKey:'p4', clientKey:'p4client', due:'2026-12-18', status:'planned', mark:'C', bg:'#ece9df', fg:'#72603f'},
+  {id:5, nameKey:'p5', clientKey:'p5client', due:'2026-12-20', status:'progress', mark:'F', bg:'#e1eceb', fg:'#426966'},
+  {id:6, nameKey:'p6', clientKey:'p6client', due:'2026-12-22', status:'review', mark:'N', bg:'#f0e8ed', fg:'#76556a'}
 ];
 let projects = [...projectSeed];
 let currentView = 'overview';
@@ -90,8 +94,13 @@ function readPreference(key, fallback) {
 function savePreference(key, value) {
   try { localStorage.setItem(key, value); } catch { /* Preferences remain available for this session. */ }
 }
+const preferredLanguage = navigator.languages.map(tag => {
+  const base = tag.split('-')[0];
+  return base === 'zh' ? 'zh-CN' : base;
+}).find(lang => Object.hasOwn(translations, lang)) || 'en';
+const storedLanguage = readPreference('morrow-language', preferredLanguage);
 const state = {
-  language: readPreference('morrow-language', 'zh-CN'),
+  language: Object.hasOwn(translations, storedLanguage) ? storedLanguage : preferredLanguage,
   theme: readPreference('morrow-theme', 'system')
 };
 const t = key => translations[state.language]?.[key] ?? translations.en[key] ?? key;
@@ -136,13 +145,15 @@ function filteredProjects() {
   return projects.filter(project => {
     const matchesFilter = currentFilter === 'all' || project.status === currentFilter;
     const text = `${projectName(project)} ${projectClient(project)}`.toLocaleLowerCase(localeMap[state.language]);
-    return matchesFilter && text.includes(searchTerm.toLocaleLowerCase(localeMap[state.language]));
+    return matchesFilter && text.includes(searchTerm.trim().toLocaleLowerCase(localeMap[state.language]));
   });
 }
 function updateNav() {
   $$('[data-view]').forEach(button => {
     const active = button.dataset.view === currentView;
     button.classList.toggle('is-active', active);
+    button.title = t(button.dataset.view);
+    button.setAttribute('aria-label', button.title);
     if (active) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
   });
   $('#breadcrumb-current').textContent = t(currentView);
@@ -153,17 +164,25 @@ function updateStaticText() {
   $$('[data-i18n]').forEach(node => { node.textContent = t(node.dataset.i18n); });
   $$('[data-i18n-placeholder]').forEach(node => { node.placeholder = t(node.dataset.i18nPlaceholder); });
   $$('[data-i18n-aria]').forEach(node => { node.setAttribute('aria-label', t(node.dataset.i18nAria)); });
+  const toggle = $('#sidebar-toggle');
+  toggle.title = t(document.body.classList.contains('compact-sidebar') ? 'expandNav' : 'collapseNav');
+  toggle.setAttribute('aria-label', toggle.title);
+  toggle.setAttribute('aria-expanded', String(!document.body.classList.contains('compact-sidebar')));
+  $('.nav-count').textContent = projects.length;
+  $('.search-box kbd').textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
+  $('#notification-button').title = t('notificationTitle');
   $('#language-select').value = state.language;
   $('#global-search').value = searchTerm;
   applyTheme();
 }
 
 function renderOverview() {
+  const reviewCount = String(projects.filter(p => p.status === 'review').length).padStart(2, '0');
   const items = filteredProjects().slice(0,3);
   const activities = [
-    ['person2','MC','a1','timeNow','#e8eee5','#607b68'],
-    ['person3','NP','a2','time1','#eee8e2','#a66f53'],
-    ['person1','AL','a3','time2','#e8e8f0','#77758d']
+    ['person2','MC','a1','timeNow','#e8eee5','#496452'],
+    ['person3','NP','a2','time1','#eee8e2','#845537'],
+    ['person1','AL','a3','time2','#e8e8f0','#615e76']
   ];
   return `
     <section class="page-heading">
@@ -172,8 +191,8 @@ function renderOverview() {
     </section>
     <section class="metrics-grid" aria-label="${escapeHTML(t('sampleData'))}">
       <article class="metric-card"><div class="metric-top"><span>${escapeHTML(t('delivered'))}</span><span class="metric-icon">${icons.check}</span></div><div class="metric-value"><strong>08</strong><span>${escapeHTML(t('sampleData'))}</span></div><div class="metric-foot"><em>+2</em> ${escapeHTML(t('thisWeek'))}</div></article>
-      <article class="metric-card"><div class="metric-top"><span>${escapeHTML(t('activeProjects'))}</span><span class="metric-icon">${icons.layers}</span></div><div class="metric-value"><strong>06</strong><span>${escapeHTML(t('sampleData'))}</span></div><div class="metric-foot">${escapeHTML(t('activeWork'))}</div></article>
-      <article class="metric-card"><div class="metric-top"><span>${escapeHTML(t('awaitingReview'))}</span><span class="metric-icon">${icons.clock}</span></div><div class="metric-value"><strong>03</strong><span>${escapeHTML(t('sampleData'))}</span></div><div class="metric-foot">${escapeHTML(t('inReview'))}</div></article>
+      <article class="metric-card"><div class="metric-top"><span>${escapeHTML(t('activeProjects'))}</span><span class="metric-icon">${icons.layers}</span></div><div class="metric-value"><strong>${String(projects.filter(p => p.status !== 'done').length).padStart(2, '0')}</strong><span>${escapeHTML(t('sampleData'))}</span></div><div class="metric-foot">${escapeHTML(t('activeWork'))}</div></article>
+      <article class="metric-card"><div class="metric-top"><span>${escapeHTML(t('awaitingReview'))}</span><span class="metric-icon">${icons.clock}</span></div><div class="metric-value"><strong>${reviewCount}</strong><span>${escapeHTML(t('sampleData'))}</span></div><div class="metric-foot">${escapeHTML(t('inReview'))}</div></article>
     </section>
     <section class="content-grid">
       <div class="left-column">
@@ -196,7 +215,7 @@ function renderOverview() {
       </div>
       <div class="right-column">
         <article class="panel"><div class="panel-header"><div><h2>${escapeHTML(t('recentActivity'))}</h2><p>${escapeHTML(t('sampleData'))}</p></div><button class="text-link" data-action="view-activity">${escapeHTML(t('viewAll'))}${icons.arrow}</button></div><div class="activity-list">${activities.map(([person, initials, action, time, bg, fg]) => `<div class="activity-item"><span class="activity-avatar" style="--avatar-bg:${bg};--avatar-fg:${fg}">${initials}</span><div class="activity-copy"><strong>${escapeHTML(t(person))}</strong> ${escapeHTML(t(action))}<small>${escapeHTML(t(time))}</small></div></div>`).join('')}</div></article>
-        <article class="panel"><div class="panel-header"><div><h2>${escapeHTML(t('lastSevenDays'))}</h2><p>${escapeHTML(t('sampleData'))}</p></div></div><div class="project-list"><div class="project-row"><div class="project-main"><span class="metric-icon">${icons.calendar}</span><div class="project-info"><strong>08 ${escapeHTML(t('delivered'))}</strong><small>${escapeHTML(t('sampleDataset'))}</small></div></div><span class="status progress">+2</span></div><div class="project-row"><div class="project-main"><span class="metric-icon">${icons.clock}</span><div class="project-info"><strong>03 ${escapeHTML(t('awaitingReview'))}</strong><small>${escapeHTML(t('sampleDataset'))}</small></div></div><span class="status review">03</span></div></div></article>
+        <article class="panel"><div class="panel-header"><div><h2>${escapeHTML(t('lastSevenDays'))}</h2><p>${escapeHTML(t('sampleData'))}</p></div></div><div class="project-list"><div class="project-row"><div class="project-main"><span class="metric-icon">${icons.calendar}</span><div class="project-info"><strong>08 ${escapeHTML(t('delivered'))}</strong><small>${escapeHTML(t('sampleDataset'))}</small></div></div><span class="status progress">+2</span></div><div class="project-row"><div class="project-main"><span class="metric-icon">${icons.clock}</span><div class="project-info"><strong>${reviewCount} ${escapeHTML(t('awaitingReview'))}</strong><small>${escapeHTML(t('sampleDataset'))}</small></div></div><span class="status review">${reviewCount}</span></div></div></article>
       </div>
     </section>`;
 }
@@ -211,9 +230,9 @@ function renderProjects() {
 
 function renderActivity() {
   const entries = [
-    ['todayLabel',[['person2','MC','a1','timeNow','#e8eee5','#607b68'],['person3','NP','a2','time1','#eee8e2','#a66f53'],['person1','AL','a3','time2','#e8e8f0','#77758d']]],
-    ['yesterdayLabel',[['person4','IW','a4','time3','#e9e5ef','#80758d'],['person5','SL','a5','time4','#e5eceb','#5e8280']]],
-    ['earlierLabel',[['person2','MC','a6','time5','#e8eee5','#607b68']]]
+    ['todayLabel',[['person2','MC','a1','timeNow','#e8eee5','#496452'],['person3','NP','a2','time1','#eee8e2','#845537'],['person1','AL','a3','time2','#e8e8f0','#615e76']]],
+    ['yesterdayLabel',[['person4','IW','a4','time3','#e9e5ef','#675976'],['person5','SL','a5','time4','#e5eceb','#426966']]],
+    ['earlierLabel',[['person2','MC','a6','time5','#e8eee5','#496452']]]
   ];
   return `<section class="page-heading"><div><p class="eyebrow">MORROW / LOG</p><h1>${escapeHTML(t('activityTitle'))}</h1><p class="page-intro">${escapeHTML(t('activityIntro'))}</p></div></section><div class="activity-page-list">${entries.map(([day,items])=>`<h2 class="activity-day">${escapeHTML(t(day))}</h2>${items.map(([person,initials,action,time,bg,fg])=>`<article class="activity-card"><span class="activity-avatar" style="--avatar-bg:${bg};--avatar-fg:${fg}">${initials}</span><div class="activity-copy"><strong>${escapeHTML(t(person))}</strong> ${escapeHTML(t(action))}<small>${escapeHTML(t(time))}</small></div></article>`).join('')}`).join('')}</div>`;
 }
@@ -222,7 +241,7 @@ function renderSettings() {
   return `<section class="page-heading"><div><p class="eyebrow">MORROW / PREFERENCES</p><h1>${escapeHTML(t('settingsTitle'))}</h1><p class="page-intro">${escapeHTML(t('settingsIntro'))}</p></div></section>
     <div class="settings-layout"><section class="panel settings-panel"><h2>${escapeHTML(t('appearance'))}</h2><p>${escapeHTML(t('appearanceDesc'))}</p><div class="setting-row"><div class="setting-copy"><strong>${escapeHTML(t('appearance'))}</strong><small>${escapeHTML(t('system'))} / ${escapeHTML(t('light'))} / ${escapeHTML(t('dark'))}</small></div><div class="segmented" role="group" aria-label="${escapeHTML(t('appearance'))}"><button data-theme-choice="system" aria-pressed="${state.theme==='system'}">${escapeHTML(t('system'))}</button><button data-theme-choice="light" aria-pressed="${state.theme==='light'}">${escapeHTML(t('light'))}</button><button data-theme-choice="dark" aria-pressed="${state.theme==='dark'}">${escapeHTML(t('dark'))}</button></div></div>
     <div class="setting-row"><div class="setting-copy"><strong>${escapeHTML(t('languageTitle'))}</strong><small>${escapeHTML(t('languageDesc'))}</small></div><select id="settings-language" class="settings-select" aria-label="${escapeHTML(t('language'))}"><option value="zh-CN" ${state.language==='zh-CN'?'selected':''}>简体中文</option><option value="en" ${state.language==='en'?'selected':''}>English</option><option value="ja" ${state.language==='ja'?'selected':''}>日本語</option><option value="sv" ${state.language==='sv'?'selected':''}>Svenska</option></select></div></section>
-    <aside class="panel settings-panel about-card"><span class="about-mark"><svg viewBox="0 0 40 40" fill="none"><path d="M7 29V11L20 23L33 11V29M13 29V20.5M27 29V20.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Morrow Studio</h3><p class="about-tagline">A QUIET SPACE FOR GOOD WORK</p><p>${escapeHTML(t('aboutDesc'))}</p><div class="about-meta"><span>${escapeHTML(t('version'))}<strong>1.0.0</strong></span><span>${escapeHTML(t('framework'))}<strong>ELT UI 1.0.0</strong></span><span>${escapeHTML(t('copyright'))}<strong>©2026 ELT Group</strong></span></div><p class="about-signature">${escapeHTML(t('tagline'))}</p></aside></div>`;
+    <aside class="panel settings-panel about-card"><span class="about-mark"><svg viewBox="0 0 40 40" fill="none"><path d="M7 29V11L20 23L33 11V29M13 29V20.5M27 29V20.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Morrow Studio</h3><p class="about-tagline">A QUIET SPACE FOR GOOD WORK</p><p>${escapeHTML(t('aboutDesc'))}</p><div class="about-meta"><span>${escapeHTML(t('version'))}<strong>1.0.0</strong></span><span>${escapeHTML(t('framework'))}<strong>EFDS 1.0.2-fix1</strong></span><span>${escapeHTML(t('copyright'))}<strong>© 2026 ELT Group</strong></span></div><p><a href="https://github.com/ELT17604/EFDS">${escapeHTML(t('source'))}</a></p><p class="about-signature">${escapeHTML(t('tagline'))}</p></aside></div>`;
 }
 
 function render() {
@@ -276,18 +295,29 @@ document.addEventListener('click', event => {
   if (action === 'view-projects') { currentView='projects'; currentFilter='all'; render(); }
   if (action === 'view-activity') { currentView='activity'; render(); }
   const filter = event.target.closest('[data-filter]');
-  if (filter) { currentFilter = filter.dataset.filter; render(); }
+  if (filter) { currentFilter = filter.dataset.filter; render(); $('[data-filter="' + currentFilter + '"]').focus(); }
   const themeChoice = event.target.closest('[data-theme-choice]');
-  if (themeChoice) setTheme(themeChoice.dataset.themeChoice);
+  if (themeChoice) { setTheme(themeChoice.dataset.themeChoice); $('[data-theme-choice="' + state.theme + '"]').focus(); }
 });
 
 $('#global-search').addEventListener('input', event => {
-  searchTerm = event.target.value.trim();
+  searchTerm = event.target.value;
+  if (currentView !== 'projects') { currentView = 'projects'; currentFilter = 'all'; }
   if (currentView === 'projects' || currentView === 'overview') render();
 });
 $('#global-search').addEventListener('keydown', event => {
   if (event.key === 'Escape') { event.target.value=''; searchTerm=''; render(); event.target.blur(); }
-  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase()==='k') { event.preventDefault(); event.target.focus(); }
+});
+$('#sidebar-toggle').addEventListener('click', () => {
+  document.body.classList.toggle('compact-sidebar');
+  updateStaticText();
+});
+$('.brand').addEventListener('click', () => {
+  currentView = 'overview'; currentFilter = 'all'; searchTerm = ''; render();
+});
+document.addEventListener('keydown', event => {
+  if ($('#project-dialog').open) return;
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase()==='k') { event.preventDefault(); $('#global-search').focus(); }
 });
 $('#language-select').addEventListener('change', event => setLanguage(event.target.value));
 $('#theme-toggle').addEventListener('click', () => {
@@ -305,14 +335,14 @@ $('#project-form').addEventListener('submit', event => {
   const client = String(form.get('client') || '').trim();
   const due = String(form.get('due') || '');
   if (!name || !client || !due) { showToast(t('projectRequired')); return; }
-  projects.unshift({id:Date.now(), name, client, due, status:String(form.get('status')||'progress'), mark:name.slice(0,1).toUpperCase(), bg:'#e9eee5', fg:'#607b68'});
+  projects.unshift({id:Date.now(), name, client, due, status:String(form.get('status')||'progress'), mark:name.slice(0,1).toUpperCase(), bg:'#e9eee5', fg:'#496452'});
   $('#project-dialog').close();
   currentView = 'projects'; currentFilter = 'all'; searchTerm = '';
   render();
   showToast(t('createdToast'));
 });
 $('#view-root').addEventListener('change', event => {
-  if (event.target.id === 'settings-language') setLanguage(event.target.value);
+  if (event.target.id === 'settings-language') { setLanguage(event.target.value); $('#settings-language').focus(); }
 });
 window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => { if (state.theme === 'system') applyTheme(); });
 

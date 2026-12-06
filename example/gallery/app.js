@@ -1,4 +1,4 @@
-'use strict';
+import {bindThemeButton} from "../reference-foundation/runtime.js";
 const translations = {
   "en": {
     "skip": "Skip to content",
@@ -226,26 +226,22 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const get = (k,f) => { try { return localStorage.getItem(k)||f; } catch { return f; } };
 const put = (k,v) => { try { localStorage.setItem(k,v); } catch {} };
-const allowedPalettes = ['graphite','warm-charcoal','cool-slate','soft-obsidian'];
 const valid = (v,values,f) => values.includes(v)?v:f;
 let languagePreference = valid(get('efds-gallery-language','system'),['system',...Object.keys(translations)],'system');
 let theme = valid(get('efds-gallery-theme','system'),['system','light','dark'],'system');
-let palette = valid(get('efds-gallery-palette','graphite'),allowedPalettes,'graphite');
 let language='en',timer,runTimer,runCount=0,samples=[];
 function systemLanguage(){for(const x of navigator.languages||[navigator.language]){const l=(x||'').toLowerCase();if(l==='zh'||/^zh-(cn|sg|hans)(-|$)/.test(l))return 'zh-CN';if(/^(en|ja|sv)(-|$)/.test(l))return l.split('-')[0];}return 'en';}
 const t=k=>translations[language][k]||translations.en[k]||k;
 function setTheme(){document.documentElement.dataset.theme=theme==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):theme;renderSwatches();}
 function renderSwatches(){
- const pairs=[['canvas','on-surface'],['surface','on-surface'],['surface-container','on-surface'],['primary','on-primary'],['primary-container','on-primary-container']];
+ const pairs=[['canvas','text'],['surface','text'],['surface-soft','text'],['primary','on-primary'],['primary-soft','text']];
  const wrap=$('#swatches');wrap.replaceChildren();
  const styles=getComputedStyle(document.documentElement);
- for(const [bg,fg] of pairs){const x=document.createElement('div');x.className='swatch';x.style.background='var(--efds-color-'+bg+')';x.style.color='var(--efds-color-'+fg+')';const label=document.createElement('strong');label.textContent=bg;const value=document.createElement('small');value.textContent=styles.getPropertyValue('--efds-color-'+bg).trim();x.append(label,value);wrap.append(x);}
+ for(const [bg,fg] of pairs){const x=document.createElement('div');x.className='swatch';x.style.background='var(--'+bg+')';x.style.color='var(--'+fg+')';const label=document.createElement('strong');label.textContent=bg;const value=document.createElement('small');value.textContent=styles.getPropertyValue('--'+bg).trim();x.append(label,value);wrap.append(x);}
 }
 function renderLanguage(){language=languagePreference==='system'?systemLanguage():languagePreference;document.documentElement.lang=language;$$('[data-t]').forEach(x=>x.textContent=t(x.dataset.t));$$('[data-label]').forEach(x=>x.setAttribute('aria-label',t(x.dataset.label)));$('#copy').title=t('copy');$('#copy').setAttribute('aria-label',t('copy'));$('#states').replaceChildren(...['success','warning','error','info'].map(k=>{const x=document.createElement('span');x.textContent=t(k);x.style.background='var(--efds-status-'+k+'-container)';x.style.color='var(--efds-status-'+k+'-on-container)';return x;}));if($('#name-error').hidden===false)$('#name-error').textContent=t('required');}
 function notify(k){const x=$('#toast');x.textContent=t(k);x.hidden=false;clearTimeout(timer);timer=setTimeout(()=>x.hidden=true,2400);}
-function applyPalette(){const link=$('#palette-css');const target='../../generated/web/'+palette+'.css';if(link.getAttribute('href')===target){renderSwatches();return;}link.onload=renderSwatches;link.href=target;}
-$('#palette').value=palette;$('#theme').value=theme;$('#language').value=languagePreference;
-$('#palette').addEventListener('change',e=>{palette=valid(e.target.value,allowedPalettes,'graphite');put('efds-gallery-palette',palette);applyPalette();});
+$('#theme').value=theme;$('#language').value=languagePreference;
 $('#theme').addEventListener('change',e=>{theme=e.target.value;put('efds-gallery-theme',theme);setTheme();});
 $('#language').addEventListener('change',e=>{languagePreference=e.target.value;put('efds-gallery-language',languagePreference);renderLanguage();});
 window.addEventListener('languagechange',()=>{if(languagePreference==='system')renderLanguage();});
@@ -259,4 +255,8 @@ $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writ
 $('#sample-range').addEventListener('input',e=>$('#quantity-output').textContent=e.target.value);
 $('#sample-name').addEventListener('input',()=>{if($('#sample-name').value.trim()){$('#name-error').hidden=true;$('#sample-name').removeAttribute('aria-invalid');}});
 $('#sample-form').addEventListener('submit',e=>{e.preventDefault();const x=$('#sample-name');if(!x.value.trim()){$('#name-error').textContent=t('required');$('#name-error').hidden=false;x.setAttribute('aria-invalid','true');x.focus();return;}samples.push({name:x.value.trim(),quantity:Number($('#sample-range').value)});$('#form-status').textContent=t('saved')+' ('+samples.length+')';});
-renderLanguage();setTheme();applyPalette();
+renderLanguage();
+setTheme();
+const syncThemeButton = bindThemeButton($('#topbar-theme'), $('#theme'), t);
+$('#language').addEventListener('change', syncThemeButton);
+window.addEventListener('languagechange', syncThemeButton);

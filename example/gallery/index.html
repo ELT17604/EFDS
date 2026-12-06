@@ -4,77 +4,89 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EFDS Gallery</title>
-  <link rel="stylesheet" id="palette-css" href="../../generated/web/graphite.css">
+  <link rel="stylesheet" href="../reference-foundation/styles.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a href="#main" class="skip" data-t="skip">Skip to content</a>
-<header class="toolbar">
-  <a class="brand" href="#main">EFDS Gallery</a>
-  <div class="controls">
-    <label><span data-t="palette">Palette</span><select id="palette"><option value="graphite">Graphite</option><option value="warm-charcoal">Warm Charcoal</option><option value="cool-slate">Cool Slate</option><option value="soft-obsidian">Soft Obsidian</option></select></label>
-    <label><span data-t="theme">Theme</span><select id="theme"><option value="system" data-t="system">System</option><option value="light" data-t="light">Light</option><option value="dark" data-t="dark">Dark</option></select></label>
-    <label><span data-t="language">Language</span><select id="language"><option value="system" data-t="system">System</option><option value="zh-CN">简体中文</option><option value="en">English</option><option value="ja">日本語</option><option value="sv">Svenska</option></select></label>
+<a href="#main" class="skip skip-link" data-t="skip">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true"><img src="../morrow-studio/assets/mark.svg" width="27" height="27" alt=""></span>EFDS Gallery</a>
+  <div class="topbar-actions controls">
+    <select class="language-select" id="language" data-label="language" aria-label="Language"><option value="system" data-t="system">System</option><option value="zh-CN">中文</option><option value="en">EN</option><option value="ja">日本語</option><option value="sv">SV</option></select>
+    <select id="theme" hidden><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+    <button class="icon-button theme-toggle" type="button" id="topbar-theme" aria-label="Theme"></button>
   </div>
 </header>
-<main id="main" tabindex="-1">
+<main class="main-content" id="main" tabindex="-1">
   <h1 data-t="title">Component reference</h1>
-  <p class="meta" data-t="scope">Interactive examples with sample data; not a certified platform component library.</p>
-  <section aria-labelledby="palette-heading">
+  <p class="page-intro" data-t="scope">Interactive examples with sample data; not a certified platform component library.</p>
+  <section class="panel section" aria-labelledby="palette-heading">
     <h2 id="palette-heading" data-t="surfaces">Surfaces and colors</h2>
     <div class="swatches" id="swatches"></div>
   </section>
-  <section aria-labelledby="buttons-heading">
+  <section class="panel section" aria-labelledby="buttons-heading">
     <h2 id="buttons-heading" data-t="buttons">Buttons and feedback</h2>
     <div class="actions">
-      <button class="primary" id="run" data-t="run">Run example</button>
-      <button class="tonal" id="open-dialog" data-t="open">Open dialog</button>
-      <button class="outlined" id="reset" data-t="reset">Reset</button>
-      <button class="text" id="details-toggle" aria-expanded="false" aria-controls="details" data-t="details">Details</button>
-      <button class="icon outlined" id="copy" aria-label="Copy version" title="Copy version"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
-      <button disabled data-t="disabled">Unavailable</button>
+      <button class="button button-primary" id="run" data-t="run">Run example</button>
+      <button class="button button-secondary" id="open-dialog" data-t="open">Open dialog</button>
+      <button class="button button-secondary" id="reset" data-t="reset">Reset</button>
+      <button class="button button-quiet" id="details-toggle" aria-expanded="false" aria-controls="details" data-t="details">Details</button>
+      <button class="icon-button" id="copy" aria-label="Copy version" title="Copy version"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+      <button class="button button-secondary" disabled data-t="disabled">Unavailable</button>
     </div>
     <p id="details" hidden data-t="detailText">This gallery shows reference states. Buttons perform local demonstration actions.</p>
     <p id="run-status" role="status"></p>
   </section>
-  <section aria-labelledby="input-heading">
+  <section class="panel section" aria-labelledby="input-heading">
     <h2 id="input-heading" data-t="inputs">Inputs and validation</h2>
     <form id="sample-form" novalidate>
-      <div class="field"><label for="sample-name" data-t="name">Name</label><input id="sample-name" maxlength="40" required aria-describedby="name-error"><p id="name-error" class="error" hidden role="alert"></p></div>
-      <div class="field"><label for="sample-category" data-t="category">Category</label><select id="sample-category"><option data-t="general">General</option><option data-t="technical">Technical</option></select></div>
+      <div class="field"><label for="sample-name" data-t="name">Name</label><input class="text-input" id="sample-name" maxlength="40" required aria-describedby="name-error"><p id="name-error" class="error" hidden role="alert"></p></div>
+      <div class="field"><label for="sample-category" data-t="category">Category</label><select class="text-input" id="sample-category"><option data-t="general">General</option><option data-t="technical">Technical</option></select></div>
       <fieldset><legend data-t="options">Options</legend><label class="check"><input type="checkbox" id="sample-check" checked><span data-t="include">Include details</span></label><label class="check"><input type="radio" name="mode" value="a" checked><span data-t="compact">Compact</span></label><label class="check"><input type="radio" name="mode" value="b"><span data-t="comfortable">Comfortable</span></label></fieldset>
       <div class="field"><label for="sample-range" data-t="quantity">Quantity</label><div class="actions"><input type="range" id="sample-range" min="1" max="10" value="5"><output id="quantity-output" for="sample-range">5</output></div></div>
-      <button class="primary" type="submit" data-t="save">Save sample</button><p role="status" id="form-status"></p>
+      <button class="button button-primary" type="submit" data-t="save">Save sample</button><p role="status" id="form-status"></p>
     </form>
   </section>
-  <section aria-labelledby="align-heading">
+  <section class="panel section" aria-labelledby="align-heading">
     <h2 id="align-heading" data-t="alignment">Alignment and responsive groups</h2>
     <div class="alignment">
       <div class="grid two"><div class="tile"><strong>24</strong><span data-t="sample">Sample</span></div><div class="tile"><strong>08</strong><span data-t="sample">Sample</span></div></div>
       <div class="grid three"><div class="tile"><span>A</span></div><div class="tile"><span>B</span></div><div class="tile"><span>C</span></div></div>
     </div>
   </section>
-  <section aria-labelledby="states-heading">
+  <section class="panel section" aria-labelledby="states-heading">
     <h2 id="states-heading" data-t="states">Semantic states</h2>
     <div class="states" id="states"></div>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Sample table" data-label="table"><table><caption data-t="sample">Sample</caption><thead><tr><th scope="col" data-t="name">Name</th><th scope="col" data-t="quantity">Quantity</th><th scope="col" data-t="status">Status</th></tr></thead><tbody><tr><td>A</td><td>24</td><td data-t="success">Success</td></tr><tr><td>B</td><td>8</td><td data-t="warning">Warning</td></tr></tbody></table></div>
   </section>
-  <section aria-labelledby="reading-heading" class="reading">
+  <section class="panel section" aria-labelledby="chart-heading">
+    <h2 id="chart-heading"><span data-t="quantity">Quantity</span> · <span data-t="sample">Sample</span></h2>
+    <div class="chart-wrap">
+      <svg viewBox="0 0 400 120" role="img" aria-labelledby="chart-heading chart-values">
+        <line class="chart-grid-line" x1="28" y1="95" x2="372" y2="95"/>
+        <path class="chart-line" d="M35 68 C86 68 123 42 145 42 S215 58 255 58 S325 23 365 23"/>
+        <circle class="chart-point" cx="35" cy="68" r="4"/><circle class="chart-point" cx="145" cy="42" r="4"/>
+        <circle class="chart-point" cx="255" cy="58" r="4"/><circle class="chart-point" cx="365" cy="23" r="4"/>
+      </svg>
+    </div>
+    <p class="chart-footnote" id="chart-values">A 3 · B 6 · C 4 · D 8</p>
+  </section>
+  <section class="panel section" aria-labelledby="reading-heading" >
     <h2 id="reading-heading" data-t="reading">Reading and technical content</h2>
     <p data-t="readingText">The same semantic roles apply to documents, tools and dashboards. Layout serves content, not the reverse.</p>
     <pre><code>color.surface = var(--efds-color-surface);
 space.md = 12px;</code></pre>
   </section>
-  <section aria-labelledby="about-heading">
+  <section class="panel section" aria-labelledby="about-heading">
     <h2 id="about-heading" data-t="about">About</h2>
     <p>EFDS Gallery · v1.0.2-fix1</p>
-    <p class="meta" data-t="aboutText">A reference tool for reviewing colors, components and interaction states.</p>
+    <p class="page-intro" data-t="aboutText">A reference tool for reviewing colors, components and interaction states.</p>
     <p class="signature">Wings Within.</p>
   </section>
 </main>
-<footer>© 2026 ELT Group</footer>
-<dialog id="sample-dialog" aria-labelledby="dialog-heading"><h2 id="dialog-heading" data-t="dialog">Example dialog</h2><p data-t="dialogText">Confirm a local demonstration action.</p><form method="dialog" class="actions end"><button class="outlined" value="cancel" data-t="cancel">Cancel</button><button class="primary" value="confirm" data-t="confirm">Confirm</button></form></dialog>
+<footer class="app-footer">© 2026 ELT Group</footer>
+<dialog class="dialog" id="sample-dialog" aria-labelledby="dialog-heading"><div class="dialog-heading"><h2 id="dialog-heading" data-t="dialog">Example dialog</h2></div><p data-t="dialogText">Confirm a local demonstration action.</p><form method="dialog" class="actions dialog-actions"><button class="button button-secondary" value="cancel" data-t="cancel">Cancel</button><button class="button button-primary" value="confirm" data-t="confirm">Confirm</button></form></dialog>
 <div id="toast" role="status" class="toast" hidden></div>
-<script src="app.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>

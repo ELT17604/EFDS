@@ -17,7 +17,8 @@
     "web"
   ],
   "color": {
-    "reference_palette": "graphite",
+    "reference_palette": "custom",
+    "visual_reference": "Morrow Studio (§5.9.1)",
     "surface_exception": null
   },
   "theme": {

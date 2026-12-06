@@ -62,9 +62,6 @@ def harbor(page):
 
 
 def gallery(page):
-    for palette in ("warm-charcoal", "cool-slate", "soft-obsidian", "graphite"):
-        page.locator("#palette").select_option(palette)
-        expect(page.locator("#palette-css")).to_have_attribute("href", f"../../generated/web/{palette}.css")
     page.locator("#run").click()
     expect(page.locator("#run-status")).to_contain_text("(1)")
     page.locator("#details-toggle").click()
@@ -83,6 +80,24 @@ def gallery(page):
     expect(page.locator("#form-status")).to_contain_text("(1)")
 
 
+def toolbar(page, project):
+    language = page.locator("#topbar-language" if project == "linen-text" else "#language")
+    theme = page.locator("#topbar-theme")
+    page.keyboard.press("Escape")
+    language.select_option("sv")
+    expect(page.locator("html")).to_have_attribute("lang", "sv")
+    theme.focus()
+    page.keyboard.press("Enter")
+    expect(page.locator("html")).to_have_attribute("data-theme", "light")
+    page.keyboard.press("Space")
+    expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+    page.reload()
+    expect(language).to_have_value("sv")
+    expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+    theme.click()
+    language.select_option("system")
+
+
 def run():
     OUT.mkdir(parents=True, exist_ok=True)
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(ROOT)))
@@ -93,20 +108,64 @@ def run():
             print("Chromium engine", browser.version, flush=True)
             for project, check in (("linen-text", linen), ("harbor-inventory", harbor), ("gallery", gallery)):
                 for locale in ("zh-CN", "en", "ja", "sv"):
-                    for theme, width in (("light", 1280), ("dark", 375)):
-                        page = browser.new_page(locale=locale, color_scheme=theme, viewport={"width": width, "height": 850})
-                        errors = []
-                        page.on("pageerror", lambda error: errors.append(str(error)))
-                        page.goto(f"http://127.0.0.1:{server.server_port}/example/{project}/")
-                        html = page.locator("html")
-                        expect(html).to_have_attribute("lang", locale)
-                        expect(html).to_have_attribute("data-theme", theme)
-                        page.screenshot(path=OUT / f"{project}-{locale}-{theme}.png", full_page=True)
-                        check(page)
-                        assert not errors, errors
-                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-                        page.close()
-                        print("PASS", project, locale, theme, width, flush=True)
+                    for theme in ("light", "dark"):
+                        for width in (375, 768, 1280, 1920):
+                            page = browser.new_page(locale=locale, color_scheme=theme, viewport={"width": width, "height": 850})
+                            errors = []
+                            page.on("pageerror", lambda error: errors.append(str(error)))
+                            page.goto(f"http://127.0.0.1:{server.server_port}/example/{project}/")
+                            html = page.locator("html")
+                            expect(html).to_have_attribute("lang", locale)
+                            expect(html).to_have_attribute("data-theme", theme)
+                            expected_canvas = "#1d2521" if theme == "dark" else "#f5f5ef"
+                            assert html.evaluate("e => getComputedStyle(e).getPropertyValue('--canvas').trim()") == expected_canvas
+                            prefix = f"{project}-{locale}-{theme}-{width}"
+
+                            def capture(view):
+                                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (prefix, view)
+                                page.screenshot(path=OUT / f"{prefix}-{view}.png", full_page=True)
+
+                            capture("home")
+                            if project == "harbor-inventory":
+                                for route in ("inventory", "settings"):
+                                    page.locator(f'[data-page="{route}"]').click()
+                                    if route == "inventory":
+                                        if width <= 600:
+                                            assert page.locator(".table-wrap").evaluate("e => e.scrollWidth <= e.clientWidth")
+                                            assert page.locator("#rows button").first.bounding_box()["x"] + page.locator("#rows button").first.bounding_box()["width"] <= width
+                                        capture(route)
+                                        page.locator("#add").click()
+                                        capture("editor")
+                                        page.keyboard.press("Escape")
+                                    else:
+                                        capture(route)
+                            elif project == "linen-text":
+                                page.locator("#preferences-open").click()
+                                capture("preferences")
+                                page.keyboard.press("Escape")
+                            else:
+                                bounds = [page.locator(".alignment ." + size).bounding_box() for size in ("two", "three")]
+                                assert bounds[0]["x"] == bounds[1]["x"] and bounds[0]["width"] == bounds[1]["width"]
+                                page.locator("#open-dialog").click()
+                                capture("dialog")
+                                page.keyboard.press("Escape")
+
+                            other = "dark" if theme == "light" else "light"
+                            page.emulate_media(color_scheme=other, reduced_motion="reduce", forced_colors="active")
+                            expect(html).to_have_attribute("data-theme", other)
+                            button = page.get_by_role("button").first
+                            if button.is_visible():
+                                button.focus()
+                                assert button.evaluate("e => parseFloat(getComputedStyle(e).transitionDuration) <= 0.001")
+                                assert button.evaluate("e => getComputedStyle(e).outlineStyle !== 'none'")
+                            page.emulate_media(color_scheme=theme, forced_colors="none")
+                            if width in (375, 1280):
+                                check(page)
+                                if project != "harbor-inventory":
+                                    toolbar(page, project)
+                            assert not errors, errors
+                            page.close()
+                            print("PASS", prefix, flush=True)
             browser.close()
     finally:
         server.shutdown()

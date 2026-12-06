@@ -14,7 +14,7 @@ spec = read("specification/EFDS.md")
 version = read("VERSION").strip()
 manifest = load("efds.manifest.json")
 check(manifest["version"] == version and re.search(r"^version: " + re.escape(version) + r"$", spec, re.M), "version mismatch")
-check(manifest["preferred_palette"] == "graphite" and "优先推荐 Graphite" in spec, "Graphite recommendation drift")
+check(manifest["neutral_reference_palette"] == "graphite" and "中性备选" in spec, "Graphite recommendation drift")
 for path in [manifest["canonical_specification"], manifest["agent_entrypoint"], manifest["profile_schema"], manifest["profile_template"], manifest["coverage"], *manifest["required_reading"]]:
     check((ROOT/path).is_file(), "missing " + path)
 anchors = set(re.findall(r'<a id="([^"]+)"', spec))
@@ -122,6 +122,8 @@ check(len(parser.ids)==len(set(parser.ids)) and set(parser.refs)<=set(parser.ids
 check(load(demo+"PROJECT_DESIGN_PROFILE.json")["color"]["reference_palette"]=="custom","Morrow must retain its approved custom palette")
 check("--canvas: #1d2521;" in read(demo+"styles.css") and "--surface: #252f29;" in read(demo+"styles.css"),"original Morrow dark surfaces changed")
 check("generated/web/graphite.css" not in read(demo+"styles.css"),"unauthorized Graphite reskin")
-check("generated/web/graphite.css" in read("example/gallery/index.html"),"Gallery default palette drift")
+for name in ("linen-text", "harbor-inventory", "gallery"):
+    check("../reference-foundation/styles.css" in read(f"example/{name}/index.html"), f"Morrow stylesheet missing: {name}")
+check('../morrow-studio/styles.css' in read("example/reference-foundation/styles.css"), "Reference foundation must load Morrow")
 
 print("PASS repository structural checks; rendered UI / native / visual quality not certified")

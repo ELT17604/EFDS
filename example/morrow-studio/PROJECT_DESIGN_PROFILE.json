@@ -46,7 +46,7 @@
       "sv"
     ],
     "fallback": "en",
-    "implementation_note": "Original runtime defaults to zh-CN; system detection and English fallback need implementation. Explicit four-language selection exists."
+    "implementation_note": "Initial browser language detection with English fallback; explicit language selection persists."
   },
   "accessibility_targets": {
     "web": "WCAG-2.2-AA"
@@ -55,7 +55,7 @@
     "pattern": "responsive-sidebar-and-bottom-navigation",
     "desktop_sidebar": {
       "default": "expanded",
-      "collapsible": false
+      "collapsible": true
     },
     "breakpoints_css_px": [
       600,
@@ -68,13 +68,9 @@
     "persistence": "in-memory projects; local preferences"
   },
   "quality": {
-    "status": "visual-reference-only",
+    "status": "owner-approved visual reference",
     "known_deviations": [
-      "manual desktop sidebar toggle absent",
-      "system language detection absent",
-      "original contrast deficiencies",
-      "original brand footer spacing and About metadata need review",
-      "browser and assistive technology verification not run"
+      "Assistive technology and physical device verification pending"
     ]
   }
 }

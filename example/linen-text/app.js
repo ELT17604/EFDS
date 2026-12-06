@@ -1,3 +1,4 @@
+import {bindThemeButton} from "../reference-foundation/runtime.js";
 import {$,init} from '../reference-foundation/runtime.js';
 const translations={
   "en": {
@@ -137,3 +138,18 @@ function countWords(text,locale) {
 function render(){const x=$('#text').value;const locale=state.language();const format=new Intl.NumberFormat(locale);const words=countWords(x,locale);const values={chars:[...x].length,words,nonspace:[...x.replace(/\s/gu,'')].length,lines:x?x.split(/\r\n|\r|\n/).length:0,bytes:new TextEncoder().encode(x).length};for(const [k,v] of Object.entries(values))$('#'+k).textContent=format.format(v);$('#clear').disabled=!x;$('#copy').disabled=!x;$('#message').textContent=''}
 $('#text').addEventListener('input',render);$('#clear').addEventListener('click',()=>{$('#text').value='';render();$('#text').focus()});$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#text').value);$('#message').textContent=state.t('copied')}catch{$('#text').select();$('#message').textContent=state.t('copyFailed')}});state.applyLanguage();
 
+
+const topbarLanguage = $('#topbar-language');
+const languageChoice = $('#language-choice');
+const syncThemeButton = bindThemeButton($('#topbar-theme'), $('#theme-choice'), state.t);
+const syncToolbar = () => {
+  topbarLanguage.value = languageChoice.value;
+  syncThemeButton();
+};
+topbarLanguage.addEventListener('change', () => {
+  languageChoice.value = topbarLanguage.value;
+  languageChoice.dispatchEvent(new Event('change'));
+});
+languageChoice.addEventListener('change', syncToolbar);
+window.addEventListener('languagechange', syncToolbar);
+syncToolbar();

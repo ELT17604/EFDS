@@ -9,7 +9,7 @@
     "specification_version": "1.0.2-fix1",
     "shell": "minimal",
     "density": "adaptive",
-    "direction": "reference-editorial"
+    "direction": "morrow-studio"
   },
   "engineering": {
     "mode": "lightweight",
@@ -19,9 +19,9 @@
     "web"
   ],
   "color": {
-    "reference_palette": "graphite",
+    "reference_palette": "custom",
     "surface_exception": null,
-    "gallery_only_palette_switcher": true
+    "source": "../morrow-studio/styles.css"
   },
   "theme": {
     "default": "system",
@@ -47,5 +47,6 @@
   },
   "accessibility_targets": {
     "web": "WCAG-2.2-AA"
-  }
+  },
+  "visual_reference": "Morrow Studio, §5.9.1"
 }
