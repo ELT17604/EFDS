@@ -4,7 +4,7 @@
 
 Form · Order · Timeless · Universal
 
-[Brand assets](assets/brand/README.md)
+[Forma 品牌标识](assets/brand/README.md) · [品牌应用示例](assets/brand/examples/README.md)
 
 **当前工程修订：v1.0.2-fix1（review candidate）**
 
