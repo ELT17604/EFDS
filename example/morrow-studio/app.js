@@ -80,7 +80,12 @@ const projectSeed = [
   {id:6, nameKey:'p6', clientKey:'p6client', due:'2026-12-22', status:'review', mark:'N', bg:'#f0e8ed', fg:'#76556a'}
 ];
 let projects = [...projectSeed];
-let currentView = 'overview';
+const views = ['overview', 'projects', 'activity', 'settings'];
+function viewFromHash() {
+  const requested = location.hash.slice(1);
+  return views.includes(requested) ? requested : 'overview';
+}
+let currentView = viewFromHash();
 let currentFilter = 'all';
 let searchTerm = '';
 let toastTimer;
@@ -94,14 +99,22 @@ function readPreference(key, fallback) {
 function savePreference(key, value) {
   try { localStorage.setItem(key, value); } catch { /* Preferences remain available for this session. */ }
 }
-const preferredLanguage = navigator.languages.map(tag => {
-  const base = tag.split('-')[0];
-  return base === 'zh' ? 'zh-CN' : base;
-}).find(lang => Object.hasOwn(translations, lang)) || 'en';
-const storedLanguage = readPreference('morrow-language', preferredLanguage);
+function detectLanguage() {
+  for (const tag of navigator.languages || [navigator.language]) {
+    const locale = tag.toLowerCase();
+    if (locale === 'zh' || /^zh-(cn|sg|hans)(-|$)/.test(locale)) return 'zh-CN';
+    const base = locale.split('-')[0];
+    if (Object.hasOwn(translations, base)) return base;
+  }
+  return 'en';
+}
+const storedLanguage = readPreference('morrow-language', 'system');
+const languagePreference = Object.hasOwn(translations, storedLanguage) ? storedLanguage : 'system';
+const preferredTheme = readPreference('morrow-theme', 'system');
 const state = {
-  language: Object.hasOwn(translations, storedLanguage) ? storedLanguage : preferredLanguage,
-  theme: readPreference('morrow-theme', 'system')
+  languagePreference,
+  language: languagePreference === 'system' ? detectLanguage() : languagePreference,
+  theme: ['system', 'light', 'dark'].includes(preferredTheme) ? preferredTheme : 'system'
 };
 const t = key => translations[state.language]?.[key] ?? translations.en[key] ?? key;
 const icons = {
@@ -117,9 +130,10 @@ function applyTheme() {
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   const resolved = state.theme === 'system' ? (prefersDark ? 'dark' : 'light') : state.theme;
   document.documentElement.dataset.theme = resolved;
-  const icon = state.theme === 'dark'
+  const icon = resolved === 'light'
     ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
     : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>';
+  $('#theme-toggle').dataset.themeIcon = resolved;
   $('#theme-toggle').innerHTML = icon;
   $('#theme-toggle').setAttribute('aria-label', `${t('appearance')}: ${t(state.theme)}`);
   $('#theme-toggle').title = `${t('appearance')}: ${t(state.theme)}`;
@@ -171,7 +185,7 @@ function updateStaticText() {
   $('.nav-count').textContent = projects.length;
   $('.search-box kbd').textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
   $('#notification-button').title = t('notificationTitle');
-  $('#language-select').value = state.language;
+  $('#language-select').value = state.languagePreference;
   $('#global-search').value = searchTerm;
   applyTheme();
 }
@@ -240,7 +254,7 @@ function renderActivity() {
 function renderSettings() {
   return `<section class="page-heading"><div><p class="eyebrow">MORROW / PREFERENCES</p><h1>${escapeHTML(t('settingsTitle'))}</h1><p class="page-intro">${escapeHTML(t('settingsIntro'))}</p></div></section>
     <div class="settings-layout"><section class="panel settings-panel"><h2>${escapeHTML(t('appearance'))}</h2><p>${escapeHTML(t('appearanceDesc'))}</p><div class="setting-row"><div class="setting-copy"><strong>${escapeHTML(t('appearance'))}</strong><small>${escapeHTML(t('system'))} / ${escapeHTML(t('light'))} / ${escapeHTML(t('dark'))}</small></div><div class="segmented" role="group" aria-label="${escapeHTML(t('appearance'))}"><button data-theme-choice="system" aria-pressed="${state.theme==='system'}">${escapeHTML(t('system'))}</button><button data-theme-choice="light" aria-pressed="${state.theme==='light'}">${escapeHTML(t('light'))}</button><button data-theme-choice="dark" aria-pressed="${state.theme==='dark'}">${escapeHTML(t('dark'))}</button></div></div>
-    <div class="setting-row"><div class="setting-copy"><strong>${escapeHTML(t('languageTitle'))}</strong><small>${escapeHTML(t('languageDesc'))}</small></div><select id="settings-language" class="settings-select" aria-label="${escapeHTML(t('language'))}"><option value="zh-CN" ${state.language==='zh-CN'?'selected':''}>简体中文</option><option value="en" ${state.language==='en'?'selected':''}>English</option><option value="ja" ${state.language==='ja'?'selected':''}>日本語</option><option value="sv" ${state.language==='sv'?'selected':''}>Svenska</option></select></div></section>
+    <div class="setting-row"><div class="setting-copy"><strong>${escapeHTML(t('languageTitle'))}</strong><small>${escapeHTML(t('languageDesc'))}</small></div><select id="settings-language" class="settings-select" aria-label="${escapeHTML(t('language'))}"><option value="system" ${state.languagePreference==='system'?'selected':''}>${escapeHTML(t('system'))}</option><option value="zh-CN" ${state.languagePreference==='zh-CN'?'selected':''}>简体中文</option><option value="en" ${state.languagePreference==='en'?'selected':''}>English</option><option value="ja" ${state.languagePreference==='ja'?'selected':''}>日本語</option><option value="sv" ${state.languagePreference==='sv'?'selected':''}>Svenska</option></select></div></section>
     <aside class="panel settings-panel about-card"><span class="about-mark"><svg viewBox="0 0 40 40" fill="none"><path d="M7 29V11L20 23L33 11V29M13 29V20.5M27 29V20.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Morrow Studio</h3><p class="about-tagline">A QUIET SPACE FOR GOOD WORK</p><p>${escapeHTML(t('aboutDesc'))}</p><div class="about-meta"><span>${escapeHTML(t('version'))}<strong>1.0.0</strong></span><span>${escapeHTML(t('framework'))}<strong>EFDS 1.0.2-fix1</strong></span><span>${escapeHTML(t('copyright'))}<strong>© 2026 ELT Group</strong></span></div><p><a href="https://github.com/ELT17604/EFDS">${escapeHTML(t('source'))}</a></p><p class="about-signature">${escapeHTML(t('tagline'))}</p></aside></div>`;
 }
 
@@ -267,10 +281,10 @@ function openProjectDialog() {
   $('#project-dialog').showModal();
   setTimeout(() => $('#project-name').focus(), 50);
 }
-function setLanguage(language) {
-  if (!translations[language]) return;
-  state.language = language;
-  savePreference('morrow-language', language);
+function setLanguage(preference) {
+  state.languagePreference = preference;
+  state.language = preference === 'system' ? detectLanguage() : preference;
+  savePreference('morrow-language', preference);
   render();
 }
 function setTheme(theme) {
@@ -279,21 +293,34 @@ function setTheme(theme) {
   render();
 }
 
+function pushView(view) {
+  if (view !== currentView) history.pushState(null, '', '#' + view);
+  currentView = view;
+}
+
+function navigate(view, updateAddress = true) {
+  if (updateAddress) pushView(view);
+  else currentView = view;
+  currentFilter = 'all';
+  searchTerm = '';
+  render();
+  const heading = $('#view-root h1');
+  heading.tabIndex = -1;
+  window.scrollTo({top: 0, behavior: 'instant'});
+  heading.focus({preventScroll: true});
+}
+
 // Delegated interactions keep view rendering small and predictable.
 document.addEventListener('click', event => {
   const nav = event.target.closest('[data-view]');
   if (nav) {
-    currentView = nav.dataset.view;
-    currentFilter = 'all';
-    searchTerm = '';
-    render();
-    $('#main-content').focus({preventScroll:true});
+    navigate(nav.dataset.view);
     return;
   }
   const action = event.target.closest('[data-action]')?.dataset.action;
   if (action === 'new-project') openProjectDialog();
-  if (action === 'view-projects') { currentView='projects'; currentFilter='all'; render(); }
-  if (action === 'view-activity') { currentView='activity'; render(); }
+  if (action === 'view-projects') navigate('projects');
+  if (action === 'view-activity') navigate('activity');
   const filter = event.target.closest('[data-filter]');
   if (filter) { currentFilter = filter.dataset.filter; render(); $('[data-filter="' + currentFilter + '"]').focus(); }
   const themeChoice = event.target.closest('[data-theme-choice]');
@@ -302,7 +329,7 @@ document.addEventListener('click', event => {
 
 $('#global-search').addEventListener('input', event => {
   searchTerm = event.target.value;
-  if (currentView !== 'projects') { currentView = 'projects'; currentFilter = 'all'; }
+  if (currentView !== 'projects') { pushView('projects'); currentFilter = 'all'; }
   if (currentView === 'projects' || currentView === 'overview') render();
 });
 $('#global-search').addEventListener('keydown', event => {
@@ -312,8 +339,9 @@ $('#sidebar-toggle').addEventListener('click', () => {
   document.body.classList.toggle('compact-sidebar');
   updateStaticText();
 });
-$('.brand').addEventListener('click', () => {
-  currentView = 'overview'; currentFilter = 'all'; searchTerm = ''; render();
+$('.brand').addEventListener('click', event => {
+  event.preventDefault();
+  navigate('overview');
 });
 document.addEventListener('keydown', event => {
   if ($('#project-dialog').open) return;
@@ -337,8 +365,7 @@ $('#project-form').addEventListener('submit', event => {
   if (!name || !client || !due) { showToast(t('projectRequired')); return; }
   projects.unshift({id:Date.now(), name, client, due, status:String(form.get('status')||'progress'), mark:name.slice(0,1).toUpperCase(), bg:'#e9eee5', fg:'#496452'});
   $('#project-dialog').close();
-  currentView = 'projects'; currentFilter = 'all'; searchTerm = '';
-  render();
+  navigate('projects');
   showToast(t('createdToast'));
 });
 $('#view-root').addEventListener('change', event => {
@@ -346,5 +373,8 @@ $('#view-root').addEventListener('change', event => {
 });
 window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => { if (state.theme === 'system') applyTheme(); });
 
-updateStaticText();
+window.addEventListener('popstate', () => navigate(viewFromHash(), false));
+window.addEventListener('languagechange', () => {
+  if (state.languagePreference === 'system') setLanguage('system');
+});
 render();

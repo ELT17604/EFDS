@@ -122,6 +122,20 @@ check(len(parser.ids)==len(set(parser.ids)) and set(parser.refs)<=set(parser.ids
 check(load(demo+"PROJECT_DESIGN_PROFILE.json")["color"]["reference_palette"]=="custom","Morrow must retain its approved custom palette")
 check("--canvas: #1d2521;" in read(demo+"styles.css") and "--surface: #252f29;" in read(demo+"styles.css"),"original Morrow dark surfaces changed")
 check("generated/web/graphite.css" not in read(demo+"styles.css"),"unauthorized Graphite reskin")
+
+morrow_css = read(demo + "styles.css")
+morrow_spec = spec.split("### 5.9.1 ", 1)[1].split("### 5.9.2 ", 1)[0]
+morrow_rows = re.findall(
+    r"^\| `--([a-z-]+)` \| `(#[0-9A-F]{6})` \| `(#[0-9A-F]{6})` \|$",
+    morrow_spec,
+    re.M,
+)
+for i, selector in enumerate((":root", ':root[data-theme="dark"]'), 1):
+    block = re.search(r"^" + re.escape(selector) + r" \{([^}]+)\}", morrow_css, re.M)[1]
+    actual = {key: value.upper() for key, value in re.findall(r"--([a-z-]+): (#[a-f0-9]{6});", block)}
+    expected = {row[0]: row[i] for row in morrow_rows}
+    check(expected and actual == expected, f"Morrow Web color table drift for {selector}")
+print("PASS current Morrow Web color table matches both CSS themes")
 for name in ("linen-text", "harbor-inventory", "gallery"):
     check("../reference-foundation/styles.css" in read(f"example/{name}/index.html"), f"Morrow stylesheet missing: {name}")
 check('../morrow-studio/styles.css' in read("example/reference-foundation/styles.css"), "Reference foundation must load Morrow")

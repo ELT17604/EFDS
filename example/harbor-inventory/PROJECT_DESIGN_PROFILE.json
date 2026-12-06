@@ -49,7 +49,7 @@
     "web": "WCAG-2.2-AA"
   },
   "navigation": {
-    "pattern": "Three destinations; top navigation; local inventory"
+    "pattern": "Lightweight top navigation: overview, inventory, settings"
   },
   "visual_reference": "Morrow Studio, §5.9.1"
 }

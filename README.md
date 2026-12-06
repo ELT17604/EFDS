@@ -20,7 +20,7 @@ Form · Order · Timeless · Universal
 - [Harbor Inventory](example/harbor-inventory/README.md)：中型数据管理。
 - [Morrow Studio](example/morrow-studio/README.md)：已认可的大型工作空间视觉范式。
 
-前两者为待审阅参考，不代表已通过完整验收。详见正文 §3.4.1。
+前两者为待审阅参考，不代表已通过完整验收。详见正文 §3.4.1。按固定版本复现布局、主题和组件时，使用 [Morrow Web 复现步骤](specification/EFDS.md#efds-morrow-web)。
 
 ## 验证与使用
 

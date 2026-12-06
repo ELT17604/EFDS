@@ -46,7 +46,7 @@
       "sv"
     ],
     "fallback": "en",
-    "implementation_note": "Initial browser language detection with English fallback; explicit language selection persists."
+    "implementation_note": "Follows browser language by default, with English fallback, a saved explicit override and a System reset."
   },
   "accessibility_targets": {
     "web": "WCAG-2.2-AA"
@@ -61,6 +61,12 @@
       600,
       820,
       1100
+    ],
+    "routes": [
+      "overview",
+      "projects",
+      "activity",
+      "settings"
     ]
   },
   "data": {

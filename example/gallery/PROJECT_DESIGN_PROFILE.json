@@ -48,5 +48,8 @@
   "accessibility_targets": {
     "web": "WCAG-2.2-AA"
   },
-  "visual_reference": "Morrow Studio, §5.9.1"
+  "visual_reference": "Morrow Studio, §5.9.1",
+  "navigation": {
+    "pattern": "Component gallery with toolbar preferences and a Details destination"
+  }
 }

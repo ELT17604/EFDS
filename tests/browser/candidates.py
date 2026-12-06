@@ -18,19 +18,25 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 def linen(page):
     text = page.locator("#text")
+    expect(page.locator("#copy")).to_be_disabled()
     text.fill("Hello world\n猫")
     for field, value in {"chars": 13, "words": 3, "lines": 2, "bytes": 15, "nonspace": 11}.items():
         expect(page.locator("#" + field)).to_have_text(str(value))
-    page.locator("#preferences-open").click()
-    page.keyboard.press("Escape")
-    expect(page.locator("#preferences-open")).to_be_focused()
+    page.locator("#copy").click()
+    expect(page.locator("#message")).not_to_be_empty()
+    assert page.evaluate("navigator.clipboard.readText()").replace("\r\n", "\n") == text.input_value()
+    preferences = page.locator("#preferences-open")
+    preferences.click()
+    expect(page.locator("#settings h1")).to_be_focused()
+    page.locator('#settings a[href="#workspace"]').click()
+    expect(page.locator("#workspace h1")).to_be_focused()
+    expect(text).to_have_value("Hello world\n猫")
     page.locator("#clear").click()
     expect(text).to_be_focused()
     expect(page.locator("#copy")).to_be_disabled()
 
 
 def harbor(page):
-    page.locator('[data-page="inventory"]').click()
     page.locator(".skip").focus()
     page.keyboard.press("Enter")
     expect(page.locator("#inventory")).to_be_visible()
@@ -54,18 +60,21 @@ def harbor(page):
     page.reload()
     page.locator("#search").fill("LongItem")
     expect(edit).to_have_count(1)
-    page.locator('[data-page="overview"]').click()
+    page.locator('[data-page="overview"]:visible').click()
     expect(page.locator("#total-items")).to_have_text("5")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    page.locator('[data-page="settings"]').click()
-    expect(page.locator("#theme-choice")).to_be_visible()
 
 
 def gallery(page):
+    page.locator("#copy").click()
+    expect(page.locator("#toast")).to_be_visible()
+    assert page.evaluate("navigator.clipboard.readText()") == "1.0.2-fix1"
     page.locator("#run").click()
     expect(page.locator("#run-status")).to_contain_text("(1)")
-    page.locator("#details-toggle").click()
-    expect(page.locator("#details")).to_be_visible()
+    page.locator("#details-link").click()
+    expect(page.locator("#details h1")).to_be_focused()
+    page.locator('#details a[href="#components"]').click()
+    expect(page.locator("#components h1")).to_be_focused()
     page.locator("#open-dialog").click()
     page.locator('[value="confirm"]').click()
     expect(page.locator("#open-dialog")).to_be_focused()
@@ -80,22 +89,53 @@ def gallery(page):
     expect(page.locator("#form-status")).to_contain_text("(1)")
 
 
-def toolbar(page, project):
-    language = page.locator("#topbar-language" if project == "linen-text" else "#language")
-    theme = page.locator("#topbar-theme")
-    page.keyboard.press("Escape")
-    language.select_option("sv")
-    expect(page.locator("html")).to_have_attribute("lang", "sv")
-    theme.focus()
-    page.keyboard.press("Enter")
-    expect(page.locator("html")).to_have_attribute("data-theme", "light")
-    page.keyboard.press("Space")
-    expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+def settings(page, project, locale, system_theme):
+    toolbar_language = page.locator("#topbar-language")
+    html = page.locator("html")
+    if project == "gallery":
+        toolbar_language.select_option("sv")
+        theme = page.locator("#topbar-theme")
+        theme.focus()
+        page.keyboard.press("Enter")
+        page.keyboard.press("Space")
+        expect(html).to_have_attribute("data-theme", "dark")
+        page.reload()
+        expect(html).to_have_attribute("lang", "sv")
+        expect(html).to_have_attribute("data-theme", "dark")
+        return
+
+    if project == "harbor-inventory":
+        page.locator('[data-page="settings"]').click()
+        heading = page.locator("#settings h1")
+        expect(heading).to_be_focused()
+        expect(page.locator(".about-signature")).to_be_visible()
+    else:
+        page.locator("#preferences-open").click()
+        expect(page.locator("#settings h1")).to_be_focused()
+
+    language = page.locator("#language-choice")
+    language.select_option("ja")
+    expect(html).to_have_attribute("lang", "ja")
+    if project == "linen-text":
+        expect(toolbar_language).to_have_value("ja")
+        toolbar_language.select_option("sv")
+        expect(language).to_have_value("sv")
+    page.locator('[data-theme-choice="dark"]').click()
+    expect(html).to_have_attribute("data-theme", "dark")
     page.reload()
-    expect(language).to_have_value("sv")
-    expect(page.locator("html")).to_have_attribute("data-theme", "dark")
-    theme.click()
+    expect(html).to_have_attribute("data-theme", "dark")
+    if project == "linen-text":
+        expect(toolbar_language).to_have_value("sv")
+        expect(page.locator("#settings h1")).to_be_visible()
+    else:
+        expect(heading).to_be_visible()
+        assert heading.bounding_box()["y"] >= page.locator(".topbar").bounding_box()["height"]
+        expect(language).to_have_value("ja")
+    expect(page.locator('[data-theme-choice="dark"]')).to_have_attribute("aria-pressed", "true")
+    page.locator('[data-theme-choice="system"]').click()
+    expect(html).to_have_attribute("data-theme", system_theme)
     language.select_option("system")
+    expect(html).to_have_attribute("lang", locale)
 
 
 def run():
@@ -125,44 +165,72 @@ def run():
                                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (prefix, view)
                                 page.screenshot(path=OUT / f"{prefix}-{view}.png", full_page=True)
 
-                            capture("home")
+                            icon = page.locator('link[rel="icon"][type="image/svg+xml"]')
+                            expect(icon).to_have_count(1)
+                            assert icon.evaluate("""async link => {
+                                const image = new Image();
+                                image.src = link.href;
+                                await image.decode();
+                                return image.naturalWidth > 0;
+                            }""")
                             if project == "harbor-inventory":
-                                for route in ("inventory", "settings"):
-                                    page.locator(f'[data-page="{route}"]').click()
-                                    if route == "inventory":
-                                        if width <= 600:
-                                            assert page.locator(".table-wrap").evaluate("e => e.scrollWidth <= e.clientWidth")
-                                            assert page.locator("#rows button").first.bounding_box()["x"] + page.locator("#rows button").first.bounding_box()["width"] <= width
-                                        capture(route)
-                                        page.locator("#add").click()
-                                        capture("editor")
-                                        page.keyboard.press("Escape")
-                                    else:
-                                        capture(route)
-                            elif project == "linen-text":
-                                page.locator("#preferences-open").click()
-                                capture("preferences")
-                                page.keyboard.press("Escape")
+                                capture("overview")
+                                page.locator('#overview a.button-primary[href="#inventory"]').click()
+                                heading = page.locator("#inventory h1")
+                                expect(heading).to_be_focused()
+                                expect(page.locator('[data-page="inventory"]')).to_have_attribute("aria-current", "page")
+                                page.go_back()
+                                expect(page.locator("#overview h1")).to_be_visible()
+                                page.go_forward()
+                                expect(heading).to_be_visible()
+                                capture("inventory")
                             else:
+                                expect(page.locator(".reference-nav")).to_have_count(0)
+                                capture("workspace" if project == "linen-text" else "components")
+                                if project == "gallery":
+                                    page.locator("#details-link").click()
+                                    expect(page.locator("#details h1")).to_be_focused()
+                                    capture("details")
+                                    page.go_back()
+                                    expect(page.locator("#components h1")).to_be_visible()
+                            if project == "harbor-inventory":
+                                if width <= 600:
+                                    assert page.locator(".table-wrap").evaluate("e => e.scrollWidth <= e.clientWidth")
+                                    right = page.locator("#rows button").first.bounding_box()
+                                    assert right["x"] + right["width"] <= width
+                                page.locator("#add").click()
+                                capture("editor")
+                                page.keyboard.press("Escape")
+                            elif project == "gallery":
                                 bounds = [page.locator(".alignment ." + size).bounding_box() for size in ("two", "three")]
                                 assert bounds[0]["x"] == bounds[1]["x"] and bounds[0]["width"] == bounds[1]["width"]
                                 page.locator("#open-dialog").click()
                                 capture("dialog")
                                 page.keyboard.press("Escape")
-
                             other = "dark" if theme == "light" else "light"
                             page.emulate_media(color_scheme=other, reduced_motion="reduce", forced_colors="active")
                             expect(html).to_have_attribute("data-theme", other)
-                            button = page.get_by_role("button").first
-                            if button.is_visible():
-                                button.focus()
-                                assert button.evaluate("e => parseFloat(getComputedStyle(e).transitionDuration) <= 0.001")
-                                assert button.evaluate("e => getComputedStyle(e).outlineStyle !== 'none'")
+                            if project != "harbor-inventory":
+                                icon = page.locator("#topbar-theme")
+                                expect(icon).to_have_attribute("data-theme-icon", other)
+                                expect(icon.locator("svg circle")).to_have_count(1 if other == "light" else 0)
+                            if project == "harbor-inventory":
+                                page.locator('[data-page="overview"]').focus()
+                                page.keyboard.press("Tab")
+                                button = page.locator('[data-page="inventory"]')
+                            else:
+                                page.locator("#topbar-language").focus()
+                                page.keyboard.press("Tab")
+                                button = page.locator("#topbar-theme")
+                            expect(button).to_be_focused()
+                            assert button.evaluate("e => parseFloat(getComputedStyle(e).transitionDuration) <= 0.001")
+                            assert button.evaluate("e => getComputedStyle(e).outlineStyle !== 'none'")
                             page.emulate_media(color_scheme=theme, forced_colors="none")
                             if width in (375, 1280):
+                                page.context.grant_permissions(["clipboard-read", "clipboard-write"])
                                 check(page)
-                                if project != "harbor-inventory":
-                                    toolbar(page, project)
+                            settings(page, project, locale, theme)
+                            capture("toolbar-dark" if project == "gallery" else "settings")
                             assert not errors, errors
                             page.close()
                             print("PASS", prefix, flush=True)

@@ -49,7 +49,7 @@
     "web": "WCAG-2.2-AA"
   },
   "navigation": {
-    "pattern": "Single utility; no sidebar; preferences dialog"
+    "pattern": "Text workspace with an icon link to a dedicated preferences view"
   },
   "visual_reference": "Morrow Studio, §5.9.1"
 }

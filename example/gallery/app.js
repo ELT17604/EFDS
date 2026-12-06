@@ -1,6 +1,7 @@
-import {bindThemeButton} from "../reference-foundation/runtime.js";
+import {$, init} from "../reference-foundation/runtime.js";
 const translations = {
   "en": {
+    "version": "Version",
     "skip": "Skip to content",
     "palette": "Palette",
     "theme": "Theme",
@@ -51,11 +52,12 @@ const translations = {
     "saved": "Sample saved in this session.",
     "required": "Enter a name.",
     "copied": "Version copied.",
-    "copyFailed": "Copy unavailable. Select the version in About.",
+    "copyFailed": "Copy unavailable. Select the version in the footer.",
     "working": "Running…",
     "confirmed": "Action confirmed."
   },
   "zh-CN": {
+    "version": "版本",
     "skip": "跳到内容",
     "palette": "色板",
     "theme": "主题",
@@ -106,11 +108,12 @@ const translations = {
     "saved": "示例已在当前会话保存。",
     "required": "请输入名称。",
     "copied": "版本已复制。",
-    "copyFailed": "无法复制，请在关于中选取版本号。",
+    "copyFailed": "无法复制，请在页脚选取版本号。",
     "working": "运行中…",
     "confirmed": "已确认操作。"
   },
   "ja": {
+    "version": "バージョン",
     "skip": "本文へ移動",
     "palette": "配色",
     "theme": "テーマ",
@@ -161,11 +164,12 @@ const translations = {
     "saved": "このセッションに保存しました。",
     "required": "名前を入力してください。",
     "copied": "バージョンをコピーしました。",
-    "copyFailed": "コピーできません。アプリ情報からバージョンを選択してください。",
+    "copyFailed": "コピーできません。フッターからバージョンを選択してください。",
     "working": "実行中…",
     "confirmed": "操作を確認しました。"
   },
   "sv": {
+    "version": "Version",
     "skip": "Hoppa till innehållet",
     "palette": "Palett",
     "theme": "Tema",
@@ -216,47 +220,43 @@ const translations = {
     "saved": "Exemplet sparades i sessionen.",
     "required": "Ange ett namn.",
     "copied": "Versionen kopierades.",
-    "copyFailed": "Kopiering är inte tillgänglig. Markera versionen under Om.",
+    "copyFailed": "Kopiering är inte tillgänglig. Markera versionen i sidfoten.",
     "working": "Kör…",
     "confirmed": "Åtgärden bekräftades."
   }
 };
 const VERSION = '1.0.2-fix1';
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
-const get = (k,f) => { try { return localStorage.getItem(k)||f; } catch { return f; } };
-const put = (k,v) => { try { localStorage.setItem(k,v); } catch {} };
-const valid = (v,values,f) => values.includes(v)?v:f;
-let languagePreference = valid(get('efds-gallery-language','system'),['system',...Object.keys(translations)],'system');
-let theme = valid(get('efds-gallery-theme','system'),['system','light','dark'],'system');
-let language='en',timer,runTimer,runCount=0,samples=[];
-function systemLanguage(){for(const x of navigator.languages||[navigator.language]){const l=(x||'').toLowerCase();if(l==='zh'||/^zh-(cn|sg|hans)(-|$)/.test(l))return 'zh-CN';if(/^(en|ja|sv)(-|$)/.test(l))return l.split('-')[0];}return 'en';}
-const t=k=>translations[language][k]||translations.en[k]||k;
-function setTheme(){document.documentElement.dataset.theme=theme==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):theme;renderSwatches();}
+let timer,runCount=0,samples=[];
+const state = init({prefix: 'efds-gallery', translations, onLanguage: renderLanguage, onTheme: renderSwatches});
+const t = state.t;
 function renderSwatches(){
  const pairs=[['canvas','text'],['surface','text'],['surface-soft','text'],['primary','on-primary'],['primary-soft','text']];
  const wrap=$('#swatches');wrap.replaceChildren();
  const styles=getComputedStyle(document.documentElement);
  for(const [bg,fg] of pairs){const x=document.createElement('div');x.className='swatch';x.style.background='var(--'+bg+')';x.style.color='var(--'+fg+')';const label=document.createElement('strong');label.textContent=bg;const value=document.createElement('small');value.textContent=styles.getPropertyValue('--'+bg).trim();x.append(label,value);wrap.append(x);}
 }
-function renderLanguage(){language=languagePreference==='system'?systemLanguage():languagePreference;document.documentElement.lang=language;$$('[data-t]').forEach(x=>x.textContent=t(x.dataset.t));$$('[data-label]').forEach(x=>x.setAttribute('aria-label',t(x.dataset.label)));$('#copy').title=t('copy');$('#copy').setAttribute('aria-label',t('copy'));$('#states').replaceChildren(...['success','warning','error','info'].map(k=>{const x=document.createElement('span');x.textContent=t(k);x.style.background='var(--efds-status-'+k+'-container)';x.style.color='var(--efds-status-'+k+'-on-container)';return x;}));if($('#name-error').hidden===false)$('#name-error').textContent=t('required');}
+function renderLanguage() {
+  $('#copy').title = t('copy');
+  $('#copy').setAttribute('aria-label', t('copy'));
+  $('#states').replaceChildren(...['success', 'warning', 'error', 'info'].map(kind => {
+    const state = document.createElement('span');
+    state.textContent = t(kind);
+    state.style.background = `var(--efds-status-${kind}-container)`;
+    state.style.color = `var(--efds-status-${kind}-on-container)`;
+    return state;
+  }));
+  if (!$('#name-error').hidden) $('#name-error').textContent = t('required');
+}
 function notify(k){const x=$('#toast');x.textContent=t(k);x.hidden=false;clearTimeout(timer);timer=setTimeout(()=>x.hidden=true,2400);}
-$('#theme').value=theme;$('#language').value=languagePreference;
-$('#theme').addEventListener('change',e=>{theme=e.target.value;put('efds-gallery-theme',theme);setTheme();});
-$('#language').addEventListener('change',e=>{languagePreference=e.target.value;put('efds-gallery-language',languagePreference);renderLanguage();});
-window.addEventListener('languagechange',()=>{if(languagePreference==='system')renderLanguage();});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(theme==='system')setTheme();});
-$('#run').addEventListener('click',()=>{const b=$('#run');b.disabled=true;b.setAttribute('aria-busy','true');$('#run-status').textContent=t('working');runTimer=setTimeout(()=>{runCount++;b.disabled=false;b.removeAttribute('aria-busy');$('#run-status').textContent=t('done')+' ('+runCount+')';},180);});
-$('#details-toggle').addEventListener('click',()=>{const x=$('#details');x.hidden=!x.hidden;$('#details-toggle').setAttribute('aria-expanded',String(!x.hidden));});
-$('#reset').addEventListener('click',()=>{clearTimeout(timer);$('#toast').hidden=true;clearTimeout(runTimer);runCount=0;samples=[];$('#run').disabled=false;$('#run').removeAttribute('aria-busy');$('#run-status').textContent='';$('#sample-form').reset();$('#quantity-output').textContent='5';$('#form-status').textContent='';$('#name-error').hidden=true;$('#sample-name').removeAttribute('aria-invalid');$('#details').hidden=true;$('#details-toggle').setAttribute('aria-expanded','false');});
+$('#run').addEventListener('click', () => {
+  runCount++;
+  $('#run-status').textContent = `${t('done')} (${runCount})`;
+});
+$('#reset').addEventListener('click',()=>{clearTimeout(timer);$('#toast').hidden=true;runCount=0;samples=[];$('#run').disabled=false;$('#run').removeAttribute('aria-busy');$('#run-status').textContent='';$('#sample-form').reset();$('#quantity-output').textContent='5';$('#form-status').textContent='';$('#name-error').hidden=true;$('#sample-name').removeAttribute('aria-invalid');});
 $('#open-dialog').addEventListener('click',()=>{const d=$('#sample-dialog');d.returnValue='';d.showModal();});
 $('#sample-dialog').addEventListener('close',()=>{if($('#sample-dialog').returnValue==='confirm')notify('confirmed');$('#open-dialog').focus();});
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(VERSION);notify('copied');}catch{notify('copyFailed');}});
 $('#sample-range').addEventListener('input',e=>$('#quantity-output').textContent=e.target.value);
 $('#sample-name').addEventListener('input',()=>{if($('#sample-name').value.trim()){$('#name-error').hidden=true;$('#sample-name').removeAttribute('aria-invalid');}});
 $('#sample-form').addEventListener('submit',e=>{e.preventDefault();const x=$('#sample-name');if(!x.value.trim()){$('#name-error').textContent=t('required');$('#name-error').hidden=false;x.setAttribute('aria-invalid','true');x.focus();return;}samples.push({name:x.value.trim(),quantity:Number($('#sample-range').value)});$('#form-status').textContent=t('saved')+' ('+samples.length+')';});
-renderLanguage();
-setTheme();
-const syncThemeButton = bindThemeButton($('#topbar-theme'), $('#theme'), t);
-$('#language').addEventListener('change', syncThemeButton);
-window.addEventListener('languagechange', syncThemeButton);
+state.applyLanguage();

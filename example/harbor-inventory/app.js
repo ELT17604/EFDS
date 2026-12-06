@@ -201,15 +201,9 @@ function render(){
  if(!$('#error').hidden)$('#error').textContent=state.t('invalid');
  if($('#editor').open)$('#editor-title').textContent=state.t(editing?'edit':'add');
 }
-// Skip navigation must preserve the selected hash route.
-$('.skip').addEventListener('click', event => {
- event.preventDefault();
- $('#main').focus();
-});
-function route(focus=false){const page=['overview','inventory','settings'].includes(location.hash.slice(1))?location.hash.slice(1):'overview';for(const k of ['overview','inventory','settings'])$('#'+k).hidden=k!==page;$$('[data-page]').forEach(a=>{if(a.dataset.page===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(focus)$('#main').focus({preventScroll:true})}
 function openEditor(x,button){editing=x?.id??null;trigger=button;const form=$('#form');form.reset();form.elements.name.value=x?name(x):'';form.elements.quantity.value=x?.quantity??0;form.elements.minimum.value=x?.minimum??0;$('#editor-title').textContent=state.t(editing?'edit':'add');$('#error').hidden=true;$$('#form input').forEach(i=>{i.removeAttribute('aria-invalid');i.removeAttribute('aria-describedby')});$('#editor').showModal();form.elements.name.focus()}
 $('#add').addEventListener('click',e=>openEditor(null,e.currentTarget));$('#cancel').addEventListener('click',()=>$('#editor').close());$('#editor').addEventListener('close',()=>{const replacement=[...document.querySelectorAll('#rows button')].find(button=>button.dataset.itemId===editing);
  (trigger?.isConnected?trigger:replacement??$('#add')).focus()});
 $('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget.elements,n=f.name.value.trim(),q=f.quantity.valueAsNumber,m=f.minimum.valueAsNumber;const bad=[!n?f.name:null,!validNumber(q)?f.quantity:null,!validNumber(m)?f.minimum:null].filter(Boolean);if(bad.length){$('#error').hidden=false;$('#error').textContent=state.t('invalid');for(const x of bad){x.setAttribute('aria-invalid','true');x.setAttribute('aria-describedby','error')}bad[0].focus();return}const entry={id:editing??(crypto.randomUUID?.()??String(Date.now())),name:n,quantity:q,minimum:m};items=editing?items.map(x=>x.id===editing?entry:x):[...items,entry];const persisted=write(KEY,JSON.stringify(items));$('#editor').close();render();$('#message').textContent=state.t(persisted?'saved':'storageError')});
-$('#form').addEventListener('input',e=>{e.target.removeAttribute('aria-invalid');e.target.removeAttribute('aria-describedby')});$('#search').addEventListener('input',render);$('#filter').addEventListener('change',render);$$('[data-sort]').forEach(b=>b.addEventListener('click',()=>{ascending=sort===b.dataset.sort?!ascending:true;sort=b.dataset.sort;render()}));window.addEventListener('hashchange',()=>route(true));state.applyLanguage();route();
+$('#form').addEventListener('input',e=>{e.target.removeAttribute('aria-invalid');e.target.removeAttribute('aria-describedby')});$('#search').addEventListener('input',render);$('#filter').addEventListener('change',render);$$('[data-sort]').forEach(b=>b.addEventListener('click',()=>{ascending=sort===b.dataset.sort?!ascending:true;sort=b.dataset.sort;render()}));state.applyLanguage();
 

@@ -21,8 +21,53 @@
   --efds-status-error-on-container: #f0a4ad;
 }
 
-body { display: flex; min-height: 100vh; flex-direction: column; padding-bottom: 0; }
-.topbar { flex-wrap: wrap; gap: 10px; padding-block: 8px; }
+.reference-app .main-column { margin-inline-start: 0; min-height: 100dvh; }
+.reference-app .topbar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px 20px;
+  padding-block: 9px;
+}
+.reference-app.single-view .topbar, .reference-app.inventory-view .topbar { grid-template-columns: minmax(0, 1fr) auto; }
+.reference-app.single-view .topbar-actions { grid-column: 2; }
+.reference-app.inventory-view .reference-nav { justify-content: end; }
+.reference-app .brand { padding: 0; min-width: 0; }
+.reference-app .brand-copy { display: flex; }
+.reference-app .topbar-actions { grid-column: 3; grid-row: 1; justify-self: end; }
+.reference-app .topbar .language-select { max-width: 110px; }
+.reference-nav {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.reference-nav .nav-item { flex: none; gap: 7px; width: auto; min-height: 44px; margin: 0; padding: 0 12px; font-size: 12px; white-space: nowrap; text-decoration: none; }
+.reference-nav .nav-item span { display: inline; }
+.reference-app a.button { text-decoration: none; }
+.reference-app .settings-select { flex: 0 1 210px; min-height: 44px; }
+.reference-app .segmented button { min-height: 38px; font-size: 12px; }
+.reference-app .about-mark { object-fit: contain; }
+.reference-app :is(.main-content, [data-route], #workspace, #components) { scroll-margin-block-start: 130px; }
+.reference-app [data-route] h1:focus { outline: none; }
+.reference-app a:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+@media (max-width: 700px) {
+  .reference-app { padding-bottom: 0; }
+  .reference-app :is(.main-content, [data-route], #workspace, #components) { scroll-margin-block-start: 200px; }
+  .reference-app .topbar { grid-template-columns: minmax(0, 1fr) auto; }
+  .reference-app .topbar-actions { grid-column: 2; }
+  .reference-app .topbar .language-select { max-width: 108px; padding-inline-end: 7px; }
+  .reference-nav { grid-column: 1 / -1; grid-row: 2; justify-content: start; }
+  .reference-app.inventory-view .reference-nav { justify-content: start; }
+  .reference-nav .nav-item { padding-inline: 8px; }
+  .reference-nav .nav-item svg { width: 15px; height: 15px; flex-basis: 15px; }
+}
+@media (max-width: 600px) {
+  .reference-app .settings-select { flex: auto; }
+}
+
 .grid .metric-card:last-child { grid-column: auto; }
 .brand-mark { flex: none; }
 a { color: var(--primary); }
