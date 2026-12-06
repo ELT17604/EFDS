@@ -1,7 +1,11 @@
 # Linen Text
 
-EFDS 1.0.2-fix1 reference candidate, small single-purpose text statistics utility; processes text locally.
+A small text statistics tool. All text is processed locally.
 
-Run `python3 -m http.server 4173` at repository root and open http://localhost:4173/example/linen-text/. No build or external runtime dependency. Four locales, system/light/dark, the shared Morrow palette and component styles. Not an approved golden baseline. See PROJECT_DESIGN_PROFILE.json and QUALITY_REPORT.md.
+Linen uses the shared Morrow styles, supports four languages and follows system, light or dark appearance settings. Language and appearance can be changed in the toolbar or Settings.
 
-Linen opens directly into the text workspace. Use the toolbar for appearance and language or open the settings page for explicit choices.
+## Run locally
+
+From the repository root, run `python3 -m http.server 4173` and open [Linen Text](http://localhost:4173/example/linen-text/). No build or external runtime is required.
+
+EFDS 1.0.2-fix1 reference candidate; not yet an approved baseline. See the [project profile](PROJECT_DESIGN_PROFILE.json) and [quality report](QUALITY_REPORT.md).

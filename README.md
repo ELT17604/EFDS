@@ -1,37 +1,52 @@
-# ELT Forma Design System (EFDS)
+# ELT Forma Design System
 
 Form · Order · Timeless · Universal
 
-**当前工程修订：v1.0.2-fix1（review candidate）**
+EFDS（ELT 形序设计系统）是 ELT Group 的跨平台 UI 设计规范，为不同产品提供共同的视觉语言和交互原则，同时保留各自的品牌特色。
 
-跨平台、面向人类和 AI Agent 的 UI 设计规范。统一设计基因而非统一模板；Morrow Studio 是新界面的默认样式，Graphite 中性石墨为备选，四组深浅主题均保留。原版 Morrow Studio 是所有者认可的优先审美参考：温润编辑式排版、自然有色表面、低调精致的构图。绿色、蓝色深色基底均可使用，不以色相判定合规。已认可的视觉身份不得被通用色板自动覆盖。
+适用于 Web、PWA、Apple 平台、Android、Windows 和 Linux，供设计师、开发者及 AI Agent 使用。
 
-## 从这里开始
+当前版本：`v1.0.2-fix1`（审阅候选）
 
-- [权威规范正文](specification/EFDS.md)（完整中文规范，唯一事实来源）
-- [AI Agent 入口](AGENTS.md) / [Master Prompt](agents/MASTER_PROMPT.md) / [无上下文接入流程](agents/ONBOARDING.md)
-- [机器可读 Manifest](efds.manifest.json) / [Tokens](tokens/README.md) / [Project Profile](templates/PROJECT_DESIGN_PROFILE.json)
-- [平台映射](platforms/README.md) / [设计范式与反例](patterns/README.md) / [Morrow Studio](example/morrow-studio/README.md) / [Component Gallery](example/gallery/README.md)
-- [验收体系](compliance/README.md) / [治理](GOVERNANCE.md) / [变更记录](CHANGELOG.md)
+## 文档
 
-## 规模参考
+- [设计规范](specification/EFDS.md)：完整规范，以此为准。
+- [项目接入](agents/ONBOARDING.md) · [Agent 指南](AGENTS.md) · [Master Prompt](agents/MASTER_PROMPT.md)
+- [Design Tokens](tokens/README.md) · [Manifest](efds.manifest.json) · [项目配置](templates/PROJECT_DESIGN_PROFILE.json)
+- [平台适配](platforms/README.md) · [设计范式](patterns/README.md)
+- [质量验收](compliance/README.md) · [版本治理](GOVERNANCE.md) · [更新记录](CHANGELOG.md)
 
-- [Linen Text](example/linen-text/README.md)：小型工具。
-- [Harbor Inventory](example/harbor-inventory/README.md)：中型数据管理。
-- [Morrow Studio](example/morrow-studio/README.md)：已认可的大型工作空间视觉范式。
+## 示例
 
-前两者为待审阅参考，不代表已通过完整验收。详见正文 §3.4.1。按固定版本复现布局、主题和组件时，使用 [Morrow Web 复现步骤](specification/EFDS.md#efds-morrow-web)。
+| 项目 | 用途 |
+| --- | --- |
+| [Linen Text](example/linen-text/README.md) | 小型文本工具 |
+| [Harbor Inventory](example/harbor-inventory/README.md) | 中型库存管理 |
+| [Morrow Studio](example/morrow-studio/README.md) | 大型工作空间，默认视觉参考 |
+| [Component Gallery](example/gallery/README.md) | 交互组件展示 |
 
-## 验证与使用
+Morrow Studio 为已认可的视觉参考，Graphite 为中性备选。其余示例仍待完整验收。复现参考界面请见[规范中的操作说明](specification/EFDS.md#efds-morrow-web)。
+
+## 本地预览
+
+在仓库根目录运行：
+
+```sh
+python3 -m http.server 4173
+```
+
+访问 [Morrow Studio](http://localhost:4173/example/morrow-studio/) 或 [Component Gallery](http://localhost:4173/example/gallery/)。
+
+## 检查与版本
 
 ```sh
 python3 scripts/generate.py --check
 python3 scripts/validate.py
 node --check example/morrow-studio/app.js
-python3 -m http.server 4173
 ```
-打开 http://localhost:4173/example/morrow-studio/。组件参考：打开 http://localhost:4173/example/gallery/。浏览器测试见 [tests/browser/README.md](tests/browser/README.md)。自动验证并非实际 UI 完整合规证明。私有仓库需授权读取；目标项目记录真实 commit，不以 main 作为不可变依赖。
 
-历史 v1.0.2 的 Markdown、HTML、PDF 可从 Git 提交 `5dbc292` 的归档目录恢复。当前导出使用 scripts/export.py；不手工维护第二份正文。
+浏览器测试见[测试说明](tests/browser/README.md)。自动检查不能替代实际界面验收。项目接入时应固定 Git commit，而非直接依赖 main。
+
+当前文档由 `scripts/export.py` 导出。历史 v1.0.2 文档可在提交 `5dbc292` 中找到。
 
 © 2026 ELT Group

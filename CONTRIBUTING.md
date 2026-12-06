@@ -1,3 +1,9 @@
 # Contributing
 
-Read AGENTS.md and GOVERNANCE.md. Run python3 scripts/validate.py; for example JavaScript also run node --check example/morrow-studio/app.js. Browser tests: see tests/browser/README.md. Include changes, scope, actual evidence, and deviations in PR. New rules go in canonical spec; generated derivatives must agree. No placeholder files, fabricated tests, or unrelated architecture changes.
+Read [AGENTS.md](AGENTS.md) and [GOVERNANCE.md](GOVERNANCE.md) before making changes.
+
+Edit design rules in the [specification](specification/EFDS.md) and keep generated files in sync. Keep changes focused; do not introduce placeholder files or unrelated architecture changes.
+
+Run `python3 scripts/validate.py`. For changes to example JavaScript, also run the relevant `node --check` (for Morrow Studio, `node --check example/morrow-studio/app.js`). See the [browser test guide](tests/browser/README.md).
+
+In your pull request, describe the changes, scope, actual test results and any deviations. Report untested items as such.
