@@ -81,8 +81,11 @@ def check_interactions(page, language, system_theme):
     expect(page.locator("#project-name:invalid")).to_be_visible()
     page.locator("#project-name").fill("EFDS smoke project")
     page.locator("#project-client").fill("Test")
-    page.locator("#project-due").fill("2027-01-01")
-    page.locator("#project-form button[type=submit]").click()
+    due = page.locator("#project-due")
+    due.fill("2027-01-01")
+    expect(due).to_have_value("2027-01-01")
+    page.locator("#project-client").press("Enter")
+    expect(page.locator("#project-dialog")).not_to_be_visible()
     expect(page.get_by_text("EFDS smoke project", exact=True)).to_be_visible()
     expect(page.locator(".nav-count")).to_have_text("7")
     navigation(page, "overview").click()
@@ -96,6 +99,7 @@ with sync_playwright() as p:
         for theme in ("light", "dark"):
             ctx = browser.new_context(locale=locale, color_scheme=theme, reduced_motion="reduce")
             page = ctx.new_page()
+            page.clock.set_fixed_time("2026-12-06T12:00:00Z")
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(URL)
