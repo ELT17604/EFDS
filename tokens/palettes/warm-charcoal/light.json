@@ -18,7 +18,7 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          1,
+          1.0,
           0.9921568627450981,
           0.9803921568627451
         ],
@@ -109,9 +109,9 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          1,
-          1,
-          1
+          1.0,
+          1.0,
+          1.0
         ],
         "alpha": 1,
         "hex": "#FFFFFF"

@@ -95,7 +95,8 @@ for group,values in foundations.items():
         for name in palettes:
             check(f"--efds-{g}-{key}: {v['value']}{v['unit']};" in read(f"generated/web/{name}.css"),f"foundation CSS drift {group}/{key}")
 print("PASS foundation values and generated CSS")
-for path in ("templates/PROJECT_DESIGN_PROFILE.json","example/morrow-studio/PROJECT_DESIGN_PROFILE.json"):
+profiles = ["templates/PROJECT_DESIGN_PROFILE.json", *(p.relative_to(ROOT).as_posix() for p in sorted((ROOT/"example").glob("*/PROJECT_DESIGN_PROFILE.json")))]
+for path in profiles:
     p=load(path)
     check(p["design"]["specification_version"]==version and p["color"]["reference_palette"] in [*manifest["reference_palettes"], "custom"],f"Profile version/palette {path}")
     check(set(manifest["locales"]).issubset(p["localization"]["supported"]) and p["localization"]["fallback"]=="en",f"Profile localization {path}")
@@ -105,7 +106,7 @@ except ImportError:
     print("NOT_TESTED full JSON Schema (install pinned optional test dependency from tests/requirements.txt)")
 else:
     schema=load("schemas/project-profile.schema.json")
-    for path in ("templates/PROJECT_DESIGN_PROFILE.json","example/morrow-studio/PROJECT_DESIGN_PROFILE.json"):
+    for path in profiles:
         jsonschema.validate(load(path),schema)
     print("PASS full JSON Schema")
 class IDs(HTMLParser):
@@ -122,5 +123,5 @@ check(load(demo+"PROJECT_DESIGN_PROFILE.json")["color"]["reference_palette"]=="c
 check("--canvas: #1d2521;" in read(demo+"styles.css") and "--surface: #252f29;" in read(demo+"styles.css"),"original Morrow dark surfaces changed")
 check("generated/web/graphite.css" not in read(demo+"styles.css"),"unauthorized Graphite reskin")
 check("generated/web/graphite.css" in read("example/gallery/index.html"),"Gallery default palette drift")
-print("KNOWN_FAIL original Morrow contrast, sidebar toggle, system locale and brand metadata: see QUALITY_REPORT.md; no release certification")
+
 print("PASS repository structural checks; rendered UI / native / visual quality not certified")

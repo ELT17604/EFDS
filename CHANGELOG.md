@@ -11,4 +11,4 @@
 
 ## 1.0.2
 
-See canonical history and archive/v1.0.2/EFDS.md.
+Historical artifacts can be recovered from commit 5dbc292.

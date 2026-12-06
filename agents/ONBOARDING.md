@@ -11,5 +11,5 @@
 
 ```json
 {"repository":"https://github.com/ELT17604/EFDS","version":"1.0.2-fix1","commit":"REPLACE_WITH_RESOLVED_COMMIT","profile":"PROJECT_DESIGN_PROFILE.json"}
-````
+```
 This is a template, not a valid actual lock. Resolve the SHA and use the same revision for all files. Do not embed access tokens or send private content to unauthorized services.

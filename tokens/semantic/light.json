@@ -19,9 +19,9 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            1,
-            1,
-            1
+            1.0,
+            1.0,
+            1.0
           ],
           "alpha": 1,
           "hex": "#FFFFFF"
@@ -86,9 +86,9 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            1,
-            1,
-            1
+            1.0,
+            1.0,
+            1.0
           ],
           "alpha": 1,
           "hex": "#FFFFFF"
@@ -153,9 +153,9 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            1,
-            1,
-            1
+            1.0,
+            1.0,
+            1.0
           ],
           "alpha": 1,
           "hex": "#FFFFFF"
@@ -220,9 +220,9 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            1,
-            1,
-            1
+            1.0,
+            1.0,
+            1.0
           ],
           "alpha": 1,
           "hex": "#FFFFFF"

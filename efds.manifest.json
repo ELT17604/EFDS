@@ -46,7 +46,6 @@
   "coverage": "compliance/coverage.json",
   "validation": "python3 scripts/validate.py",
   "example": "example/morrow-studio/",
-  "historical_artifacts": "archive/v1.0.2/",
   "revision": "resolve actual Git commit externally; no self-referential guessed hash",
   "gallery": "example/gallery/",
   "source_index": "compliance/source-index.json",
@@ -60,7 +59,7 @@
     "baseline_commit": "af40702f4082a23d9f295edbd1a9b29e284870071d90a03c9c002bcc2910885f",
     "status": "owner-approved aesthetic; engineering checks pending"
   },
-  "palette_policy": "Graphite is a generic starting point only; do not overwrite approved project identity. Tinted green/blue foundations allowed under §5.4.",
+  "palette_policy": "Graphite is a generic starting point only; do not overwrite approved project identity. Tinted green/blue foundations allowed under 搂5.4.",
   "reference_projects": [
     {
       "path": "example/linen-text/",
