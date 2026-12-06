@@ -10,21 +10,29 @@ jobs:
   static:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
+      - &checkout
+        name: Check out the event commit (SHA-256)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init --object-format=sha256
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          git -c "http.extraHeader=Authorization: Basic $auth" -c protocol.version=2 \
+            fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - run: python3 -m venv .venv
       - run: .venv/bin/pip install jsonschema==4.23.0
       - run: .venv/bin/python scripts/validate.py
-      - run: node --check example/morrow-studio/app.js && node --check example/gallery/app.js
+      - run: git ls-files -z '*.js' | xargs -0 -r -n1 node --experimental-default-type=module --check
       - run: .venv/bin/python scripts/generate.py --check
-      - run: python3 -m py_compile scripts/validate.py scripts/export.py tests/browser/smoke.py
+      - run: python3 -m py_compile scripts/validate.py scripts/export.py tests/browser/*.py
   browser:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
+      - *checkout
       - run: python3 -m venv .venv
       - run: .venv/bin/pip install -r tests/requirements.txt
       - run: .venv/bin/python -m playwright install --with-deps chromium
@@ -33,6 +41,7 @@ jobs:
           trap 'kill $! 2>/dev/null || true' EXIT
           for i in $(seq 1 20); do curl --fail --silent http://127.0.0.1:4173/VERSION && break; sleep 1; done
           .venv/bin/python tests/browser/smoke.py
+      - run: .venv/bin/python tests/browser/candidates.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
