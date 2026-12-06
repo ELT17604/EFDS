@@ -26,7 +26,7 @@ jobs:
       - run: python3 -m venv .venv
       - run: .venv/bin/pip install jsonschema==4.23.0
       - run: .venv/bin/python scripts/validate.py
-      - run: git ls-files -z '*.js' | xargs -0 -r -n1 node --experimental-default-type=module --check
+      - run: git ls-files -z '*.js' | xargs -0 -r -n1 node --check
       - run: .venv/bin/python scripts/generate.py --check
       - run: python3 -m py_compile scripts/validate.py scripts/export.py tests/browser/*.py
   browser:
