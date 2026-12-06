@@ -1,0 +1,153 @@
+{
+  "source": "specification/EFDS.md",
+  "kind": "non-normative machine-readable reference ranges; platform native APIs win",
+  "typography": {
+    "headingLineHeight": [
+      1.15,
+      1.3
+    ],
+    "bodyLineHeight": [
+      1.5,
+      1.65
+    ]
+  },
+  "layout": {
+    "articleCh": [
+      65,
+      75
+    ],
+    "technicalCh": [
+      72,
+      88
+    ],
+    "cjkEm": [
+      30,
+      45
+    ],
+    "formPx": [
+      480,
+      640
+    ],
+    "settingsPx": [
+      640,
+      880
+    ],
+    "webInitialBreakpointsPx": [
+      600,
+      840
+    ],
+    "androidWindowWidthsDp": [
+      600,
+      840,
+      1200,
+      1600
+    ],
+    "sidebarExpandedPx": [
+      240,
+      280
+    ],
+    "sidebarCompactPx": [
+      72,
+      80
+    ]
+  },
+  "button": {
+    "compact": {
+      "height": [
+        36,
+        40
+      ],
+      "paddingX": 12,
+      "gap": 8
+    },
+    "standard": {
+      "height": [
+        40,
+        48
+      ],
+      "paddingX": 16,
+      "gap": 8
+    },
+    "prominent": {
+      "height": [
+        48,
+        52
+      ],
+      "paddingX": 20,
+      "gap": 8
+    }
+  },
+  "input": {
+    "height": [
+      44,
+      48
+    ]
+  },
+  "touch": {
+    "webPreferred": 44,
+    "iosPreferred": 44,
+    "androidPreferred": 48
+  },
+  "elevation": [
+    {
+      "level": "E0",
+      "y": 0,
+      "blur": 0,
+      "light": 0,
+      "dark": 0
+    },
+    {
+      "level": "E1",
+      "y": 1,
+      "blur": 4,
+      "light": 0.06,
+      "dark": 0.12
+    },
+    {
+      "level": "E2",
+      "y": 2,
+      "blur": 10,
+      "light": 0.08,
+      "dark": 0.18
+    },
+    {
+      "level": "E3",
+      "y": 4,
+      "blur": 16,
+      "light": 0.12,
+      "dark": 0.24
+    },
+    {
+      "level": "E4",
+      "y": 8,
+      "blur": 28,
+      "light": 0.14,
+      "dark": 0.28
+    },
+    {
+      "level": "E5",
+      "y": 12,
+      "blur": 40,
+      "light": 0.18,
+      "dark": 0.32
+    }
+  ],
+  "glass": {
+    "blurPx": [
+      8,
+      20
+    ],
+    "opacity": [
+      0.8,
+      0.94
+    ],
+    "fallback": "opaque surface"
+  },
+  "state": {
+    "hoverOpacity": 0.06,
+    "pressedOpacity": 0.1,
+    "disabledForegroundMix": 0.38,
+    "focusWidthPx": 2,
+    "focusOffsetPx": 2
+  }
+}

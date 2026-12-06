@@ -1,0 +1,48 @@
+{
+  "project": {
+    "name": "Example",
+    "version": "0.1.0"
+  },
+  "design": {
+    "foundation": "EFDS",
+    "specification_version": "1.0.2-fix1",
+    "shell": "minimal",
+    "density": "adaptive"
+  },
+  "engineering": {
+    "mode": "lightweight",
+    "test_tier": "S"
+  },
+  "supported_platforms": [
+    "web"
+  ],
+  "color": {
+    "reference_palette": "graphite",
+    "surface_exception": null
+  },
+  "theme": {
+    "default": "system",
+    "light": "enabled",
+    "dark": "enabled"
+  },
+  "typography": {
+    "style": "mixed-editorial",
+    "ui": "system-sans",
+    "display": "serif"
+  },
+  "icons": {
+    "library": "material-symbols"
+  },
+  "localization": {
+    "supported": [
+      "zh-CN",
+      "en",
+      "ja",
+      "sv"
+    ],
+    "fallback": "en"
+  },
+  "accessibility_targets": {
+    "web": "WCAG-2.2-AA"
+  }
+}

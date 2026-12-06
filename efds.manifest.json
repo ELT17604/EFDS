@@ -1,0 +1,51 @@
+{
+  "name": "ELT Forma Design System",
+  "version": "1.0.2-fix1",
+  "status": "review-candidate",
+  "canonical_specification": "specification/EFDS.md",
+  "agent_entrypoint": "AGENTS.md",
+  "required_reading": [
+    "specification/EFDS.md",
+    "agents/ONBOARDING.md",
+    "tokens/README.md",
+    "platforms/README.md",
+    "compliance/README.md"
+  ],
+  "preferred_palette": "graphite",
+  "reference_palettes": [
+    "graphite",
+    "warm-charcoal",
+    "cool-slate",
+    "soft-obsidian"
+  ],
+  "supported_platforms": [
+    "web",
+    "pwa",
+    "ios",
+    "ipados",
+    "macos",
+    "android",
+    "windows",
+    "linux"
+  ],
+  "locales": [
+    "zh-CN",
+    "en",
+    "ja",
+    "sv"
+  ],
+  "fallback_locale": "en",
+  "theme_modes": [
+    "system",
+    "light",
+    "dark"
+  ],
+  "profile_schema": "schemas/project-profile.schema.json",
+  "profile_template": "templates/PROJECT_DESIGN_PROFILE.json",
+  "tokens": "tokens/",
+  "coverage": "compliance/coverage.json",
+  "validation": "python3 scripts/validate.py",
+  "example": "example/morrow-studio/",
+  "historical_artifacts": "archive/v1.0.2/",
+  "revision": "resolve actual Git commit externally; no self-referential guessed hash"
+}

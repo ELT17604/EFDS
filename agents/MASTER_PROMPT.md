@@ -1,0 +1,3 @@
+# Master Prompt
+
+Implement or audit the requested UI using EFDS 1.0.2-fix1. First obtain the actual pinned repository or authorized bundle, read AGENTS.md, efds.manifest.json, the full canonical specification and the target Project Design Profile. Follow §21 workflow and §22 quality gates; use the relevant platform guide and tokens. Prefer Graphite only when no approved project palette exists. Preserve business behavior, scope, native platform semantics and independent project identity. If files or evidence are unavailable, report this rather than inventing compliance. All detailed rules and conflict resolution live in specification/EFDS.md. Return the decision record, changed files and real test evidence. Do not publish without authorization.

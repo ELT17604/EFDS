@@ -1,0 +1,1 @@
+Read root AGENTS.md, efds.manifest.json and specification/EFDS.md before modifying UI. Apply the target Profile and report actual verification evidence. The canonical specification overrides examples.

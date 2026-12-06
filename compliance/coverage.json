@@ -1,0 +1,240 @@
+{
+  "version": "1.0.2-fix1",
+  "scope": "section-level index; not automated compliance",
+  "sections": [
+    {
+      "id": "EFDS-01",
+      "source": "specification/EFDS.md#efds-01",
+      "title": "规范目的与适用范围",
+      "verification": [
+        "manual",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-02",
+      "source": "specification/EFDS.md#efds-02",
+      "title": "规范用语与优先级",
+      "verification": [
+        "manual",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-03",
+      "source": "specification/EFDS.md#efds-03",
+      "title": "全局设计哲学与视觉身份",
+      "verification": [
+        "visual",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-04",
+      "source": "specification/EFDS.md#efds-04",
+      "title": "平台策略与设计原则",
+      "verification": [
+        "platform",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-05",
+      "source": "specification/EFDS.md#efds-05",
+      "title": "主题、色彩与 Design Tokens",
+      "verification": [
+        "tokens",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-06",
+      "source": "specification/EFDS.md#efds-06",
+      "title": "字体与排版",
+      "verification": [
+        "visual",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-07",
+      "source": "specification/EFDS.md#efds-07",
+      "title": "布局、间距与响应式设计",
+      "verification": [
+        "visual",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-08",
+      "source": "specification/EFDS.md#efds-08",
+      "title": "形状、表面、阴影与材质",
+      "verification": [
+        "visual",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-09",
+      "source": "specification/EFDS.md#efds-09",
+      "title": "图标、Logo 与视觉资产",
+      "verification": [
+        "assets",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-10",
+      "source": "specification/EFDS.md#efds-10",
+      "title": "导航与信息架构",
+      "verification": [
+        "behavior",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-11",
+      "source": "specification/EFDS.md#efds-11",
+      "title": "基础组件规范",
+      "verification": [
+        "behavior",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-12",
+      "source": "specification/EFDS.md#efds-12",
+      "title": "表单与输入体验",
+      "verification": [
+        "behavior",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-13",
+      "source": "specification/EFDS.md#efds-13",
+      "title": "内容、Markdown 与阅读体验",
+      "verification": [
+        "security",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-14",
+      "source": "specification/EFDS.md#efds-14",
+      "title": "数据可视化",
+      "verification": [
+        "visual",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-15",
+      "source": "specification/EFDS.md#efds-15",
+      "title": "动效、触觉与声音",
+      "verification": [
+        "behavior",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-16",
+      "source": "specification/EFDS.md#efds-16",
+      "title": "国际化与本地化",
+      "verification": [
+        "behavior",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-17",
+      "source": "specification/EFDS.md#efds-17",
+      "title": "无障碍设计",
+      "verification": [
+        "accessibility",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-18",
+      "source": "specification/EFDS.md#efds-18",
+      "title": "品牌表达、页脚、关于与版本分发",
+      "verification": [
+        "manual",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-19",
+      "source": "specification/EFDS.md#efds-19",
+      "title": "Design Token 工程架构",
+      "verification": [
+        "tokens",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-20",
+      "source": "specification/EFDS.md#efds-20",
+      "title": "Project Design Profile",
+      "verification": [
+        "schema",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-21",
+      "source": "specification/EFDS.md#efds-21",
+      "title": "AI Agent 工程执行规范",
+      "verification": [
+        "manual",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-22",
+      "source": "specification/EFDS.md#efds-22",
+      "title": "质量保障与自动化验收",
+      "verification": [
+        "test",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-23",
+      "source": "specification/EFDS.md#efds-23",
+      "title": "规范治理、版本管理与变更控制",
+      "verification": [
+        "manual",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-24",
+      "source": "specification/EFDS.md#efds-24",
+      "title": "项目初始化与交付清单",
+      "verification": [
+        "manual",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-25",
+      "source": "specification/EFDS.md#efds-25",
+      "title": "可直接复用的 AI Agent Master Prompt",
+      "verification": [
+        "manual",
+        "manual-review"
+      ]
+    },
+    {
+      "id": "EFDS-26",
+      "source": "specification/EFDS.md#efds-26",
+      "title": "官方参考资料",
+      "verification": [
+        "manual",
+        "manual-review"
+      ]
+    }
+  ]
+}
