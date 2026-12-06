@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f5f5ef" />
-  <meta name="description" content="Morrow Studio — a calm workspace for creative teams." />
+  <meta name="theme-color" content="#F7F7F8" />
+  <meta name="description" content="Morrow Studio — EFDS reference workspace demo." />
   <title>Morrow Studio — 工作空间</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
@@ -12,19 +12,14 @@
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skipToContent">跳到主要内容</a>
   <div class="app-shell">
-    <aside class="sidebar" aria-label="主导航" data-i18n-aria="mainNavigation">
-      <a class="brand" href="#main-content" aria-label="Morrow Studio 首页">
+    <aside class="sidebar" id="desktop-sidebar" aria-label="主导航" data-i18n-aria="mainNavigation">
+      <a class="brand" href="#main-content" aria-label="Morrow Studio">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 40 40" fill="none"><path d="M7 29V11L20 23L33 11V29" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 29V20.5M27 29V20.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
         </span>
-        <span class="brand-copy"><strong>Morrow</strong><small>STUDIO WORKSPACE</small></span>
+        <span class="brand-copy"><strong>Morrow Studio</strong></span>
       </a>
 
-      <div class="workspace-switcher">
-        <span class="workspace-avatar">M</span>
-        <span class="workspace-name"><strong>Morrow Creative</strong><small>个人工作区</small></span>
-        <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
-      </div>
 
       <p class="nav-label" data-i18n="workspace">工作空间</p>
       <nav class="primary-nav">
@@ -34,7 +29,7 @@
         </button>
         <button class="nav-item" data-view="projects">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l2 2h9v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 7.5v-2a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v2"/></svg>
-          <span data-i18n="projects">项目</span><span class="nav-count">6</span>
+          <span data-i18n="projects">项目</span>
         </button>
         <button class="nav-item" data-view="activity">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.5V5.5M4 18.5h16"/><path d="m7 14 3-3 3 2 5-6"/><path d="M15 7h3v3"/></svg>
@@ -43,48 +38,29 @@
       </nav>
 
       <div class="sidebar-bottom">
-        <div class="sidebar-note">
-          <span class="note-mark" aria-hidden="true">✳</span>
-          <div><strong data-i18n="smallNoteTitle">留一点空间</strong><p data-i18n="smallNoteText">好想法需要时间生长。</p></div>
-        </div>
         <button class="nav-item settings-link" data-view="settings">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.2.9-1.2 2.1-1.4-.6a8 8 0 0 1-1.7 1l-.2 1.5h-2.4l-.2-1.5a8 8 0 0 1-1.7-1l-1.4.6-1.2-2.1 1.2-.9a7 7 0 0 1 0-2l-1.2-.9 1.2-2.1 1.4.6a8 8 0 0 1 1.7-1l.2-1.5h2.4l.2 1.5a8 8 0 0 1 1.7 1l1.4-.6 1.2 2.1-1.2.9a7 7 0 0 1 0 2Z" transform="translate(-1 -1) scale(1.08)"/></svg>
           <span data-i18n="settings">设置</span>
         </button>
-        <div class="sidebar-profile">
-          <span class="profile-avatar">AL</span>
-          <span class="profile-copy"><strong>Alex Lin</strong><small data-i18n="studioLead">Studio lead</small></span>
-          <button class="icon-button profile-menu" aria-label="个人菜单" title="个人菜单" data-i18n-aria="profileMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
-        </div>
       </div>
     </aside>
 
     <div class="main-column">
       <header class="topbar">
-        <div class="breadcrumbs"><span>Morrow</span><span class="crumb-divider">/</span><strong id="breadcrumb-current">概览</strong></div>
+        <div class="topbar-leading"><button id="sidebar-toggle" type="button" class="icon-button sidebar-toggle" aria-controls="desktop-sidebar" aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m7-12-4 4 4 4"/></svg></button><div class="breadcrumbs"><span>Morrow</span><span class="crumb-divider">/</span><strong id="breadcrumb-current">概览</strong></div></div>
         <div class="topbar-actions">
           <label class="search-box" for="global-search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
-            <input id="global-search" type="search" placeholder="搜索项目…" data-i18n-placeholder="searchPlaceholder" autocomplete="off" />
-            <kbd>⌘ K</kbd>
+            <input aria-label="Search projects" data-i18n-aria="searchPlaceholder" id="global-search" type="search" placeholder="搜索项目…" data-i18n-placeholder="searchPlaceholder" autocomplete="off" />
+            <kbd id="search-shortcut">Ctrl K</kbd>
           </label>
-          <label class="sr-only" for="language-select" data-i18n="language">语言</label>
-          <select id="language-select" class="language-select" aria-label="Language" data-i18n-aria="language">
-            <option value="zh-CN">中文</option><option value="en">EN</option><option value="ja">日本語</option><option value="sv">SV</option>
-          </select>
-          <button class="icon-button theme-toggle" id="theme-toggle" aria-label="切换主题" title="切换主题">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>
-          </button>
-          <button class="icon-button notification-button" id="notification-button" aria-label="查看通知" title="通知" data-i18n-aria="notificationTitle">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg><i></i>
-          </button>
         </div>
       </header>
 
       <main id="main-content" class="main-content" tabindex="-1">
-        <div id="view-root" aria-live="polite"></div>
+        <div id="view-root"></div>
       </main>
-      <footer class="app-footer"><span>©2026 ELT Group</span><span class="footer-dot">·</span><span>Morrow Studio <span class="version">v1.0.0</span></span></footer>
+      <footer class="app-footer"><span>© 2026 ELT Group</span><span class="footer-dot">·</span><span>Morrow Studio <span class="version" id="project-version"></span></span></footer>
     </div>
   </div>
 
@@ -95,9 +71,9 @@
     <button class="mobile-nav-item" data-view="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 13.5a7 7 0 0 0 0-3l1.5-1.1-1.5-2.6-1.8.7a7 7 0 0 0-2.6-1.5L14.3 4h-3l-.3 2a7 7 0 0 0-2.6 1.5l-1.8-.7-1.5 2.6 1.5 1.1a7 7 0 0 0 0 3l-1.5 1.1 1.5 2.6 1.8-.7a7 7 0 0 0 2.6 1.5l.3 2h3l.3-2a7 7 0 0 0 2.6-1.5l1.8.7 1.5-2.6Z"/></svg><span data-i18n="settings">设置</span></button>
   </nav>
 
-  <dialog id="project-dialog" class="dialog">
+  <dialog id="project-dialog" class="dialog" aria-labelledby="dialog-title">
     <form id="project-form" method="dialog" class="dialog-card">
-      <div class="dialog-heading"><div><p class="eyebrow" data-i18n="newProjectEyebrow">新建工作</p><h2 data-i18n="newProject">创建项目</h2></div><button type="button" class="icon-button" id="close-dialog" aria-label="关闭" data-i18n-aria="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <div class="dialog-heading"><div><h2 id="dialog-title" data-i18n="newProject">创建项目</h2></div><button type="button" class="icon-button" id="close-dialog" aria-label="关闭" data-i18n-aria="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
       <label class="field-label" for="project-name" data-i18n="projectName">项目名称</label>
       <input class="text-input" id="project-name" name="name" required maxlength="60" placeholder="例如：品牌视觉更新" data-i18n-placeholder="projectNamePlaceholder" />
       <div class="form-grid">
@@ -106,7 +82,7 @@
       </div>
       <label class="field-label" for="project-status" data-i18n="status">状态</label>
       <select class="text-input" id="project-status" name="status"><option value="progress" data-i18n="inProgress">进行中</option><option value="review" data-i18n="inReview">待确认</option><option value="planned" data-i18n="planned">计划中</option></select>
-      <div class="dialog-actions"><button type="button" class="button button-quiet" id="cancel-dialog" data-i18n="cancel">取消</button><button type="submit" class="button button-primary" data-i18n="createProject">创建项目</button></div>
+      <p id="form-error" role="alert" hidden></p><div class="dialog-actions"><button type="button" class="button button-quiet" id="cancel-dialog" data-i18n="cancel">取消</button><button type="submit" class="button button-primary" data-i18n="createProject">创建项目</button></div>
     </form>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>

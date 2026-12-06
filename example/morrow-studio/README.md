@@ -1,50 +1,5 @@
 # Morrow Studio
 
-A small, responsive demo workspace built to demonstrate **ELT Group Global UI Design System v1.0.0**.
+Graphite Web reference workspace for EFDS 1.0.2-fix1. Independent demo version 1.0.1. From repository root run `python3 -m http.server 4173`, open http://localhost:4173/example/morrow-studio/. Uses shared generated Graphite CSS, no runtime dependencies. Desktop sidebar expanded by default and collapsible; narrower windows adapt. Four locales, System/Light/Dark and system locale fallback, Settings with About last. Sample data is fictional; creating a project modifies an in-memory list and resets on reload. No real account/notifications/backend. See PROJECT_DESIGN_PROFILE.json and QUALITY_REPORT.md. Browser tests are maintained in tests/browser; status is evidence-based, not certified.
 
-## Run locally
-
-No build step or package installation is required.
-
-- Open `index.html` directly in a modern browser, or
-- Run a local static server:
-
-```bash
-python -m http.server 4173
-```
-
-Then visit `http://localhost:4173`.
-
-## Included interactions
-
-- Responsive desktop sidebar and mobile bottom navigation
-- Overview, Projects, Activity and Settings views
-- Project search and status filters
-- Create-project dialog with required-field validation
-- System / Light / Dark theme selection
-- Chinese, English, Japanese and Swedish interface language selection
-- Theme and language preferences saved in browser local storage
-- Reduced-motion support and keyboard-visible focus styles
-
-## Demo data
-
-The dashboard metrics, chart and activity feed are illustrative demo data. Creating a project changes the current in-memory list; the sample project list resets when the page is refreshed. No backend, account system or remote data service is connected.
-
-## Project files
-
-```text
-morrow-studio/
-├── index.html
-├── styles.css
-├── app.js
-├── README.md
-├── PROJECT_DESIGN_PROFILE.md
-└── assets/
-    └── mark.svg
-```
-
-## Version
-
-`1.0.0` · Demo / Stable presentation baseline
-
-©2026 ELT Group
+© 2026 ELT Group

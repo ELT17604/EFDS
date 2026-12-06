@@ -1,0 +1,65 @@
+{
+  "project": {
+    "name": "Morrow Studio",
+    "version": "1.0.1",
+    "status": "demo"
+  },
+  "design": {
+    "foundation": "EFDS",
+    "specification_version": "1.0.2-fix1",
+    "shell": "minimal",
+    "density": "adaptive",
+    "direction": "graphite-editorial"
+  },
+  "engineering": {
+    "mode": "lightweight",
+    "test_tier": "S"
+  },
+  "supported_platforms": [
+    "web"
+  ],
+  "color": {
+    "reference_palette": "graphite",
+    "surface_exception": null
+  },
+  "theme": {
+    "default": "system",
+    "light": "enabled",
+    "dark": "enabled"
+  },
+  "typography": {
+    "style": "mixed-editorial",
+    "ui": "system-ui",
+    "display": "Georgia + locale-aware serif fallback"
+  },
+  "icons": {
+    "library": "consistent local outlined SVG (legacy demo; Material Symbols audit pending)"
+  },
+  "localization": {
+    "supported": [
+      "zh-CN",
+      "en",
+      "ja",
+      "sv"
+    ],
+    "fallback": "en"
+  },
+  "accessibility_targets": {
+    "web": "WCAG-2.2-AA"
+  },
+  "navigation": {
+    "pattern": "responsive-sidebar-and-bottom-navigation",
+    "desktop_sidebar": {
+      "default": "expanded",
+      "collapsible": true
+    },
+    "breakpoints_css_px": [
+      600,
+      840
+    ]
+  },
+  "data": {
+    "mode": "illustrative",
+    "persistence": "in-memory projects; local preferences"
+  }
+}

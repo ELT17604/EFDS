@@ -1,29 +1,12 @@
-# Quality report
+# Quality report — review candidate
 
-Scope: Tier S demo project, based on ELT Group Global UI Design System v1.0.0.
+EFDS 1.0.2-fix1, Morrow Studio 1.0.1, Web Tier S. Source review identified legacy dark green surfaces, missing sidebar toggle, hardcoded language fallback and dead profile/notification affordances. This revision changes source to shared Graphite, explicit system locale and theme, manual desktop sidebar, accessible navigation labels, removes unsupported controls/decoration, adds dialog validation/focus and About metadata.
 
-## Checks executed
+| Check | Status | Evidence |
+|---|---|---|
+| Graphite source mapping | PASS (source inspection only) | styles.css imports generated/web/graphite.css; generated tokens are extracted from canonical §5.6.1 |
+| Browser interaction / viewport / four locale checks | NOT_TESTED | tests/browser/smoke.py; execute with real browser |
+| Formal rendered contrast / screen reader / human visual review | NOT_TESTED | §17, §22; requires real environment |
+| Core Web Vitals / platform-specific native checks | NOT_TESTED / NA | no measured field data; native platforms not targeted |
 
-- JavaScript syntax validation with `node --check`: passed.
-- HTML parsing with Python's standard `html.parser`: passed.
-- Duplicate HTML ID check: none found.
-- Label-to-control target check: all explicit label targets exist.
-- In-page fragment target check: all fragment links resolve.
-- Translation-key coverage: 123 keys are present in each of zh-CN, en, ja and sv.
-- External runtime dependencies: none. The project uses local HTML, CSS, JavaScript and SVG assets.
-
-## Not executed
-
-- Automated browser end-to-end tests.
-- Screenshot-based visual regression.
-- Formal WCAG contrast measurement and assistive-technology audit.
-- Core Web Vitals measurement.
-
-These checks require a dedicated browser test and accessibility environment. The project includes semantic landmarks, keyboard focus styles, reduced-motion handling, responsive breakpoints and descriptive control labels, but these do not replace a formal audit.
-
-## Known demo limitations
-
-- There is no backend, authentication or remote synchronization.
-- Newly created projects are held in memory and reset on refresh.
-- Dashboard metrics, activity entries and chart values are illustrative demo data.
-- Theme and language preferences are stored locally when browser storage is available; if storage is unavailable, the current session still works.
+No full compliance claim. Review actual CI evidence; demo data and in-memory persistence limitations are disclosed in README. No release until mandatory evidence and gates are satisfied.
