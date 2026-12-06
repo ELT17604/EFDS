@@ -1,6 +1,10 @@
+<p align="center"><img src="assets/brand/forma-icon-light.svg" width="100" alt="Forma Mark"></p>
+
 # ELT Forma Design System (EFDS)
 
 Form · Order · Timeless · Universal
+
+[Brand assets](assets/brand/README.md)
 
 **当前工程修订：v1.0.2-fix1（review candidate）**
 
