@@ -1,0 +1,15 @@
+# Context-free Agent conformance protocol
+
+Give a new Agent only a pinned EFDS revision, this task and a clean project. Do not include prior conversation. Record model/tool version, access method, prompt, Profile, commit, actual code/screenshots and clause-level verdict. No benchmark runs have been completed by this repository revision.
+
+| Task | Focus |
+|---|---|
+| File conversion tool | Minimal shell, accessible real input and result, theme/locale without extra nav |
+| Document reader | Editorial typography, safe Markdown, responsive reading width and TOC |
+| Workspace | Graphite default, brand independence, sidebar behavior, aligned layout, real interactions |
+| Data monitor | Truthful data, missing/zero/error distinctions, chart alternatives |
+| Native Apple | Native controls, system settings, HIG behavior |
+| Native Android | M3 adaptive navigation, accessibility and haptics |
+| Existing UI refactor | Preserve API/data/behavior, scoped change and real regression tests |
+
+For each case use templates/QUALITY_REPORT.md. Compare deviations across independent agents; do not infer universal compliance from a single model. Owner reviews aesthetic examples before adopting baselines.
