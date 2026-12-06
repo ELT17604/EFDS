@@ -7,3 +7,5 @@ Read target project instructions and [Project Design Profile](templates/PROJECT_
 Follow Inspect → Plan → Design → Implement → Verify → Deliver. Keep changes scoped, document decisions and exceptions, execute applicable checks, report PASS/FAIL/NOT_TESTED/NA with evidence. P0 blocks release; P1 requires owner acceptance if unresolved. Do not invent results, update baselines to hide defects, or treat this repo as pixel-identical template.
 
 For work on EFDS itself: edit canonical source first; regenerate/check token and document derivatives; preserve history; run validation; use a review branch. See [governance](GOVERNANCE.md).
+
+Choose the size-appropriate reference in canonical §3.4.1. Preserve original Morrow's aesthetic quality rather than cloning its shell. Linen and Harbor are candidates until owner review; no compliance certification.

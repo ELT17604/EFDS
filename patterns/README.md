@@ -16,3 +16,7 @@ Use the canonical rule sections below. These are illustrative, not mandatory pag
 | Brand | Wings Within. only appropriate About/brand context | Repeat slogan under every logo | §18 |
 
 Reference demo: ../example/morrow-studio. Owner-approved original warm-editorial appearance; see canonical §5.9.1. Review status is in its QUALITY_REPORT.md; visual identity is not a compliance waiver. Do not copy its business features into unrelated projects.
+
+## Size references
+
+See canonical §3.4.1: Linen Text (single-purpose), Harbor Inventory (multi-destination data management), Morrow Studio (large workspace visual archetype). Do not copy a larger shell into a smaller task.

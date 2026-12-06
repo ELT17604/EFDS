@@ -7,6 +7,8 @@
 - Restore owner-approved original Morrow Studio HTML/CSS/JS/logo byte-for-byte; reject the Graphite reskin. Clarify canonical §5.2, §5.4, §5.6, §5.9, §20 and §22: softly tinted green/blue foundations are permitted and approved identity is preserved. Known engineering deviations remain explicit; Gallery retains Graphite default.
 - Archive prior Markdown/HTML/PDF; do not treat old exports as current.
 
+- Add Linen Text and Harbor Inventory reference candidates, preserving Morrow runtime; clarify size-adaptive visual quality in §3.4.1.
+
 ## 1.0.2
 
 See canonical history and archive/v1.0.2/EFDS.md.

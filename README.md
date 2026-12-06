@@ -14,6 +14,14 @@ Form · Order · Timeless · Universal
 - [平台映射](platforms/README.md) / [设计范式与反例](patterns/README.md) / [Morrow Studio](example/morrow-studio/README.md) / [Component Gallery](example/gallery/README.md)
 - [验收体系](compliance/README.md) / [治理](GOVERNANCE.md) / [变更记录](CHANGELOG.md)
 
+## 规模参考
+
+- [Linen Text](example/linen-text/README.md)：小型工具。
+- [Harbor Inventory](example/harbor-inventory/README.md)：中型数据管理。
+- [Morrow Studio](example/morrow-studio/README.md)：已认可的大型工作空间视觉范式。
+
+前两者为待审阅参考，不代表已通过完整验收。详见正文 §3.4.1。
+
 ## 验证与使用
 
 ```sh

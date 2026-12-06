@@ -1,0 +1,55 @@
+{
+  "project": {
+    "name": "Harbor Inventory",
+    "version": "1.0.0",
+    "status": "reference-candidate"
+  },
+  "design": {
+    "foundation": "EFDS",
+    "specification_version": "1.0.2-fix1",
+    "shell": "minimal",
+    "density": "A/B",
+    "direction": "muted-navy-editorial"
+  },
+  "engineering": {
+    "mode": "lightweight",
+    "test_tier": "M"
+  },
+  "supported_platforms": [
+    "web"
+  ],
+  "color": {
+    "reference_palette": "custom",
+    "surface_exception": null,
+    "source": "styles.css"
+  },
+  "theme": {
+    "default": "system",
+    "light": "enabled",
+    "dark": "enabled"
+  },
+  "typography": {
+    "style": "mixed-editorial",
+    "ui": "system-sans",
+    "display": "serif"
+  },
+  "icons": {
+    "library": "local outlined SVG"
+  },
+  "localization": {
+    "supported": [
+      "zh-CN",
+      "en",
+      "ja",
+      "sv"
+    ],
+    "fallback": "en"
+  },
+  "accessibility_targets": {
+    "web": "WCAG-2.2-AA"
+  },
+  "navigation": {
+    "pattern": "Three destinations; top navigation; local inventory"
+  },
+  "visual_reference": "Original Morrow Studio, §5.9.1; candidate adaptation pending owner approval"
+}

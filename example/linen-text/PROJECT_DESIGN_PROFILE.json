@@ -1,0 +1,55 @@
+{
+  "project": {
+    "name": "Linen Text",
+    "version": "1.0.0",
+    "status": "reference-candidate"
+  },
+  "design": {
+    "foundation": "EFDS",
+    "specification_version": "1.0.2-fix1",
+    "shell": "minimal",
+    "density": "A",
+    "direction": "warm-linen-editorial"
+  },
+  "engineering": {
+    "mode": "lightweight",
+    "test_tier": "S"
+  },
+  "supported_platforms": [
+    "web"
+  ],
+  "color": {
+    "reference_palette": "custom",
+    "surface_exception": null,
+    "source": "styles.css"
+  },
+  "theme": {
+    "default": "system",
+    "light": "enabled",
+    "dark": "enabled"
+  },
+  "typography": {
+    "style": "mixed-editorial",
+    "ui": "system-sans",
+    "display": "serif"
+  },
+  "icons": {
+    "library": "local outlined SVG"
+  },
+  "localization": {
+    "supported": [
+      "zh-CN",
+      "en",
+      "ja",
+      "sv"
+    ],
+    "fallback": "en"
+  },
+  "accessibility_targets": {
+    "web": "WCAG-2.2-AA"
+  },
+  "navigation": {
+    "pattern": "Single utility; no sidebar; preferences dialog"
+  },
+  "visual_reference": "Original Morrow Studio, §5.9.1; candidate adaptation pending owner approval"
+}
