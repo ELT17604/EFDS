@@ -67,12 +67,6 @@ const translations = {
   }
 };
 
-Object.assign(translations["zh-CN"], {"collapseSidebar":"折叠侧栏","expandSidebar":"展开侧栏","systemLanguage":"跟随系统","overviewTitle":"概览","fieldRequired":"请填写此项。"});
-Object.assign(translations["en"], {"collapseSidebar":"Collapse sidebar","expandSidebar":"Expand sidebar","systemLanguage":"System language","overviewTitle":"Overview","fieldRequired":"Complete this field."});
-Object.assign(translations["ja"], {"collapseSidebar":"サイドバーを折りたたむ","expandSidebar":"サイドバーを展開","systemLanguage":"システム言語","overviewTitle":"概要","fieldRequired":"この項目を入力してください。"});
-Object.assign(translations["sv"], {"collapseSidebar":"Fäll ihop sidofältet","expandSidebar":"Visa sidofältet","systemLanguage":"Systemspråk","overviewTitle":"Översikt","fieldRequired":"Fyll i fältet."});
-const PROJECT_VERSION = '1.0.1';
-const EFDS_VERSION = '1.0.2-fix1';
 const projectSeed = [
   {id:1, nameKey:'p1', clientKey:'p1client', due:'2026-12-08', status:'progress', mark:'N', bg:'#e9eee5', fg:'#607b68'},
   {id:2, nameKey:'p2', clientKey:'p2client', due:'2026-12-10', status:'review', mark:'A', bg:'#f3e8df', fg:'#a66f53'},
@@ -96,21 +90,9 @@ function readPreference(key, fallback) {
 function savePreference(key, value) {
   try { localStorage.setItem(key, value); } catch { /* Preferences remain available for this session. */ }
 }
-function detectLanguage() {
-  for (const candidate of navigator.languages || [navigator.language || 'en']) {
-    const code = candidate.toLowerCase();
-    if (code === 'zh' || /^zh-(cn|sg|hans)(-|$)/.test(code)) return 'zh-CN';
-    if (/^(en|ja|sv)(-|$)/.test(code)) return code.split('-')[0];
-  }
-  return 'en';
-}
-const storedLanguage = readPreference('morrow-language', 'system');
-const storedTheme = readPreference('morrow-theme', 'system');
 const state = {
-  languagePreference: storedLanguage === 'system' || translations[storedLanguage] ? storedLanguage : 'system',
-  language: storedLanguage !== 'system' && translations[storedLanguage] ? storedLanguage : detectLanguage(),
-  theme: ['system','light','dark'].includes(storedTheme) ? storedTheme : 'system',
-  sidebar: readPreference('morrow-sidebar', 'expanded') === 'collapsed' ? 'collapsed' : 'expanded'
+  language: readPreference('morrow-language', 'zh-CN'),
+  theme: readPreference('morrow-theme', 'system')
 };
 const t = key => translations[state.language]?.[key] ?? translations.en[key] ?? key;
 const icons = {
@@ -126,7 +108,12 @@ function applyTheme() {
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   const resolved = state.theme === 'system' ? (prefersDark ? 'dark' : 'light') : state.theme;
   document.documentElement.dataset.theme = resolved;
-  document.querySelector('meta[name="theme-color"]').content = resolved === 'dark' ? '#1C1C1E' : '#F7F7F8';
+  const icon = state.theme === 'dark'
+    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
+    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>';
+  $('#theme-toggle').innerHTML = icon;
+  $('#theme-toggle').setAttribute('aria-label', `${t('appearance')}: ${t(state.theme)}`);
+  $('#theme-toggle').title = `${t('appearance')}: ${t(state.theme)}`;
 }
 
 function formatDate(dateString, options={month:'short', day:'numeric'}) {
@@ -140,7 +127,7 @@ function statusLabel(status) {
 function projectName(project) { return project.name || t(project.nameKey); }
 function projectClient(project) { return project.client || t(project.clientKey); }
 function projectSwatch(project) {
-  return `<span class="project-swatch" aria-hidden="true">${escapeHTML(project.mark || projectName(project).slice(0,1))}</span>`;
+  return `<span class="project-swatch" style="--swatch-bg:${project.bg || 'var(--primary-soft)'};--swatch-fg:${project.fg || 'var(--primary)'}" aria-hidden="true">${escapeHTML(project.mark || projectName(project).slice(0,1))}</span>`;
 }
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -161,27 +148,12 @@ function updateNav() {
   $('#breadcrumb-current').textContent = t(currentView);
   document.title = `Morrow Studio — ${t(currentView)}`;
 }
-function applySidebar() {
-  document.documentElement.dataset.sidebar = state.sidebar;
-  const expanded = state.sidebar === 'expanded';
-  const toggle = $('#sidebar-toggle');
-  const label = t(expanded ? 'collapseSidebar' : 'expandSidebar');
-  toggle.setAttribute('aria-expanded', String(expanded));
-  toggle.setAttribute('aria-label', label);
-  toggle.title = label;
-  $('.sidebar [data-view]').forEach(button => {
-    const name = t(button.dataset.view);
-    button.setAttribute('aria-label', name);
-    button.title = name;
-  });
-}
 function updateStaticText() {
   document.documentElement.lang = state.language;
   $$('[data-i18n]').forEach(node => { node.textContent = t(node.dataset.i18n); });
   $$('[data-i18n-placeholder]').forEach(node => { node.placeholder = t(node.dataset.i18nPlaceholder); });
   $$('[data-i18n-aria]').forEach(node => { node.setAttribute('aria-label', t(node.dataset.i18nAria)); });
-  $('#project-version').textContent = `v${PROJECT_VERSION}`;
-  applySidebar();
+  $('#language-select').value = state.language;
   $('#global-search').value = searchTerm;
   applyTheme();
 }
@@ -195,7 +167,7 @@ function renderOverview() {
   ];
   return `
     <section class="page-heading">
-      <div><h1>${escapeHTML(t('overviewTitle'))}</h1></div>
+      <div><p class="eyebrow">${escapeHTML(t('today'))} · ${new Intl.DateTimeFormat(localeMap[state.language], {weekday:'long', month:'long', day:'numeric'}).format(new Date())}</p><h1>${escapeHTML(t('overviewTitle'))}</h1><p class="page-intro">${escapeHTML(t('overviewIntro'))}</p></div>
       <div class="heading-actions"><button class="button button-primary" data-action="new-project">${icons.plus}${escapeHTML(t('newProject'))}</button></div>
     </section>
     <section class="metrics-grid" aria-label="${escapeHTML(t('sampleData'))}">
@@ -232,7 +204,7 @@ function renderOverview() {
 function renderProjects() {
   const list = filteredProjects();
   const filters = [['all','allProjects'],['progress','statusProgress'],['review','statusReview'],['planned','statusPlanned']];
-  return `<section class="page-heading"><div><h1>${escapeHTML(t('projectsTitle'))}</h1></div><div class="heading-actions"><button class="button button-primary" data-action="new-project">${icons.plus}${escapeHTML(t('addProject'))}</button></div></section>
+  return `<section class="page-heading"><div><p class="eyebrow">MORROW / WORKSPACE</p><h1>${escapeHTML(t('projectsTitle'))}</h1><p class="page-intro">${escapeHTML(t('projectsIntro'))}</p></div><div class="heading-actions"><button class="button button-primary" data-action="new-project">${icons.plus}${escapeHTML(t('addProject'))}</button></div></section>
     <div class="filter-row" role="group" aria-label="${escapeHTML(t('status'))}">${filters.map(([value,key]) => `<button class="filter-chip ${currentFilter===value?'is-active':''}" data-filter="${value}" aria-pressed="${currentFilter===value}">${escapeHTML(t(key))}${value==='all'?` · ${projects.length}`:''}</button>`).join('')}</div>
     <div class="table-wrap"><table class="projects-table"><thead><tr><th>${escapeHTML(t('projectColumn'))}</th><th>${escapeHTML(t('clientColumn'))}</th><th>${escapeHTML(t('dueColumn'))}</th><th>${escapeHTML(t('statusColumn'))}</th></tr></thead><tbody>${list.length ? list.map(project => `<tr><td><div class="table-project">${projectSwatch(project)}<span>${escapeHTML(projectName(project))}</span></div></td><td>${escapeHTML(projectClient(project))}</td><td>${formatDate(project.due,{year:'numeric',month:'short',day:'numeric'})}</td><td><span class="status ${project.status}">${escapeHTML(statusLabel(project.status))}</span></td></tr>`).join('') : `<tr><td colspan="4"><div class="empty-state"><strong>${escapeHTML(t('noResults'))}</strong>${escapeHTML(t('noResultsHint'))}</div></td></tr>`}</tbody></table></div>`;
 }
@@ -243,14 +215,14 @@ function renderActivity() {
     ['yesterdayLabel',[['person4','IW','a4','time3','#e9e5ef','#80758d'],['person5','SL','a5','time4','#e5eceb','#5e8280']]],
     ['earlierLabel',[['person2','MC','a6','time5','#e8eee5','#607b68']]]
   ];
-  return `<section class="page-heading"><div><h1>${escapeHTML(t('activityTitle'))}</h1></div></section><div class="activity-page-list">${entries.map(([day,items])=>`<h2 class="activity-day">${escapeHTML(t(day))}</h2>${items.map(([person,initials,action,time,bg,fg])=>`<article class="activity-card"><span class="activity-avatar" style="--avatar-bg:${bg};--avatar-fg:${fg}">${initials}</span><div class="activity-copy"><strong>${escapeHTML(t(person))}</strong> ${escapeHTML(t(action))}<small>${escapeHTML(t(time))}</small></div></article>`).join('')}`).join('')}</div>`;
+  return `<section class="page-heading"><div><p class="eyebrow">MORROW / LOG</p><h1>${escapeHTML(t('activityTitle'))}</h1><p class="page-intro">${escapeHTML(t('activityIntro'))}</p></div></section><div class="activity-page-list">${entries.map(([day,items])=>`<h2 class="activity-day">${escapeHTML(t(day))}</h2>${items.map(([person,initials,action,time,bg,fg])=>`<article class="activity-card"><span class="activity-avatar" style="--avatar-bg:${bg};--avatar-fg:${fg}">${initials}</span><div class="activity-copy"><strong>${escapeHTML(t(person))}</strong> ${escapeHTML(t(action))}<small>${escapeHTML(t(time))}</small></div></article>`).join('')}`).join('')}</div>`;
 }
 
 function renderSettings() {
-  return `<section class="page-heading"><div><h1>${escapeHTML(t('settingsTitle'))}</h1></div></section>
+  return `<section class="page-heading"><div><p class="eyebrow">MORROW / PREFERENCES</p><h1>${escapeHTML(t('settingsTitle'))}</h1><p class="page-intro">${escapeHTML(t('settingsIntro'))}</p></div></section>
     <div class="settings-layout"><section class="panel settings-panel"><h2>${escapeHTML(t('appearance'))}</h2><p>${escapeHTML(t('appearanceDesc'))}</p><div class="setting-row"><div class="setting-copy"><strong>${escapeHTML(t('appearance'))}</strong><small>${escapeHTML(t('system'))} / ${escapeHTML(t('light'))} / ${escapeHTML(t('dark'))}</small></div><div class="segmented" role="group" aria-label="${escapeHTML(t('appearance'))}"><button data-theme-choice="system" aria-pressed="${state.theme==='system'}">${escapeHTML(t('system'))}</button><button data-theme-choice="light" aria-pressed="${state.theme==='light'}">${escapeHTML(t('light'))}</button><button data-theme-choice="dark" aria-pressed="${state.theme==='dark'}">${escapeHTML(t('dark'))}</button></div></div>
-    <div class="setting-row"><div class="setting-copy"><strong>${escapeHTML(t('languageTitle'))}</strong><small>${escapeHTML(t('languageDesc'))}</small></div><select id="settings-language" class="settings-select" aria-label="${escapeHTML(t('language'))}"><option value="system" ${state.languagePreference==='system'?'selected':''}>${escapeHTML(t('systemLanguage'))}</option><option value="zh-CN" ${state.languagePreference==='zh-CN'?'selected':''}>简体中文</option><option value="en" ${state.languagePreference==='en'?'selected':''}>English</option><option value="ja" ${state.languagePreference==='ja'?'selected':''}>日本語</option><option value="sv" ${state.languagePreference==='sv'?'selected':''}>Svenska</option></select></div></section>
-    <section class="panel settings-panel about-card" aria-label="${escapeHTML(t('about'))}"><span class="about-mark"><svg viewBox="0 0 40 40" fill="none"><path d="M7 29V11L20 23L33 11V29M13 29V20.5M27 29V20.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Morrow Studio</h3><p>${escapeHTML(t('aboutDesc'))}</p><div class="about-meta"><span>${escapeHTML(t('version'))}<strong>${PROJECT_VERSION}</strong></span><span>${escapeHTML(t('framework'))}<strong>EFDS ${EFDS_VERSION}</strong></span><span>${escapeHTML(t('copyright'))}<strong>© 2026 ELT Group</strong></span></div><p class="about-signature">${escapeHTML(t('tagline'))}</p></section></div>`;
+    <div class="setting-row"><div class="setting-copy"><strong>${escapeHTML(t('languageTitle'))}</strong><small>${escapeHTML(t('languageDesc'))}</small></div><select id="settings-language" class="settings-select" aria-label="${escapeHTML(t('language'))}"><option value="zh-CN" ${state.language==='zh-CN'?'selected':''}>简体中文</option><option value="en" ${state.language==='en'?'selected':''}>English</option><option value="ja" ${state.language==='ja'?'selected':''}>日本語</option><option value="sv" ${state.language==='sv'?'selected':''}>Svenska</option></select></div></section>
+    <aside class="panel settings-panel about-card"><span class="about-mark"><svg viewBox="0 0 40 40" fill="none"><path d="M7 29V11L20 23L33 11V29M13 29V20.5M27 29V20.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Morrow Studio</h3><p class="about-tagline">A QUIET SPACE FOR GOOD WORK</p><p>${escapeHTML(t('aboutDesc'))}</p><div class="about-meta"><span>${escapeHTML(t('version'))}<strong>1.0.0</strong></span><span>${escapeHTML(t('framework'))}<strong>ELT UI 1.0.0</strong></span><span>${escapeHTML(t('copyright'))}<strong>©2026 ELT Group</strong></span></div><p class="about-signature">${escapeHTML(t('tagline'))}</p></aside></div>`;
 }
 
 function render() {
@@ -267,23 +239,18 @@ function showToast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2600);
 }
-let dialogTrigger;
 function openProjectDialog() {
-  dialogTrigger = document.activeElement;
   $('#project-form').reset();
-  $('#form-error').hidden = true;
-  $('#project-form input').forEach(input => { input.setCustomValidity(''); input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); });
   const date = new Date();
   date.setDate(date.getDate()+14);
   const localDate = new Date(date.getTime() - date.getTimezoneOffset()*60000).toISOString().slice(0,10);
   $('#project-due').value = localDate;
   $('#project-dialog').showModal();
-  $('#project-name').focus();
+  setTimeout(() => $('#project-name').focus(), 50);
 }
 function setLanguage(language) {
-  if (language !== 'system' && !translations[language]) return;
-  state.languagePreference = language;
-  state.language = language === 'system' ? detectLanguage() : language;
+  if (!translations[language]) return;
+  state.language = language;
   savePreference('morrow-language', language);
   render();
 }
@@ -314,35 +281,21 @@ document.addEventListener('click', event => {
   if (themeChoice) setTheme(themeChoice.dataset.themeChoice);
 });
 
-$('#sidebar-toggle').addEventListener('click', () => {
-  state.sidebar = state.sidebar === 'expanded' ? 'collapsed' : 'expanded';
-  savePreference('morrow-sidebar', state.sidebar);
-  applySidebar();
-});
 $('#global-search').addEventListener('input', event => {
-  searchTerm = event.target.value;
-  currentView = 'projects';
-  currentFilter = 'all';
-  render();
-});
-$('#search-shortcut').textContent = /Mac|iPhone|iPad/.test(navigator.platform || '') ? '⌘ K' : 'Ctrl K';
-document.addEventListener('keydown', event => {
-  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k' && !$('#project-dialog').open) {
-    event.preventDefault(); $('#global-search').focus();
-  }
-});
-window.addEventListener('languagechange', () => {
-  if (state.languagePreference === 'system') { state.language = detectLanguage(); render(); }
+  searchTerm = event.target.value.trim();
+  if (currentView === 'projects' || currentView === 'overview') render();
 });
 $('#global-search').addEventListener('keydown', event => {
   if (event.key === 'Escape') { event.target.value=''; searchTerm=''; render(); event.target.blur(); }
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase()==='k') { event.preventDefault(); event.target.focus(); }
 });
-$('#project-dialog').addEventListener('close', () => { if (dialogTrigger?.isConnected) dialogTrigger.focus(); });
-$('#project-form').addEventListener('input', event => {
-  if (event.target.setCustomValidity) { event.target.setCustomValidity(''); event.target.removeAttribute('aria-invalid'); event.target.removeAttribute('aria-describedby'); }
-  $('#form-error').hidden = true;
+$('#language-select').addEventListener('change', event => setLanguage(event.target.value));
+$('#theme-toggle').addEventListener('click', () => {
+  const next = state.theme === 'system' ? 'light' : state.theme === 'light' ? 'dark' : 'system';
+  setTheme(next);
+  showToast(`${t('appearance')}: ${t(next)}`);
 });
+$('#notification-button').addEventListener('click', () => showToast(`${t('notificationTitle')}: ${t('notificationText')}`));
 $('#close-dialog').addEventListener('click', () => $('#project-dialog').close());
 $('#cancel-dialog').addEventListener('click', () => $('#project-dialog').close());
 $('#project-form').addEventListener('submit', event => {
@@ -351,20 +304,11 @@ $('#project-form').addEventListener('submit', event => {
   const name = String(form.get('name') || '').trim();
   const client = String(form.get('client') || '').trim();
   const due = String(form.get('due') || '');
-  if (!name || !client || !due) {
-    const field = $('#project-' + (!name ? 'name' : !client ? 'client' : 'due'));
-    $('#form-error').textContent = t('projectRequired');
-    $('#form-error').hidden = false;
-    field.setAttribute('aria-invalid','true');
-    field.setAttribute('aria-describedby','form-error');
-    field.setCustomValidity(t('fieldRequired'));
-    field.reportValidity(); field.focus(); return;
-  }
+  if (!name || !client || !due) { showToast(t('projectRequired')); return; }
   projects.unshift({id:Date.now(), name, client, due, status:String(form.get('status')||'progress'), mark:name.slice(0,1).toUpperCase(), bg:'#e9eee5', fg:'#607b68'});
   $('#project-dialog').close();
   currentView = 'projects'; currentFilter = 'all'; searchTerm = '';
   render();
-  $('#main-content').focus({preventScroll:true});
   showToast(t('createdToast'));
 });
 $('#view-root').addEventListener('change', event => {

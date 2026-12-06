@@ -10,7 +10,7 @@ subprocess.run(["python3",str(ROOT/"scripts/validate.py")],check=True)
 out=ROOT/"dist"/version
 out.mkdir(parents=True,exist_ok=True)
 manifest=json.loads(read("efds.manifest.json"))
-paths=["AGENTS.md","efds.manifest.json",manifest["canonical_specification"],"agents/ONBOARDING.md","agents/MASTER_PROMPT.md","tokens/README.md","platforms/README.md","patterns/README.md","compliance/README.md","compliance/coverage.json","templates/PROJECT_DESIGN_PROFILE.json","templates/QUALITY_REPORT.md","templates/ADR.md","schemas/project-profile.schema.json"]
+paths=["AGENTS.md","efds.manifest.json",manifest["canonical_specification"],"agents/ONBOARDING.md","agents/MASTER_PROMPT.md","tokens/README.md","platforms/README.md","patterns/README.md","compliance/README.md","compliance/coverage.json","compliance/source-index.json","example/morrow-studio/PROJECT_DESIGN_PROFILE.json","example/morrow-studio/README.md","example/morrow-studio/QUALITY_REPORT.md","templates/PROJECT_DESIGN_PROFILE.json","templates/QUALITY_REPORT.md","templates/ADR.md","schemas/project-profile.schema.json"]
 paths+=sorted(str(p.relative_to(ROOT)) for p in (ROOT/"tokens").rglob("*.json"))
 parts=[f"# EFDS {version} Agent Bundle\n\nCanonical specification is authoritative. Record the actual source commit. This bundle is generated, not a second editable specification.\n"]
 for p in paths:
@@ -18,7 +18,7 @@ for p in paths:
 (out/"EFDS-Agent-Bundle.md").write_text("".join(parts),encoding="utf-8")
 (out/"EFDS.md").write_text(read(manifest["canonical_specification"]),encoding="utf-8")
 with zipfile.ZipFile(out/"EFDS-Project-Kit.zip","w",zipfile.ZIP_DEFLATED) as z:
-    kit=sorted(set(paths+["VERSION","README.md","scripts/validate.py"]+[str(p.relative_to(ROOT)) for p in (ROOT/"generated").rglob("*.css")]))
+    kit=sorted(set(paths+["VERSION","README.md","scripts/validate.py","example/morrow-studio/index.html","example/morrow-studio/styles.css","example/morrow-studio/app.js","example/morrow-studio/assets/mark.svg"]+[str(p.relative_to(ROOT)) for p in (ROOT/"generated").rglob("*.css")]))
     for p in kit:
         info=zipfile.ZipInfo(p,date_time=(1980,1,1,0,0,0)); info.compress_type=zipfile.ZIP_DEFLATED
         z.writestr(info,(ROOT/p).read_bytes())

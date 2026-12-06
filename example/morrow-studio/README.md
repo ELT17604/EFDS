@@ -1,5 +1,7 @@
 # Morrow Studio
 
-Graphite Web reference workspace for EFDS 1.0.2-fix1. Independent demo version 1.0.1. From repository root run `python3 -m http.server 4173`, open http://localhost:4173/example/morrow-studio/. Uses shared generated Graphite CSS, no runtime dependencies. Desktop sidebar expanded by default and collapsible; narrower windows adapt. Four locales, System/Light/Dark and system locale fallback, Settings with About last. Sample data is fictional; creating a project modifies an in-memory list and resets on reload. No real account/notifications/backend. See PROJECT_DESIGN_PROFILE.json and QUALITY_REPORT.md. Browser tests are maintained in tests/browser; status is evidence-based, not certified.
+Owner-approved original warm-editorial visual reference for EFDS §5.9.1. The original HTML, CSS, JavaScript and logo are restored from af40702f4082a23d9f295edbd1a9b29e284870071d90a03c9c002bcc2910885f; not a Graphite reskin. App version 1.0.0, EFDS revision 1.0.2-fix1. Run `python3 -m http.server 4173` at repository root and visit http://localhost:4173/example/morrow-studio/.
+
+Preserve the original visual identity. This reference contains illustrative data and in-memory projects; no backend or authentication. Known contrast, localization, sidebar and other implementation gaps are not waived by style approval. See [quality report](QUALITY_REPORT.md). Gallery provides the separate Graphite default reference.
 
 © 2026 ELT Group

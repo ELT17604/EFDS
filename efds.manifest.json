@@ -51,5 +51,14 @@
   "gallery": "example/gallery/",
   "source_index": "compliance/source-index.json",
   "generation": "python3 scripts/generate.py",
-  "exports": "python3 scripts/export.py"
+  "exports": "python3 scripts/export.py",
+  "visual_reference": {
+    "name": "Morrow Studio original warm-editorial",
+    "path": "example/morrow-studio/",
+    "source": "specification/EFDS.md#efds-05",
+    "section": "5.9.1",
+    "baseline_commit": "af40702f4082a23d9f295edbd1a9b29e284870071d90a03c9c002bcc2910885f",
+    "status": "owner-approved aesthetic; engineering checks pending"
+  },
+  "palette_policy": "Graphite is a generic starting point only; do not overwrite approved project identity. Tinted green/blue foundations allowed under §5.4."
 }

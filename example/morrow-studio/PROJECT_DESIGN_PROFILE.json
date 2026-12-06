@@ -1,7 +1,7 @@
 {
   "project": {
     "name": "Morrow Studio",
-    "version": "1.0.1",
+    "version": "1.0.0",
     "status": "demo"
   },
   "design": {
@@ -9,7 +9,7 @@
     "specification_version": "1.0.2-fix1",
     "shell": "minimal",
     "density": "adaptive",
-    "direction": "graphite-editorial"
+    "direction": "warm-editorial"
   },
   "engineering": {
     "mode": "lightweight",
@@ -19,8 +19,11 @@
     "web"
   ],
   "color": {
-    "reference_palette": "graphite",
-    "surface_exception": null
+    "reference_palette": "custom",
+    "surface_exception": null,
+    "visual_reference": "owner-approved original Morrow Studio, canonical §5.9.1",
+    "source": "styles.css",
+    "baseline_commit": "af40702f4082a23d9f295edbd1a9b29e284870071d90a03c9c002bcc2910885f"
   },
   "theme": {
     "default": "system",
@@ -29,11 +32,11 @@
   },
   "typography": {
     "style": "mixed-editorial",
-    "ui": "system-ui",
-    "display": "Georgia + locale-aware serif fallback"
+    "ui": "Inter / Noto Sans CJK SC / Hiragino Sans / Yu Gothic UI / system-ui",
+    "display": "Iowan Old Style / Palatino Linotype / Noto Serif CJK SC / Georgia"
   },
   "icons": {
-    "library": "consistent local outlined SVG (legacy demo; Material Symbols audit pending)"
+    "library": "original consistent inline outlined SVG"
   },
   "localization": {
     "supported": [
@@ -42,7 +45,8 @@
       "ja",
       "sv"
     ],
-    "fallback": "en"
+    "fallback": "en",
+    "implementation_note": "Original runtime defaults to zh-CN; system detection and English fallback need implementation. Explicit four-language selection exists."
   },
   "accessibility_targets": {
     "web": "WCAG-2.2-AA"
@@ -51,15 +55,26 @@
     "pattern": "responsive-sidebar-and-bottom-navigation",
     "desktop_sidebar": {
       "default": "expanded",
-      "collapsible": true
+      "collapsible": false
     },
     "breakpoints_css_px": [
       600,
-      840
+      820,
+      1100
     ]
   },
   "data": {
     "mode": "illustrative",
     "persistence": "in-memory projects; local preferences"
+  },
+  "quality": {
+    "status": "visual-reference-only",
+    "known_deviations": [
+      "manual desktop sidebar toggle absent",
+      "system language detection absent",
+      "original contrast deficiencies",
+      "original brand footer spacing and About metadata need review",
+      "browser and assistive technology verification not run"
+    ]
   }
 }

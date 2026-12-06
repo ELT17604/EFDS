@@ -4,7 +4,7 @@
 
 - Preserve complete v1.0.2 normative baseline, Graphite first recommendation; preserve all reference color values.
 - Add stable canonical path, Agent entrypoints, manifest, reference tokens, Web CSS, profile schema, section coverage and validation/quality workflow.
-- Align Morrow Studio with Graphite and repair identified interaction and language issues. See example quality report for actual limits.
+- Restore owner-approved original Morrow Studio HTML/CSS/JS/logo byte-for-byte; reject the Graphite reskin. Clarify canonical §5.2, §5.4, §5.6, §5.9, §20 and §22: softly tinted green/blue foundations are permitted and approved identity is preserved. Known engineering deviations remain explicit; Gallery retains Graphite default.
 - Archive prior Markdown/HTML/PDF; do not treat old exports as current.
 
 ## 1.0.2

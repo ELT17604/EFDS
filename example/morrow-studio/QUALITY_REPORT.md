@@ -1,12 +1,17 @@
-# Quality report — review candidate
+# Quality report — original visual reference
 
-EFDS 1.0.2-fix1, Morrow Studio 1.0.1, Web Tier S. Source review identified legacy dark green surfaces, missing sidebar toggle, hardcoded language fallback and dead profile/notification affordances. This revision changes source to shared Graphite, explicit system locale and theme, manual desktop sidebar, accessible navigation labels, removes unsupported controls/decoration, adds dialog validation/focus and About metadata.
+Owner approved the original appearance on 2026-12-06 and requested restoration. Runtime HTML, CSS, JS and logo restored from af40702f4082a23d9f295edbd1a9b29e284870071d90a03c9c002bcc2910885f. Visual identity approval is not WCAG or full EFDS approval. Original version 1.0.0; EFDS 1.0.2-fix1.
 
 | Check | Status | Evidence |
 |---|---|---|
-| Graphite source mapping | PASS (source inspection only) | styles.css imports generated/web/graphite.css; generated tokens are extracted from canonical §5.6.1 |
-| Browser interaction / viewport / four locale checks | NOT_TESTED | tests/browser/smoke.py; execute with real browser |
-| Formal rendered contrast / screen reader / human visual review | NOT_TESTED | §17, §22; requires real environment |
-| Core Web Vitals / platform-specific native checks | NOT_TESTED / NA | no measured field data; native platforms not targeted |
+| Original source restoration | PASS (source) | Git tree reuses original four blob IDs; visual rendering not tested |
+| Original neutral/tinted foundation | Accepted design direction | Canonical §5.4, §5.9.1; no hue-based exclusion |
+| Light muted / Canvas | FAIL (normal text) | #929b91 / #f5f5ef: 2.62:1 |
+| Light muted / Surface | FAIL (normal text) | #929b91 / #fffefa: 2.84:1 |
+| Dark muted / Surface | FAIL (normal text) | #87968a / #252f29: 4.46:1 |
+| Dark white button / Primary | FAIL (normal text) | #ffffff / #a4bda8: 2.01:1 |
+| Manual sidebar toggle / system language detection | FAIL (source) | Original runtime has responsive sidebar only and zh-CN initial fallback |
+| Brand footer exact text / About metadata | Known deviation | Original display retained; separate narrow repair needed |
+| Chromium, screenshots, keyboard, screen reader, performance | NOT_TESTED | Original visual approval is not actual current rendering evidence |
 
-First Actions run 47640615690 failed in checkout (remote ref not found); test steps were skipped. No browser result or screenshot exists from that run. No full compliance claim. Review actual CI evidence; demo data and in-memory persistence limitations are disclosed in README. No release until mandatory evidence and gates are satisfied.
+The prior Graphite rewrite is not the approved visual baseline. First Actions run 47640615690 failed at checkout; no UI test executed. Do not declare full compliance or silently redesign to clear known issues. Local contrast/behavior fixes should preserve the original style and be reviewed against actual screenshots. No release claim.
