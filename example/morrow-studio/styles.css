@@ -60,7 +60,7 @@
 
 * { box-sizing: border-box; }
 html { min-width: 320px; scroll-behavior: smooth; }
-body { margin: 0; background: var(--canvas); color: var(--text); font-size: 14px; line-height: 1.55; transition: background-color .2s ease, color .2s ease; }
+body { margin: 0; background: var(--canvas); color: var(--text); font-size: 14px; line-height: 1.55; }
 button, input, select { font: inherit; }
 button { color: inherit; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
