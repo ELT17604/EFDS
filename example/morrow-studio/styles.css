@@ -254,7 +254,7 @@ h1 { margin: 0; font-family: var(--font-display); font-size: clamp(31px, 3.3vw, 
   .settings-layout { grid-template-columns: 1fr; }
   .about-card { max-width: none; }
 }
-@media (max-width: 600px) {
+@media (max-width: 599px) {
   body { padding-bottom: 68px; }
   .sidebar { display: none; }
   .main-column { margin-left: 0; min-height: calc(100vh - 68px); }
@@ -334,7 +334,7 @@ h1 { margin: 0; font-family: var(--font-display); font-size: clamp(31px, 3.3vw, 
   :root[data-sidebar="collapsed"] .nav-item { width:48px; min-height:48px; padding:0; margin:0 auto; justify-content:center; }
 }
 @media (max-width:839px) { .sidebar-toggle { display:none; } .brand-copy { display:none; } }
-@media (max-width:600px) {
+@media (max-width:599px) {
   .topbar-leading { flex:1; }
   .search-box { width:min(44vw,180px); padding:0 8px; border:1px solid var(--border-strong); }
   .search-box input { opacity:1; width:100%; }

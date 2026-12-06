@@ -1,7 +1,7 @@
 ---
 date: 2026-12-06
 language: zh-CN
-status: Approved Baseline
+status: Review Candidate
 subtitle: 跨平台全局 UI 设计规范与 AI Agent 执行手册
 title: ELT Forma Design System (EFDS)
 version: 1.0.2-fix1
@@ -12,7 +12,7 @@ version: 1.0.2-fix1
 **跨平台全局 UI 设计规范与 AI Agent 执行手册**
 
 -   规范版本：`1.0.2-fix1`
--   状态：正式基线
+-   状态：工程审查候选（继承已确认的设计基线）
 -   日期：2026-12-06
 -   适用范围：ELT Group 及其相关项目的
     Web、PWA、iOS、iPadOS、macOS、Android、Windows、Linux 与其他适用界面

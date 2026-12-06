@@ -47,5 +47,9 @@
   "validation": "python3 scripts/validate.py",
   "example": "example/morrow-studio/",
   "historical_artifacts": "archive/v1.0.2/",
-  "revision": "resolve actual Git commit externally; no self-referential guessed hash"
+  "revision": "resolve actual Git commit externally; no self-referential guessed hash",
+  "gallery": "example/gallery/",
+  "source_index": "compliance/source-index.json",
+  "generation": "python3 scripts/generate.py",
+  "exports": "python3 scripts/export.py"
 }

@@ -1,0 +1,262 @@
+'use strict';
+const translations = {
+  "en": {
+    "skip": "Skip to content",
+    "palette": "Palette",
+    "theme": "Theme",
+    "language": "Language",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "title": "Component reference",
+    "scope": "Interactive examples with sample data; not a certified platform component library.",
+    "surfaces": "Surfaces and colors",
+    "buttons": "Buttons and feedback",
+    "run": "Run example",
+    "open": "Open dialog",
+    "reset": "Reset",
+    "details": "Details",
+    "detailText": "This gallery shows reference states. Buttons perform local demonstration actions.",
+    "disabled": "Unavailable",
+    "inputs": "Inputs and validation",
+    "name": "Name",
+    "category": "Category",
+    "general": "General",
+    "technical": "Technical",
+    "options": "Options",
+    "include": "Include details",
+    "compact": "Compact",
+    "comfortable": "Comfortable",
+    "quantity": "Quantity",
+    "save": "Save sample",
+    "alignment": "Alignment and responsive groups",
+    "sample": "Sample",
+    "states": "Semantic states",
+    "table": "Sample table",
+    "status": "Status",
+    "success": "Success",
+    "warning": "Warning",
+    "error": "Error",
+    "info": "Info",
+    "reading": "Reading and technical content",
+    "readingText": "The same semantic roles apply to documents, tools and dashboards. Layout serves content, not the reverse.",
+    "about": "About",
+    "aboutText": "A reference tool for reviewing colors, components and interaction states.",
+    "dialog": "Example dialog",
+    "dialogText": "Confirm a local demonstration action.",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "copy": "Copy version",
+    "done": "Example completed.",
+    "saved": "Sample saved in this session.",
+    "required": "Enter a name.",
+    "copied": "Version copied.",
+    "copyFailed": "Copy unavailable. Select the version in About.",
+    "working": "Running…",
+    "confirmed": "Action confirmed."
+  },
+  "zh-CN": {
+    "skip": "跳到内容",
+    "palette": "色板",
+    "theme": "主题",
+    "language": "语言",
+    "system": "跟随系统",
+    "light": "浅色",
+    "dark": "深色",
+    "title": "组件参考",
+    "scope": "使用示例数据的交互演示，不代表已认证的平台组件库。",
+    "surfaces": "表面与色彩",
+    "buttons": "按钮与反馈",
+    "run": "运行示例",
+    "open": "打开对话框",
+    "reset": "重置",
+    "details": "详情",
+    "detailText": "这里展示参考状态，按钮执行本地演示操作。",
+    "disabled": "不可用",
+    "inputs": "输入与校验",
+    "name": "名称",
+    "category": "分类",
+    "general": "通用",
+    "technical": "技术",
+    "options": "选项",
+    "include": "包含详情",
+    "compact": "紧凑",
+    "comfortable": "舒适",
+    "quantity": "数量",
+    "save": "保存示例",
+    "alignment": "对齐与响应式分组",
+    "sample": "示例",
+    "states": "语义状态",
+    "table": "示例表格",
+    "status": "状态",
+    "success": "成功",
+    "warning": "警告",
+    "error": "错误",
+    "info": "信息",
+    "reading": "阅读与技术内容",
+    "readingText": "文档、工具和仪表盘共享语义角色。布局应服务于内容。",
+    "about": "关于",
+    "aboutText": "用于检查色彩、组件与交互状态的参考工具。",
+    "dialog": "示例对话框",
+    "dialogText": "确认本地演示操作。",
+    "cancel": "取消",
+    "confirm": "确认",
+    "copy": "复制版本",
+    "done": "示例已完成。",
+    "saved": "示例已在当前会话保存。",
+    "required": "请输入名称。",
+    "copied": "版本已复制。",
+    "copyFailed": "无法复制，请在关于中选取版本号。",
+    "working": "运行中…",
+    "confirmed": "已确认操作。"
+  },
+  "ja": {
+    "skip": "本文へ移動",
+    "palette": "配色",
+    "theme": "テーマ",
+    "language": "言語",
+    "system": "システム",
+    "light": "ライト",
+    "dark": "ダーク",
+    "title": "コンポーネント参考",
+    "scope": "サンプルデータによる操作例です。認証済みのコンポーネントライブラリではありません。",
+    "surfaces": "サーフェスと色",
+    "buttons": "ボタンとフィードバック",
+    "run": "例を実行",
+    "open": "ダイアログを開く",
+    "reset": "リセット",
+    "details": "詳細",
+    "detailText": "参考状態を表示します。ボタンはローカルのデモ操作を行います。",
+    "disabled": "利用不可",
+    "inputs": "入力と検証",
+    "name": "名前",
+    "category": "分類",
+    "general": "一般",
+    "technical": "技術",
+    "options": "オプション",
+    "include": "詳細を含める",
+    "compact": "コンパクト",
+    "comfortable": "ゆったり",
+    "quantity": "数量",
+    "save": "サンプルを保存",
+    "alignment": "整列とレスポンシブグループ",
+    "sample": "サンプル",
+    "states": "状態",
+    "table": "サンプル表",
+    "status": "状態",
+    "success": "成功",
+    "warning": "警告",
+    "error": "エラー",
+    "info": "情報",
+    "reading": "読み物と技術文書",
+    "readingText": "文書、ツール、ダッシュボードに同じ意味上の役割を適用します。レイアウトは内容に合わせます。",
+    "about": "このアプリについて",
+    "aboutText": "色、コンポーネント、操作状態を確認するための参考ツールです。",
+    "dialog": "ダイアログ例",
+    "dialogText": "ローカルのデモ操作を確認します。",
+    "cancel": "キャンセル",
+    "confirm": "確認",
+    "copy": "バージョンをコピー",
+    "done": "実行が完了しました。",
+    "saved": "このセッションに保存しました。",
+    "required": "名前を入力してください。",
+    "copied": "バージョンをコピーしました。",
+    "copyFailed": "コピーできません。アプリ情報からバージョンを選択してください。",
+    "working": "実行中…",
+    "confirmed": "操作を確認しました。"
+  },
+  "sv": {
+    "skip": "Hoppa till innehållet",
+    "palette": "Palett",
+    "theme": "Tema",
+    "language": "Språk",
+    "system": "System",
+    "light": "Ljust",
+    "dark": "Mörkt",
+    "title": "Komponentreferens",
+    "scope": "Interaktiva exempel med testdata, inte ett certifierat komponentbibliotek.",
+    "surfaces": "Ytor och färger",
+    "buttons": "Knappar och återkoppling",
+    "run": "Kör exempel",
+    "open": "Öppna dialog",
+    "reset": "Återställ",
+    "details": "Detaljer",
+    "detailText": "Här visas referenstillstånd. Knapparna utför lokala demoåtgärder.",
+    "disabled": "Ej tillgänglig",
+    "inputs": "Inmatning och validering",
+    "name": "Namn",
+    "category": "Kategori",
+    "general": "Allmänt",
+    "technical": "Tekniskt",
+    "options": "Alternativ",
+    "include": "Inkludera detaljer",
+    "compact": "Kompakt",
+    "comfortable": "Rymligt",
+    "quantity": "Antal",
+    "save": "Spara exempel",
+    "alignment": "Justering och responsiva grupper",
+    "sample": "Exempel",
+    "states": "Semantiska tillstånd",
+    "table": "Exempeltabell",
+    "status": "Status",
+    "success": "Klart",
+    "warning": "Varning",
+    "error": "Fel",
+    "info": "Information",
+    "reading": "Läsning och tekniskt innehåll",
+    "readingText": "Samma semantiska roller gäller för dokument, verktyg och översikter. Layouten ska följa innehållet.",
+    "about": "Om",
+    "aboutText": "Ett referensverktyg för färger, komponenter och interaktionstillstånd.",
+    "dialog": "Exempeldialog",
+    "dialogText": "Bekräfta en lokal demoåtgärd.",
+    "cancel": "Avbryt",
+    "confirm": "Bekräfta",
+    "copy": "Kopiera version",
+    "done": "Exemplet är klart.",
+    "saved": "Exemplet sparades i sessionen.",
+    "required": "Ange ett namn.",
+    "copied": "Versionen kopierades.",
+    "copyFailed": "Kopiering är inte tillgänglig. Markera versionen under Om.",
+    "working": "Kör…",
+    "confirmed": "Åtgärden bekräftades."
+  }
+};
+const VERSION = '1.0.2-fix1';
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const get = (k,f) => { try { return localStorage.getItem(k)||f; } catch { return f; } };
+const put = (k,v) => { try { localStorage.setItem(k,v); } catch {} };
+const allowedPalettes = ['graphite','warm-charcoal','cool-slate','soft-obsidian'];
+const valid = (v,values,f) => values.includes(v)?v:f;
+let languagePreference = valid(get('efds-gallery-language','system'),['system',...Object.keys(translations)],'system');
+let theme = valid(get('efds-gallery-theme','system'),['system','light','dark'],'system');
+let palette = valid(get('efds-gallery-palette','graphite'),allowedPalettes,'graphite');
+let language='en',timer,runTimer,runCount=0,samples=[];
+function systemLanguage(){for(const x of navigator.languages||[navigator.language]){const l=(x||'').toLowerCase();if(l==='zh'||/^zh-(cn|sg|hans)(-|$)/.test(l))return 'zh-CN';if(/^(en|ja|sv)(-|$)/.test(l))return l.split('-')[0];}return 'en';}
+const t=k=>translations[language][k]||translations.en[k]||k;
+function setTheme(){document.documentElement.dataset.theme=theme==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):theme;renderSwatches();}
+function renderSwatches(){
+ const pairs=[['canvas','on-surface'],['surface','on-surface'],['surface-container','on-surface'],['primary','on-primary'],['primary-container','on-primary-container']];
+ const wrap=$('#swatches');wrap.replaceChildren();
+ const styles=getComputedStyle(document.documentElement);
+ for(const [bg,fg] of pairs){const x=document.createElement('div');x.className='swatch';x.style.background='var(--efds-color-'+bg+')';x.style.color='var(--efds-color-'+fg+')';const label=document.createElement('strong');label.textContent=bg;const value=document.createElement('small');value.textContent=styles.getPropertyValue('--efds-color-'+bg).trim();x.append(label,value);wrap.append(x);}
+}
+function renderLanguage(){language=languagePreference==='system'?systemLanguage():languagePreference;document.documentElement.lang=language;$$('[data-t]').forEach(x=>x.textContent=t(x.dataset.t));$$('[data-label]').forEach(x=>x.setAttribute('aria-label',t(x.dataset.label)));$('#copy').title=t('copy');$('#copy').setAttribute('aria-label',t('copy'));$('#states').replaceChildren(...['success','warning','error','info'].map(k=>{const x=document.createElement('span');x.textContent=t(k);x.style.background='var(--efds-status-'+k+'-container)';x.style.color='var(--efds-status-'+k+'-on-container)';return x;}));if($('#name-error').hidden===false)$('#name-error').textContent=t('required');}
+function notify(k){const x=$('#toast');x.textContent=t(k);x.hidden=false;clearTimeout(timer);timer=setTimeout(()=>x.hidden=true,2400);}
+function applyPalette(){const link=$('#palette-css');const target='../../generated/web/'+palette+'.css';if(link.getAttribute('href')===target){renderSwatches();return;}link.onload=renderSwatches;link.href=target;}
+$('#palette').value=palette;$('#theme').value=theme;$('#language').value=languagePreference;
+$('#palette').addEventListener('change',e=>{palette=valid(e.target.value,allowedPalettes,'graphite');put('efds-gallery-palette',palette);applyPalette();});
+$('#theme').addEventListener('change',e=>{theme=e.target.value;put('efds-gallery-theme',theme);setTheme();});
+$('#language').addEventListener('change',e=>{languagePreference=e.target.value;put('efds-gallery-language',languagePreference);renderLanguage();});
+window.addEventListener('languagechange',()=>{if(languagePreference==='system')renderLanguage();});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(theme==='system')setTheme();});
+$('#run').addEventListener('click',()=>{const b=$('#run');b.disabled=true;b.setAttribute('aria-busy','true');$('#run-status').textContent=t('working');runTimer=setTimeout(()=>{runCount++;b.disabled=false;b.removeAttribute('aria-busy');$('#run-status').textContent=t('done')+' ('+runCount+')';},180);});
+$('#details-toggle').addEventListener('click',()=>{const x=$('#details');x.hidden=!x.hidden;$('#details-toggle').setAttribute('aria-expanded',String(!x.hidden));});
+$('#reset').addEventListener('click',()=>{clearTimeout(runTimer);runCount=0;samples=[];$('#run').disabled=false;$('#run').removeAttribute('aria-busy');$('#run-status').textContent='';$('#sample-form').reset();$('#quantity-output').textContent='5';$('#form-status').textContent='';$('#name-error').hidden=true;$('#sample-name').removeAttribute('aria-invalid');$('#details').hidden=true;$('#details-toggle').setAttribute('aria-expanded','false');});
+$('#open-dialog').addEventListener('click',()=>{const d=$('#sample-dialog');d.returnValue='';d.showModal();});
+$('#sample-dialog').addEventListener('close',()=>{if($('#sample-dialog').returnValue==='confirm')notify('confirmed');$('#open-dialog').focus();});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(VERSION);notify('copied');}catch{notify('copyFailed');}});
+$('#sample-range').addEventListener('input',e=>$('#quantity-output').textContent=e.target.value);
+$('#sample-name').addEventListener('input',()=>{if($('#sample-name').value.trim()){$('#name-error').hidden=true;$('#sample-name').removeAttribute('aria-invalid');}});
+$('#sample-form').addEventListener('submit',e=>{e.preventDefault();const x=$('#sample-name');if(!x.value.trim()){$('#name-error').textContent=t('required');$('#name-error').hidden=false;x.setAttribute('aria-invalid','true');x.focus();return;}samples.push({name:x.value.trim(),quantity:Number($('#sample-range').value)});$('#form-status').textContent=t('saved')+' ('+samples.length+')';});
+renderLanguage();setTheme();applyPalette();

@@ -11,15 +11,20 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - run: python3 -m venv .venv
       - run: .venv/bin/pip install jsonschema==4.23.0
       - run: .venv/bin/python scripts/validate.py
-      - run: node --check example/morrow-studio/app.js
+      - run: node --check example/morrow-studio/app.js && node --check example/gallery/app.js
+      - run: .venv/bin/python scripts/generate.py --check
       - run: python3 -m py_compile scripts/validate.py scripts/export.py tests/browser/smoke.py
   browser:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - run: python3 -m venv .venv
       - run: .venv/bin/pip install -r tests/requirements.txt
       - run: .venv/bin/python -m playwright install --with-deps chromium

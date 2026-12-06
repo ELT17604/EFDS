@@ -9,4 +9,4 @@ EFDS 1.0.2-fix1, Morrow Studio 1.0.1, Web Tier S. Source review identified legac
 | Formal rendered contrast / screen reader / human visual review | NOT_TESTED | §17, §22; requires real environment |
 | Core Web Vitals / platform-specific native checks | NOT_TESTED / NA | no measured field data; native platforms not targeted |
 
-No full compliance claim. Review actual CI evidence; demo data and in-memory persistence limitations are disclosed in README. No release until mandatory evidence and gates are satisfied.
+First Actions run 47640615690 failed in checkout (remote ref not found); test steps were skipped. No browser result or screenshot exists from that run. No full compliance claim. Review actual CI evidence; demo data and in-memory persistence limitations are disclosed in README. No release until mandatory evidence and gates are satisfied.

@@ -11,17 +11,18 @@ Form · Order · Timeless · Universal
 - [权威规范正文](specification/EFDS.md)（完整中文规范，唯一事实来源）
 - [AI Agent 入口](AGENTS.md) / [Master Prompt](agents/MASTER_PROMPT.md) / [无上下文接入流程](agents/ONBOARDING.md)
 - [机器可读 Manifest](efds.manifest.json) / [Tokens](tokens/README.md) / [Project Profile](templates/PROJECT_DESIGN_PROFILE.json)
-- [平台映射](platforms/README.md) / [设计范式与反例](patterns/README.md) / [Morrow Studio](example/morrow-studio/README.md)
+- [平台映射](platforms/README.md) / [设计范式与反例](patterns/README.md) / [Morrow Studio](example/morrow-studio/README.md) / [Component Gallery](example/gallery/README.md)
 - [验收体系](compliance/README.md) / [治理](GOVERNANCE.md) / [变更记录](CHANGELOG.md)
 
 ## 验证与使用
 
 ```sh
+python3 scripts/generate.py --check
 python3 scripts/validate.py
 node --check example/morrow-studio/app.js
 python3 -m http.server 4173
 ````
-打开 http://localhost:4173/example/morrow-studio/。浏览器测试见 [tests/browser/README.md](tests/browser/README.md)。自动验证并非实际 UI 完整合规证明。私有仓库需授权读取；目标项目记录真实 commit，不以 main 作为不可变依赖。
+打开 http://localhost:4173/example/morrow-studio/。组件参考：打开 http://localhost:4173/example/gallery/。浏览器测试见 [tests/browser/README.md](tests/browser/README.md)。自动验证并非实际 UI 完整合规证明。私有仓库需授权读取；目标项目记录真实 commit，不以 main 作为不可变依赖。
 
 历史 v1.0.2 的 Markdown、HTML、PDF 位于 archive/v1.0.2；旧 HTML/PDF 不保证与正文完全一致。当前导出使用 scripts/export.py；不手工维护第二份正文。
 
