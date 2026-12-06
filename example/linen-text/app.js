@@ -126,6 +126,14 @@ const translations={
   }
 };
 const state=init({prefix:'linen',translations,onLanguage:render});
-function render(){const x=$('#text').value;const locale=state.language();const format=new Intl.NumberFormat(locale);const words=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(locale,{granularity:'word'}).segment(x)].filter(s=>s.isWordLike).length:(x.trim()?x.trim().split(/\s+/u).length:0);const values={chars:[...x].length,words,nonspace:[...x.replace(/\s/gu,'')].length,lines:x?x.split(/\r\n|\r|\n/).length:0,bytes:new TextEncoder().encode(x).length};for(const [k,v] of Object.entries(values))$('#'+k).textContent=format.format(v);$('#clear').disabled=!x;$('#copy').disabled=!x;$('#message').textContent=''}
+function countWords(text,locale) {
+ if(typeof Intl.Segmenter!=='function') return text.trim()?text.trim().split(/\s+/u).length:0;
+ let count=0;
+ for(const part of new Intl.Segmenter(locale,{granularity:'word'}).segment(text)) {
+  if(part.isWordLike) count++;
+ }
+ return count;
+}
+function render(){const x=$('#text').value;const locale=state.language();const format=new Intl.NumberFormat(locale);const words=countWords(x,locale);const values={chars:[...x].length,words,nonspace:[...x.replace(/\s/gu,'')].length,lines:x?x.split(/\r\n|\r|\n/).length:0,bytes:new TextEncoder().encode(x).length};for(const [k,v] of Object.entries(values))$('#'+k).textContent=format.format(v);$('#clear').disabled=!x;$('#copy').disabled=!x;$('#message').textContent=''}
 $('#text').addEventListener('input',render);$('#clear').addEventListener('click',()=>{$('#text').value='';render();$('#text').focus()});$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#text').value);$('#message').textContent=state.t('copied')}catch{$('#text').select();$('#message').textContent=state.t('copyFailed')}});state.applyLanguage();
 

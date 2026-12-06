@@ -1,3 +1,8 @@
-# Quality report — reference candidate
+# Browser verification — linen-text
 
-EFDS 1.0.2-fix1; target Tier S. Source submitted. Owner aesthetic review, browser interactions, visual regression, keyboard and assistive technology audit: NOT_TESTED. No certification or approved baseline. Check actual contrast, four locales, narrow/wide layouts, theme switching and Unicode counting and clipboard failure before adoption.
+EFDS 1.0.2-fix1, Windows, Edge 158.0.4370.61. Run `python tests/browser/candidates.py` with Playwright installed. Use `EFDS_BROWSER_CHANNEL=msedge` to select Edge and `EFDS_EVIDENCE_DIR` to override the screenshot directory.
+
+- PASS — Four locales (zh-CN, en, ja, sv), each at 1280 × 850 in system light and 375 × 850 in system dark. Verified document language, resolved theme, no uncaught page errors and no horizontal page overflow.
+- PASS — Unicode code-point, word, byte, line and whitespace counts on a mixed-language input, clear and disabled states, preferences Escape and focus return.
+- Evidence — The test writes eight full-page PNGs named `linen-text-<locale>-<theme>.png`. These are current observations without an approved baseline.
+- NOT_TESTED — Screen reader output, complete contrast and keyboard audit, cross-engine behavior, owner aesthetic approval and visual regression against an approved baseline. Release gate undetermined.
